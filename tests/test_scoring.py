@@ -568,3 +568,128 @@ class TestCombinedSignatureOid(unittest.TestCase):
         )
         found = {v.id: v.detected for v in result.verdicts}
         self.assertEqual(found, {"sig": True, "dig": True, "kex": False, "big": False})
+
+
+class TestFileUriAndCycloneDX17(unittest.TestCase):
+    """File URI occurrences and CycloneDX 1.7 fields score identically to 1.6."""
+
+    def test_file_uri_with_line_fragment_is_resolved(self):
+        uri_bom = make_bom(
+            [
+                crypto("AES-256-GCM", "file:///abs/path/repo/src/seal.go#L10", 10),
+                crypto("RSA-2048", "file:///abs/path/repo/src/identity.go#L20-L24", 20),
+            ]
+        )
+        result = run(uri_bom)
+        self.assertEqual(result.detected, 2)
+        self.assertEqual(result.phantom_location, 0)
+        self.assertEqual(result.false_positives, 0)
+        self.assertEqual(result.evidence.unresolvable_locations, 0)
+
+    def test_1_7_elliptic_curve_identifies_algorithm(self):
+        component = {
+            "type": "cryptographic-asset",
+            "name": "key@opaque",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "ellipticCurve": "other/Ed25519",
+                },
+            },
+            "evidence": {"occurrences": [{"location": "keys/node.pem", "line": 1}]},
+        }
+        raw = json.dumps({"bomFormat": "CycloneDX", "specVersion": "1.7", "version": 1, "components": [component]})
+        result = run(raw)
+        self.assertEqual(result.detected, 1)
+
+    def test_1_7_algorithm_family_identifies_opaque_component_and_preserves_size_check(self):
+        matching = {
+            "type": "cryptographic-asset",
+            "name": "algo@opaque",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "ae",
+                    "algorithmFamily": "AES",
+                    "parameterSetIdentifier": "256",
+                },
+            },
+            "evidence": {"occurrences": [{"location": "src/seal.go", "line": 10}]},
+        }
+        wrong_size = {
+            "type": "cryptographic-asset",
+            "name": "AES-128-GCM",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "ae",
+                    "algorithmFamily": "AES",
+                },
+            },
+            "evidence": {"occurrences": [{"location": "src/seal.go", "line": 10}]},
+        }
+        raw_ok = json.dumps({"bomFormat": "CycloneDX", "specVersion": "1.7", "version": 1, "components": [matching]})
+        raw_bad = json.dumps({"bomFormat": "CycloneDX", "specVersion": "1.7", "version": 1, "components": [wrong_size]})
+        self.assertEqual(run(raw_ok).detected, 1)
+        self.assertEqual(run(raw_bad).detected, 0)
+
+    def test_1_7_related_cryptographic_assets_carries_linked_algorithm(self):
+        algorithm = {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSA-2048@1",
+            "name": "RSA-2048",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {"primitive": "pke", "parameterSetIdentifier": "2048"},
+            },
+        }
+        material = {
+            "type": "cryptographic-asset",
+            "bom-ref": "material/key@1",
+            "name": "private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "relatedCryptographicAssets": [{"type": "algorithm", "ref": "algorithm/RSA-2048@1"}],
+                },
+            },
+            "evidence": {"occurrences": [{"location": "src/identity.go", "line": 20}]},
+        }
+        raw = json.dumps(
+            {"bomFormat": "CycloneDX", "specVersion": "1.7", "version": 1, "components": [algorithm, material]}
+        )
+        result = run(raw)
+        self.assertEqual(result.detected, 1)
+        self.assertEqual(result.false_positives, 0)
+
+    def test_1_7_related_cryptographic_assets_handles_cycles(self):
+        a = {
+            "type": "cryptographic-asset",
+            "bom-ref": "a",
+            "name": "key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "key",
+                    "relatedCryptographicAssets": [{"type": "algorithm", "ref": "b"}],
+                },
+            },
+            "evidence": {"occurrences": [{"location": "src/identity.go", "line": 20}]},
+        }
+        b = {
+            "type": "cryptographic-asset",
+            "bom-ref": "b",
+            "name": "certificate",
+            "cryptoProperties": {
+                "assetType": "certificate",
+                "certificateProperties": {
+                    "relatedCryptographicAssets": [{"type": "publicKey", "ref": "a"}],
+                },
+            },
+        }
+        raw = json.dumps({"bomFormat": "CycloneDX", "specVersion": "1.7", "version": 1, "components": [a, b]})
+        result = run(raw)
+        self.assertEqual(result.detected, 0)
+

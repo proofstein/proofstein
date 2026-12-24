@@ -17,6 +17,8 @@ import json
 from dataclasses import dataclass, field
 from typing import Any
 
+from .matching import families, normalize_tokens
+
 # ---------------------------------------------------------------------------
 # Location extraction
 # ---------------------------------------------------------------------------
@@ -222,12 +224,48 @@ def extract_occurrences(component: dict) -> list[Occurrence]:
     return found
 
 
-def extract_names(component: dict) -> list[str]:
+def _related_asset_refs(crypto: dict) -> list[str]:
+    """Return bom-ref targets named in CycloneDX 1.7 ``relatedCryptographicAssets``."""
+    refs: list[str] = []
+    for section_key in (
+        "algorithmProperties",
+        "certificateProperties",
+        "relatedCryptoMaterialProperties",
+        "protocolProperties",
+    ):
+        section = crypto.get(section_key)
+        if not isinstance(section, dict):
+            continue
+        related = section.get("relatedCryptographicAssets")
+        if not isinstance(related, list):
+            continue
+        for entry in related:
+            if not isinstance(entry, dict):
+                continue
+            ref = entry.get("ref")
+            if isinstance(ref, str) and ref.strip():
+                refs.append(ref.strip())
+    return refs
+
+
+def _has_family(names: list[str]) -> bool:
+    return any(families(normalize_tokens(value)) for value in names)
+
+
+def extract_names(
+    component: dict,
+    by_ref: dict[str, dict] | None = None,
+    *,
+    _visited: frozenset[str] = frozenset(),
+) -> list[str]:
     """Return every string that could identify the algorithm.
 
     Includes the component name, the OID's canonical name, the algorithm's
-    parameter set identifier, primitive and curve, the related-crypto-material
-    type, the protocol type and version, and a short component version.
+    parameter set identifier, primitive, curve, ``ellipticCurve`` and
+    ``algorithmFamily``, the related-crypto-material type, the protocol type
+    and version, a short component version, and the names of components linked
+    via ``relatedCryptographicAssets`` when the component itself names no
+    algorithm family.
     """
     names: list[str] = []
 
@@ -245,10 +283,38 @@ def extract_names(component: dict) -> list[str]:
 
         algorithm = crypto.get("algorithmProperties")
         if isinstance(algorithm, dict):
-            for key in ("parameterSetIdentifier", "primitive", "curve"):
+            param = algorithm.get("parameterSetIdentifier")
+            param_str = param.strip() if isinstance(param, str) and param.strip() else None
+            primitive = algorithm.get("primitive")
+            if isinstance(primitive, str) and primitive.strip():
+                names.append(primitive.strip())
+            if param_str:
+                names.append(param_str)
+
+            curve_values: list[str] = []
+            for key in ("curve", "ellipticCurve"):
                 value = algorithm.get(key)
                 if isinstance(value, str) and value.strip():
-                    names.append(value.strip())
+                    curve_values.append(value.strip())
+
+            family = algorithm.get("algorithmFamily")
+            family_str = family.strip() if isinstance(family, str) and family.strip() else None
+
+            # Use algorithmFamily only when the component name and OID do not
+            # already identify a family, so a bare family string cannot weaken a
+            # more specific variant (e.g. ML-KEM-512 vs ML-KEM-768 or SHA-512 vs
+            # SHA-2). When used, qualify it with any curve or parameter set on
+            # the same object so parameter checks still apply.
+            if family_str and not _has_family(names):
+                if curve_values:
+                    for curve_val in curve_values:
+                        names.append(f"{family_str}-{curve_val}")
+                elif param_str:
+                    names.append(f"{family_str}-{param_str}")
+                else:
+                    names.append(family_str)
+            else:
+                names.extend(curve_values)
 
         material = crypto.get("relatedCryptoMaterialProperties")
         if isinstance(material, dict):
@@ -262,6 +328,19 @@ def extract_names(component: dict) -> list[str]:
                 value = protocol.get(key)
                 if isinstance(value, str) and value.strip():
                     names.append(value.strip())
+
+        if by_ref and not _has_family(names):
+            own_ref = component.get("bom-ref")
+            next_visited = _visited | ({own_ref} if isinstance(own_ref, str) else set())
+            for target_ref in _related_asset_refs(crypto):
+                if target_ref in next_visited:
+                    continue
+                target = by_ref.get(target_ref)
+                if target is None:
+                    continue
+                for target_name in extract_names(target, by_ref, _visited=next_visited):
+                    if target_name not in names:
+                        names.append(target_name)
 
     version = component.get("version")
     if isinstance(version, str) and version.strip() and len(version.strip()) < 24:
@@ -310,8 +389,15 @@ def parse_cbom(raw: str | bytes | dict) -> tuple[dict, list[ReportedAsset], str 
     if not bom:
         return {}, [], "document contains no BOM object"
 
+    components = list(iter_components(bom))
+    by_ref: dict[str, dict] = {}
+    for component in components:
+        ref = component.get("bom-ref")
+        if isinstance(ref, str) and ref.strip():
+            by_ref[ref.strip()] = component
+
     assets: list[ReportedAsset] = []
-    for index, component in enumerate(iter_components(bom)):
+    for index, component in enumerate(components):
         dependency = is_dependency_component(component)
         if not dependency and not is_crypto_component(component):
             continue
@@ -327,7 +413,7 @@ def parse_cbom(raw: str | bytes | dict) -> tuple[dict, list[ReportedAsset], str 
                 oid = raw_oid.strip()
         assets.append(
             ReportedAsset(
-                names=extract_names(component),
+                names=extract_names(component, by_ref),
                 asset_type=asset_type,
                 oid=oid,
                 occurrences=extract_occurrences(component),

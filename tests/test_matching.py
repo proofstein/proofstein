@@ -372,11 +372,16 @@ class TestAlgorithmCompatibility(unittest.TestCase):
         self.assertEqual(families(normalize_tokens("Ed448")), {"ED448"})
         self.assertFalse(algorithms_compatible("X448", "X25519"))
         self.assertFalse(algorithms_compatible("Ed448", "Ed25519"))
-        for name in ("ffdhe2048", "ffdhe3072", "FFDHE-4096", "ffdhe6144"):
+        for name in ("ffdhe2048", "ffdhe3072", "FFDHE-4096", "ffdhe6144", "FFDH", "FFDH-3072", "ffdh2048"):
             with self.subTest(name=name):
                 self.assertEqual(families(normalize_tokens(name)), {"DH"})
         self.assertTrue(algorithms_compatible("ffdhe3072", "DH"))
+        self.assertTrue(algorithms_compatible("ffdhe3072", "FFDH"))
+        self.assertTrue(algorithms_compatible("ffdhe3072", "FFDH-3072"))
+        self.assertTrue(algorithms_compatible("DH-2048", "FFDH"))
         self.assertFalse(algorithms_compatible("ffdhe3072", "ffdhe2048"))
+        self.assertFalse(algorithms_compatible("ffdhe3072", "FFDH-2048"))
+        self.assertFalse(algorithms_compatible("ECDH-P256", "FFDH"))
 
     def test_a_shared_number_identifies_nothing(self):
         """A name with no family is not credited by another family sharing its number."""
@@ -418,6 +423,28 @@ class TestPathHandling(unittest.TestCase):
         self.assertEqual(normalize_path("./src/main.rs"), "src/main.rs")
         self.assertEqual(normalize_path("src\\main.rs"), "src/main.rs")
         self.assertEqual(normalize_path("  src/main.rs  "), "src/main.rs")
+
+    def test_normalize_strips_file_uri_and_line_fragment(self):
+        self.assertEqual(normalize_path("file:///abs/path/src/main.rs#L15"), "abs/path/src/main.rs")
+        self.assertEqual(normalize_path("file:///abs/path/src/main.rs#L15-L22"), "abs/path/src/main.rs")
+        self.assertEqual(normalize_path("file:///abs/path/src/main.rs"), "abs/path/src/main.rs")
+        self.assertEqual(normalize_path("file://localhost/abs/path/src/main.rs#L15"), "abs/path/src/main.rs")
+        self.assertEqual(normalize_path("file:///abs/path/src/my%20file.rs#L3"), "abs/path/src/my file.rs")
+
+    def test_file_uri_locations_resolve(self):
+        self.assertEqual(
+            self.resolver.resolve("file:///abs/path/internal/seal/seal.go#L15"),
+            "internal/seal/seal.go",
+        )
+        self.assertEqual(
+            self.resolver.resolve("file:///abs/path/src/main.rs#L10-L20"),
+            "src/main.rs",
+        )
+        self.assertEqual(
+            self.resolver.resolve("file:///abs/path/keys/relay-key.pem"),
+            "keys/relay-key.pem",
+        )
+        self.assertIsNone(self.resolver.resolve("file:///abs/path/src/nonexistent.rs#L1"))
 
     def test_exact_paths_resolve(self):
         self.assertEqual(self.resolver.resolve("src/main.rs"), "src/main.rs")

@@ -60,8 +60,8 @@ dependency.
 
 Evidence is read from these shapes, for every tool:
 
-* `evidence.occurrences[].location` and `.line`, as the CycloneDX 1.6 schema
-  defines them.
+* `evidence.occurrences[].location` and `.line`, as the CycloneDX 1.6 and 1.7
+  schemas define them.
 * `properties[]` entries whose name, after any namespace prefix is stripped,
   is one of `SrcFile`, `sourceFile`, `source_file`, `location`, `filePath`,
   `file_path`, `file`, `path` (`LOCATION_PROPERTY_NAMES`), with the line taken
@@ -70,7 +70,8 @@ Evidence is read from these shapes, for every tool:
 
 ### 3.2 Paths
 
-Reported paths are normalised (separators, leading `./`) and resolved against
+Reported paths are normalised (`file:` URIs with percent-encoding and line
+fragments such as `#L15`, path separators, leading `./`) and resolved against
 the project's file list by the longest matching suffix that names exactly one
 file. A path that resolves to no file is counted as unresolvable in the
 evidence table.
@@ -87,9 +88,12 @@ runs use the default.
 
 The names read from a component are its `name`, the canonical name of its
 `cryptoProperties.oid` (`OID_ALGORITHMS` in `proofstein/cbom.py`), its
-`algorithmProperties` `parameterSetIdentifier`, `primitive` and `curve`, its
+`algorithmProperties` `parameterSetIdentifier`, `primitive`, `curve`,
+`ellipticCurve` and `algorithmFamily`, its
 `relatedCryptoMaterialProperties.type`, its `protocolProperties` `type` and
-`version`, and a component `version` shorter than 24 characters.
+`version`, a component `version` shorter than 24 characters, and the names of
+components linked through `relatedCryptographicAssets` when the component
+itself names no algorithm family.
 
 Each name is reduced to a token set with separators removed, so `SHA-256`,
 `SHA256` and `sha_256` are the same, as are `ML-KEM-768` and `MLKEM768`
@@ -201,8 +205,11 @@ one claim. Dependency components are in neither figure.
 
 ## 5. Schema validity
 
-Every CBOM is validated against the CycloneDX 1.6 JSON schema, vendored
-unmodified under `schemas/` (`bom-1.6.schema.json`, with `spdx.schema.json` and
+Every CBOM is validated against the CycloneDX JSON schema for the
+`specVersion` it declares (`1.6` or `1.7`), vendored unmodified under
+`schemas/` (`bom-1.6.schema.json` with `spdx.schema.json` and
+`jsf-0.82.schema.json`, and `schemas/1.7/bom-1.7.schema.json` with
+`cryptography-defs.schema.json`, `spdx.schema.json` and
 `jsf-0.82.schema.json`). Validity is reported per tool as a pass rate and does
 not affect detection.
 

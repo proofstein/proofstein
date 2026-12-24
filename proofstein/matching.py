@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from urllib.parse import unquote, urlsplit
 
 #: Lines may differ by this much and still count as located.
 DEFAULT_LINE_TOLERANCE = 2
@@ -39,6 +40,7 @@ _TOKEN_ALIASES: dict[str, str] = {
     "SECP521R1": "P521",
     "CURVE448": "X448",
     "FFDHE": "DH",
+    "FFDH": "DH",
     "MLKEM": "MLKEM",
     "KYBER": "MLKEM",
     "MLDSA": "MLDSA",
@@ -266,6 +268,7 @@ _FAMILY_MARKERS: tuple[tuple[str, str], ...] = tuple(
             ("X448", "X448"),
             ("CURVE448", "X448"),
             ("FFDHE", "DH"),
+            ("FFDH", "DH"),
             ("CHACHA20", "CHACHA20"),
             ("POLY1305", "CHACHA20"),
             ("XSALSA20", "SALSA20"),
@@ -541,9 +544,15 @@ def _single_compatible(planted: str, reported: str) -> bool:
     return True
 
 
+_FILE_URI = re.compile(r"^file:/", re.IGNORECASE)
+
+
 def normalize_path(path: str) -> str:
-    """Normalise a reported path to forward slashes with no leading './'."""
-    cleaned = path.strip().replace("\\", "/")
+    """Normalise a reported path or file URI to forward slashes with no leading './'."""
+    cleaned = path.strip()
+    if _FILE_URI.match(cleaned):
+        cleaned = unquote(urlsplit(cleaned).path)
+    cleaned = cleaned.replace("\\", "/")
     while cleaned.startswith("./"):
         cleaned = cleaned[2:]
     return cleaned.lstrip("/")
