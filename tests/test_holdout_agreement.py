@@ -6,7 +6,8 @@ For every plant, the algorithm and parameter set are read from the generated
 code and compared with the answer key. The code is read at the planted line and
 the accepted locations. Where those do not state everything, ``STATED_AT`` names
 the line of the project that does. Key and certificate files are read from their
-DER. A plant whose code cannot be read fails, so a new plant needs either a line
+DER: each must hold exactly the algorithm its answer states, be listed in the
+answer key, and, for a certificate, be signed with a hash the key states. A plant whose code cannot be read fails, so a new plant needs either a line
 that states its algorithm or an entry in ``STATED_AT``.
 """
 
@@ -24,6 +25,10 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 GENERATOR = REPO_ROOT / "tools" / "generate-holdout.py"
 SEEDS = (1, 2, 3, 4, 5)
+
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+
+import certsign  # noqa: E402
 
 #: What a spelling states, as (pattern, name). ``\\1`` in a name is the parameter.
 SPELLINGS = [
@@ -144,16 +149,40 @@ DER = (
 )
 
 
+KEY_FILE_SUFFIXES = frozenset({".pem", ".p12", ".jks", ".der", ".crt", ".key"})
+
+#: Directories a local build leaves in a project.
+IGNORED = frozenset({"node_modules", "target", "dist", ".venv", "vendor", "build"})
+
+
 def read(text: str) -> set[str]:
     """Every algorithm and parameter set a piece of text states."""
     return {match.expand(name) for pattern, name in SPELLINGS for match in pattern.finditer(text)}
 
 
-def read_key_file(path: Path) -> set[str]:
+def key_file_der(path: Path) -> bytes:
     blob = path.read_bytes()
     if b"-----BEGIN" in blob[:400]:
         blob = base64.b64decode(b"".join(l for l in blob.splitlines() if b"-----" not in l))
+    return blob
+
+
+def read_key_file(path: Path) -> set[str]:
+    blob = key_file_der(path)
     return {name for marker, name in DER if marker in blob}
+
+
+def certificate_disagreement(root: Path, asset: dict, assets: dict[str, dict]) -> str | None:
+    """Why a certificate's signature disagrees with the answer key, or None."""
+    certificate = key_file_der(root / asset["file"])
+    signed_with = certsign.signature_hash(certificate)
+    if signed_with is None:
+        return f"{asset['id']}: cannot read the hash the certificate is signed with"
+    if not any(signed_with in read(other["algorithm"]) for other in assets.values()):
+        return f"{asset['id']}: certificate is signed with {signed_with}, which the key states nowhere"
+    if asset["algorithm"] == "ECDSA-P256" and not certsign.is_self_signed_by_its_key(certificate):
+        return f"{asset['id']}: the certificate's signature does not verify"
+    return None
 
 
 def project_lines(root: Path) -> list[str]:
@@ -196,7 +225,10 @@ def disagreement(root: Path, asset: dict, assets: dict[str, dict], lines: list[s
     key = asset["algorithm"]
     stated = code_states(root, asset, assets, lines)
     if asset["layer"] == 6:
-        missing = {key} - stated
+        # The file holds this algorithm and no other.
+        missing = {key} ^ stated
+        if not missing and asset["cyclonedx_asset_type"] == "certificate":
+            return certificate_disagreement(root, asset, assets)
     elif read(key):
         missing = read(key) - stated
     else:
@@ -206,13 +238,20 @@ def disagreement(root: Path, asset: dict, assets: dict[str, dict], lines: list[s
         missing = set() if words & found else {key}
     if not missing:
         return None
-    return f"{asset['id']}: key says {key}, code does not state {sorted(missing)}"
+    where = "file and key differ in" if asset["layer"] == 6 else "code does not state"
+    return f"{asset['id']}: key says {key}, {where} {sorted(missing)}"
 
 
 def disagreements(document: dict, root: Path) -> list[str]:
     lines = project_lines(root)
     assets = {asset["id"]: asset for asset in document["assets"]}
-    return [why for asset in document["assets"] if (why := disagreement(root, asset, assets, lines))]
+    found = [why for asset in document["assets"] if (why := disagreement(root, asset, assets, lines))]
+    listed = {asset["file"] for asset in document["assets"] if asset["layer"] == 6}
+    for path in sorted(root.rglob("*")):
+        name = path.relative_to(root).as_posix()
+        if path.suffix in KEY_FILE_SUFFIXES and not IGNORED & set(path.parts) and name not in listed:
+            found.append(f"{name}: key or certificate file without an answer")
+    return found
 
 
 #: One other member of each family, to check that the reader tells them apart.
@@ -261,6 +300,23 @@ class TestReader(unittest.TestCase):
                         if name in asset["algorithm"] and asset["layer"] != 5:
                             wrong = {**asset, "algorithm": asset["algorithm"].replace(name, other)}
                             self.assertIsNotNone(disagreement(root, wrong, assets, lines), wrong["algorithm"])
+
+    def test_a_certificate_signed_with_a_hash_the_key_lacks(self):
+        document = json.loads((REPO_ROOT / "ground-truth" / "mailslot.json").read_text(encoding="utf-8"))
+        root = REPO_ROOT / document["corpus_path"]
+        for asset in document["assets"]:
+            asset["algorithm"] = asset["algorithm"].replace("SHA-256", "SHA-512")
+        assets = {asset["id"]: asset for asset in document["assets"]}
+        why = disagreement(root, assets["py2-l6-intake-cert"], assets, [])
+        self.assertIn("signed with SHA-256", why or "")
+
+
+class TestCertificateSigning(unittest.TestCase):
+    def test_rfc_6979_vector(self):
+        secret = 0xC9AFA9D845BA75166B5C215767B1D6934E50C3DB36E89B127B8A622B120F6721
+        r, s = certsign.sign(secret, b"sample", "SHA-512")
+        self.assertEqual(r, 0x8496A60B5E9B47C825488827E0495B0E3FA109EC4568FD3F8D1097678EB97F00)
+        self.assertEqual(s, 0x2362AB1ADBE2B8ADF9CB9EDAB740EA6049C028114F2460F96554F61FAE3302FE)
 
 
 if __name__ == "__main__":

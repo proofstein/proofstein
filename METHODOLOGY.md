@@ -411,7 +411,9 @@ The holdout is generated from the same templates by `tools/generate-holdout.py
 * wrapper functions, types and import aliases are renamed;
 * files move within their package;
 * config keys are reordered and, where declared, an algorithm is swapped for
-  another member of its family (`ML-KEM-768` to `ML-KEM-1024`).
+  another member of its family (`ML-KEM-768` to `ML-KEM-1024`). Where the
+  swapped algorithm is the hash a certificate is signed with, the certificate is
+  signed again with the new hash.
 
 The holdout ground truth is computed from the transformed templates by the same
 annotation parser as the public ground truth. Each holdout run uses a new seed.

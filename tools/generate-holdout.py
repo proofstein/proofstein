@@ -35,6 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import importlib.util  # noqa: E402
 
+import certsign  # noqa: E402
 from psmarkers import MARKER  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location(
@@ -162,6 +163,26 @@ def apply_substitutions(texts: dict[str, str], substitutions: list[dict]) -> dic
     return texts
 
 
+def resign_certificates(sources: list[tuple[Path, Path]], substitutions: list[dict]) -> dict[str, str]:
+    """Sign a project's certificates again when a substitution swaps their hash.
+
+    The swap leaves no plant of the old hash in the project, so a certificate
+    still signed with it would contradict the ground truth of the variant.
+    """
+    pems = {r.as_posix(): s.read_text(encoding="ascii") for s, r in sources if r.suffix == ".pem"}
+    keys = [text for text in pems.values() if "PRIVATE KEY-----" in text]
+    resigned: dict[str, str] = {}
+    for name, text in pems.items():
+        if "-----BEGIN CERTIFICATE-----" not in text:
+            continue
+        for rule in substitutions:
+            old = rule.get("from_algorithm", rule["from"])
+            new = rule.get("to_algorithm", rule["to"])
+            if old != new and old == certsign.signature_hash(certsign.from_pem(text)):
+                text = resigned[name] = certsign.resign(text, keys, old, new)
+    return resigned
+
+
 def shuffle_config_blocks(text: str, path: Path, rng: random.Random) -> str:
     """Reorder sibling key/value lines inside each config section.
 
@@ -231,12 +252,18 @@ def build_variant(project_dir: Path, staging: Path, spec: dict, rng: random.Rand
         },
         substitutions,
     )
+    certificates = resign_certificates(sources, substitutions)
 
     for source, relative in sources:
         destination_name = relocations.get(relative.as_posix(), relative.as_posix())
         # A renamed symbol that is also a filename stem moves the file with it.
         destination = staging / destination_name
         destination.parent.mkdir(parents=True, exist_ok=True)
+
+        if relative.as_posix() in certificates:
+            destination.write_text(certificates[relative.as_posix()], encoding="ascii")
+            shutil.copymode(source, destination)
+            continue
 
         if not is_text(source):
             shutil.copy2(source, destination)
