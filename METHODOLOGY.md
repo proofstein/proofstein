@@ -391,8 +391,10 @@ Every CBOM is validated against the CycloneDX JSON schema for the
 `schemas/` (`bom-1.6.schema.json` with `spdx.schema.json` and
 `jsf-0.82.schema.json`, and `schemas/1.7/bom-1.7.schema.json` with
 `cryptography-defs.schema.json`, `spdx.schema.json` and
-`jsf-0.82.schema.json`). Validity is reported per tool as a pass rate and does
-not affect detection.
+`jsf-0.82.schema.json`). `cryptography-defs.schema.json` is the file of CycloneDX
+release 1.7.2, and the run manifest records its source and SHA-256 under
+`schemas`. Validity is reported per tool as a pass rate and does not affect
+detection.
 
 `samples/invalid/` holds three documents that fail validation: a document
 missing `specVersion` with an invalid component type, a non-BOM JSON document,
