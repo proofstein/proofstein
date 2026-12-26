@@ -56,7 +56,7 @@
       "id": "c2-l4-conf-kex",
       "file": "etc/meterseal.conf",
       "line": 11,
-      "algorithm": "X25519",
+      "algorithm": "ECDH-X25519",
       "layer": 4,
       "layer_name": "config-driven selection",
       "cyclonedx_asset_type": "algorithm",

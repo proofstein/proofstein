@@ -290,7 +290,7 @@
       "id": "js2-l1-x25519",
       "file": "src/uplink.js",
       "line": 15,
-      "algorithm": "X25519",
+      "algorithm": "ECDH-X25519",
       "layer": 1,
       "layer_name": "direct crypto API call site",
       "cyclonedx_asset_type": "algorithm",

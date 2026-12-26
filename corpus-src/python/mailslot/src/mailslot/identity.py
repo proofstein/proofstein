@@ -18,7 +18,7 @@ class SlotIdentity:
     @classmethod
     def generate(cls) -> "SlotIdentity":
         receipts = nacl.signing.SigningKey.generate()  #@PS py2-l1-ed25519|Ed25519|1|algorithm|receipt signing key: nacl.signing.SigningKey
-        intake = nacl.public.PrivateKey.generate()  #@PS py2-l1-x25519|X25519|1|algorithm|intake key pair: nacl.public.PrivateKey
+        intake = nacl.public.PrivateKey.generate()  #@PS py2-l1-x25519|ECDH-X25519|1|algorithm|intake key pair: nacl.public.PrivateKey
         return cls(receipts=receipts, intake=intake)
 
     def sign_receipt(self, receipt: bytes) -> bytes:

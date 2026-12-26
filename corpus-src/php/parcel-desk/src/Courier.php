@@ -21,7 +21,7 @@ final readonly class Courier
     /** Generate the desk's half for one visit. */
     public static function open(): self
     {
-        $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_X25519]); //@PS php-l1-x25519|X25519|1|algorithm|courier key agreement, through ext-openssl
+        $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_X25519]); //@PS php-l1-x25519|ECDH-X25519|1|algorithm|courier key agreement, through ext-openssl
         if ($key === false) {
             throw new \RuntimeException('courier: ' . openssl_error_string());
         }

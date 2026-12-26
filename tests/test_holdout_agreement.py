@@ -60,7 +60,7 @@ SPELLINGS = [
         (r"PSS|PS256", "PSS"),
         (r"OAEP", "OAEP"),
         (r"ECDSA|ES256", "ECDSA"),
-        (r"ECDH(?!E)|ECDiffieHellman", "ECDH"),
+        (r"ECDH(?!E)|ECDiffieHellman|(?:x|curve)25519|nacl\.public\.", "ECDH"),
         (r"(?:ecdsa|(?<![a-z0-9]))P[-_]?(256|384|521)(?!K)|nistP(256|384|521)|secp(256|384|521)r1|ES(256)|prime(256)v1", r"P-\1\2\3\4\5"),
         (r"SECP_R1\), (256|384|521)", r"P-\1"),
         (r"ed25519|nacl(?:\.signing\.|::)SigningKey|sodium_crypto_sign_", "Ed25519"),

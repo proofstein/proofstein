@@ -14,7 +14,7 @@ trays:
 crypto:
   slip_cipher: "XChaCha20-Poly1305" #@PS py2-l4-yaml-cipher|XChaCha20-Poly1305|4|algorithm|slip AEAD selected by config
   receipt_signature: "Ed25519" #@PS py2-l4-yaml-sig|Ed25519|4|algorithm|receipt signature selected by config
-  editor_key_agreement: "X25519" #@PS py2-l4-yaml-kex|X25519|4|algorithm|editor key agreement selected by config
+  editor_key_agreement: "X25519" #@PS py2-l4-yaml-kex|ECDH-X25519|4|algorithm|editor key agreement selected by config
   passphrase_hash: "argon2id" #@PS py2-l4-yaml-pwhash|Argon2id|4|algorithm|editor passphrase hash selected by config
   key_file: "secrets/receipt-key.pem"
 

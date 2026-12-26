@@ -17,7 +17,7 @@ pub const Session = struct {
     pub fn generate(io: std.Io) Session {
         return .{
             .kem = MLKem768.KeyPair.generate(io), //@PS zig-l1-mlkem|ML-KEM-768|1|algorithm|post-quantum half of the archive session
-            .curve = X25519.KeyPair.generate(io), //@PS zig-l1-x25519|X25519|1|algorithm|classical half of the archive session
+            .curve = X25519.KeyPair.generate(io), //@PS zig-l1-x25519|ECDH-X25519|1|algorithm|classical half of the archive session
         };
     }
 

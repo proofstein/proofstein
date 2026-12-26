@@ -23,7 +23,7 @@ func New() (*Link, error) {
 	if err != nil {
 		return nil, fmt.Errorf("uplink: kem key: %w", err)
 	}
-	curve, err := ecdh.X25519().GenerateKey(rand.Reader) //@PS go2-l1-x25519|X25519|1|algorithm|classical half of the site controller link
+	curve, err := ecdh.X25519().GenerateKey(rand.Reader) //@PS go2-l1-x25519|ECDH-X25519|1|algorithm|classical half of the site controller link
 	if err != nil {
 		return nil, fmt.Errorf("uplink: curve key: %w", err)
 	}
