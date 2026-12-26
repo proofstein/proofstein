@@ -4,14 +4,14 @@ Proofstein is meant to be a simple test of how much of the cryptography in a
 codebase a post-quantum inventory tool actually inventories. "Proof is in 
 the stein" as the people testing for gold used to say. 
 
-It contains six small programs for testing, one each in C, Go, Java, 
-JavaScript, Python and Rust. Between them they use cryptography a known 
-amount, and exactly where. Some sit in plain sight, as a direct call to an 
-encryption function. Others are tucked away: behind a wrapper, chosen in a 
-config file, or only listed as a dependency.
+It contains seventeen small programs for testing, in C, C++, C#, Go, Java, 
+JavaScript, Kotlin, PHP, Python, Ruby, Rust and Zig. Between them 
+they use cryptography a known amount, and exactly where. Some sit in plain 
+sight, as a direct call to an encryption function. Others are tucked away: 
+behind a wrapper, chosen in a config file, or only listed as a dependency.
 
-Run any tool over the six test programs, feed the tool results to the scorer, 
-and see what the tool found and what it didn't, by language and method hidden.
+Run any tool over the seventeen test programs, feed the tool results to the 
+scorer, and see what the tool found and what it didn't, by language and method hidden.
 
 ## Check a tool
 
@@ -21,7 +21,7 @@ and see what the tool found and what it didn't, by language and method hidden.
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-**2. Run your tool over each of the six programs**, saving one CycloneDX 1.6
+**2. Run your tool over each of the seventeen programs**, saving one CycloneDX 1.6
 CBOM file per program:
 
 | program | where it is | language |
@@ -32,8 +32,19 @@ CBOM file per program:
 | `session-broker` | `corpus/javascript/session-broker` | JavaScript/TypeScript |
 | `vaultkeeper` | `corpus/python/vaultkeeper` | Python |
 | `sealbox` | `corpus/rust/sealbox` | Rust |
+| `fieldpass` | `corpus/kotlin/fieldpass` | Kotlin |
+| `meterseal` | `corpus/c/meterseal` | C |
+| `deskvault` | `corpus/c/deskvault` | C |
+| `courierd` | `corpus/cpp/courierd` | C++ |
+| `claims-desk` | `corpus/csharp/claims-desk` | C# |
+| `mailslot` | `corpus/python/mailslot` | Python |
+| `gatehouse` | `corpus/go/gatehouse` | Go |
+| `turnstile` | `corpus/javascript/turnstile` | JavaScript |
+| `badge-press` | `corpus/ruby/badge-press` | Ruby |
+| `parcel-desk` | `corpus/php/parcel-desk` | PHP |
+| `flintlog` | `corpus/zig/flintlog` | Zig |
 
-Put all six files in one folder and name them `<program>__<tool>.json`, with
+Put all seventeen files in one folder and name them `<program>__<tool>.json`, with
 two underscores in the middle. For example: `sealbox__mytool.json`.
 
 **3. Score.**

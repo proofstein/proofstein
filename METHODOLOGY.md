@@ -183,7 +183,7 @@ ground-truth entry:
 
 ### Negative cases
 
-Two files plant no asset:
+These files plant no asset:
 
 * `corpus/go/beacon-relay/ops/health/api.py`, a health-probe module built on the
   Falcon web framework. `beacon-relay` plants no Falcon (FN-DSA) signature, so a
@@ -191,6 +191,184 @@ Two files plant no asset:
 * `corpus/javascript/session-broker/src/lms.ts`, a learning-management system client.
   `session-broker` plants no LMS signature, so a report of LMS in this file is a
   phantom algorithm.
+
+In the projects below, a report of an algorithm from the last column in the file
+of its row is a phantom algorithm: the project plants no asset of that family.
+
+`corpus/kotlin/fieldpass`:
+
+| file | what it is | algorithm |
+| ---- | ---------- | --------- |
+| `src/main/kotlin/io/proofstein/fieldpass/ui/AboutText.kt` | the text of an about screen, which says that old backups locked with Argon2 cannot be restored | Argon2 |
+| `src/main/kotlin/io/proofstein/fieldpass/ui/PreviewGate.kt` | a line of text guarded by the build flag `SLH_DSA_PREVIEW` | SLH-DSA |
+| `src/main/kotlin/io/proofstein/fieldpass/store/Limits.kt` | the project's own names `SHA1_COLUMN_WIDTH`, `FALCON_512_NOTICE_ID` and `xmssExplainerCount` | SHA-1, Falcon-512, XMSS |
+| `src/main/kotlin/io/proofstein/fieldpass/ui/Switches.kt` | feature-flag names and labels that contain Blowfish and Ed25519 | Blowfish, Ed25519 |
+| `src/main/kotlin/io/proofstein/fieldpass/ui/SiteMap.kt` | an import of the project's own package `md5`, the tiles of a site map | MD5 |
+| `src/main/kotlin/io/proofstein/fieldpass/md5/TileIndex.kt` | that package, the tiles of a site map | MD5 |
+| `testdata/roster-import.yaml` | test data with `sha1` fields and a `sha1:` prefix | SHA-1 |
+| `src/main/kotlin/io/proofstein/fieldpass/ui/Times.kt` | a comment that says what an old release did with 3DES | 3DES |
+| `src/main/kotlin/io/proofstein/fieldpass/roster/LmsClient.kt` | a client for a lone-worker monitoring service, called LMS by its users | LMS |
+
+`corpus/c/meterseal`:
+
+| file | what it is | algorithm |
+| ---- | ---------- | --------- |
+| `src/usage.c` | help text which says that old boot loaders expect an Ed25519 manifest | Ed25519 |
+| `src/port.c` | a block guarded by `MBEDTLS_DES_C` that returns a flash size | DES |
+| `include/ms_limits.h` | the project's own constants `MS_SHA1_REGISTER_LEN`, `MS_XMSS_SLOT_ID` and `MS_KYBER_METER_COUNT` | SHA-1, XMSS, Kyber |
+| `src/features.c` | feature-flag names and labels that contain ML-DSA and Camellia | ML-DSA, Camellia |
+| `src/tariff.c` | an include of the project's own `md5.h`, the fifth revision of a meter data layout | MD5 |
+| `include/md5.h` | that header, the fifth revision of a meter data layout | MD5 |
+| `testdata/image-list.yaml` | test data with `sha1` fields and a `sha1:` prefix | SHA-1 |
+| `src/lcd.c` | a comment that says what an old release did with RC4 | RC4 |
+| `src/seed.c` | a table of seasonal energy estimates, called SEED by the grid operator | SEED |
+
+`corpus/c/deskvault`:
+
+| file | what it is | algorithm |
+| ---- | ---------- | --------- |
+| `src/usage.c` | help text which says that old vault files are RC4 encrypted and cannot be opened | RC4 |
+| `src/sdk.c` | a block guarded by `BCRYPT_SHA3_256_ALGORITHM` that returns an SDK number | SHA3 |
+| `include/dv_limits.h` | the project's own constants `DV_MD5_COLUMN_WIDTH`, `DV_SLHDSA_DIALOG_ID` and `DV_FALCON_DESK_COUNT` | MD5, SLH-DSA, Falcon |
+| `src/features.c` | feature-flag names and labels that contain Ed25519 and XMSS | Ed25519, XMSS |
+| `src/rows.c` | an include of the project's own `sha1.h`, a screen layout | SHA-1 |
+| `include/sha1.h` | that header, a screen layout | SHA-1 |
+| `testdata/import-list.yaml` | test data with `md5` fields and an `md5:` prefix | MD5 |
+| `src/tray.c` | a comment that says what an old release displayed about 3DES | 3DES |
+| `src/desks.c` | a table of desk equipment status, called DES by the facilities team | DES |
+
+`corpus/cpp/courierd`:
+
+| file | what it is | algorithm |
+| ---- | ---------- | --------- |
+| `src/usage.cpp` | the help text of the command, which says that handhelds offering only 3DES are refused | 3DES |
+| `src/scanners.cpp` | a conditional compilation on `OPENSSL_NO_RC4` and `OPENSSL_NO_BF` | RC4, Blowfish |
+| `include/limits.hpp` | the project's own constants `kSha1LabelLength`, `kSlhDsaNoticeId` and `kFalconVanCount` | SHA-1, SLH-DSA, Falcon |
+| `src/switches.cpp` | switch names and labels that contain Ed448 and SHA-512 | Ed448, SHA-512 |
+| `src/routes.cpp` | an include of the project's own header `md5.hpp`, a depot address | MD5 |
+| `include/md5.hpp` | that header, a depot address | MD5 |
+| `tests/data/labels.yaml` | test data with `sha1` fields and a `sha1:` prefix | SHA-1 |
+| `src/clock.cpp` | a comment that says what an old release did with PBKDF2 | PBKDF2 |
+| `src/lms.cpp` | a client for a last-mile scheduler, called LMS by the planning office | LMS |
+
+`corpus/csharp/claims-desk`:
+
+| file | what it is | algorithm |
+| ---- | ---------- | --------- |
+| `Desk/HelpText.cs` | the help text of the command, which says that accounts hashed with bcrypt cannot sign in | bcrypt |
+| `Desk/BuildOptions.cs` | a conditional compilation on the symbol `CLAIMS_DESK_ARGON2` | Argon2 |
+| `Desk/Limits.cs` | the project's own constants `Sha1ReferenceLength` and `XmssFormPage` and property `FalconOpenClaims` | SHA-1, XMSS, Falcon |
+| `Desk/Switches.cs` | switch names and labels that contain HMAC and 3DES | HMAC, 3DES |
+| `Desk/Letters.cs` | an import of the project's own namespace `ClaimsDesk.Scrypt`, letter templates | scrypt |
+| `Scrypt/Templates.cs` | that namespace, letter templates | scrypt |
+| `testdata/intake.yaml` | test data with `md5` fields and an `md5:` prefix | MD5 |
+| `Desk/Rounding.cs` | a comment that says what an old release did with RC4 | RC4 |
+| `Desk/DesClient.cs` | a client for a damage estimation service, called DES by the department | DES |
+
+`corpus/python/mailslot`:
+
+| file | what it is | algorithm |
+| ---- | ---------- | --------- |
+| `src/mailslot/notices.py` | help text that says old slots have an RSA-2048 key this release does not read | RSA-2048 |
+| `src/mailslot/compat.py` | a feature guard, `HAVE_KYBER`, that sets a number of screen columns | Kyber |
+| `src/mailslot/limits.py` | the project's own constants `SHA1_NAME_WIDTH`, `FALCON_TRAY_ID` and `ML_DSA_44_FORM` | SHA-1, ML-DSA-44, Falcon |
+| `src/mailslot/switches.py` | switch names and labels that contain AES-256 and SLH-DSA | AES-256, SLH-DSA |
+| `src/mailslot/desks.py` | an import of the project's own module `md5`, the opening hours of a mail desk | MD5 |
+| `src/mailslot/md5.py` | that module, the opening hours of mail desk 5 | MD5 |
+| `tests/data/intake.yaml` | test data with `sha1` fields and a `sha1:` prefix | SHA-1 |
+| `src/mailslot/slips.py` | a comment that says why an old release padded slips for Triple DES | 3DES |
+| `src/mailslot/ideas.py` | a suggestion form whose title is IDEA | IDEA |
+
+`corpus/go/gatehouse`:
+
+| file | what it is | algorithm |
+| ---- | ---------- | --------- |
+| `cmd/gatehouse/help.go` | the help text of the command, which says that old PIN records hashed with scrypt cannot be imported | scrypt |
+| `internal/features/legacy_md5.go` | a file guarded by the build tag `legacy_md5` | MD5 |
+| `internal/limits/limits.go` | the project's own constants `SHA1ColumnLen`, `MLDSA65NoticeID` and `FalconGateCount` | SHA-1, ML-DSA-65, Falcon |
+| `internal/flags/flags.go` | feature-flag names and labels that contain AES-256 and SLH-DSA | AES-256, SLH-DSA |
+| `internal/floor/floor.go` | an import of the project's own package `internal/sha3`, the opening hours of a building | SHA3 |
+| `internal/sha3/hours.go` | that package, the opening hours of a building | SHA3 |
+| `testdata/import-batch.yaml` | test data with `md5` fields and an `md5:` prefix | MD5 |
+| `internal/clock/clock.go` | a comment that says what an old release did with Blowfish | Blowfish |
+| `internal/dsa/dsa.go` | a client for a digital signage adapter, called DSA by its vendor | DSA |
+
+`corpus/javascript/turnstile`:
+
+| file | what it is | algorithm |
+| ---- | ---------- | --------- |
+| `src/usage.js` | the help text of the command, which says that old PINs hashed with bcrypt cannot be imported | bcrypt |
+| `src/build-flags.js` | a branch guarded by the environment variable `TURNSTILE_3DES_LANES` | 3DES |
+| `src/limits.js` | the project's own names `MD5_COLUMN_LENGTH`, `SLH_DSA_NOTICE_ID` and `falconRefusals` | MD5, SLH-DSA, Falcon |
+| `src/labels.js` | switch names and labels that contain Argon2 and XMSS | Argon2, XMSS |
+| `src/crowd.js` | an import of the project's own file `sha1.js`, the capacity of a hall | SHA-1 |
+| `src/sha1.js` | that file, the capacity of a hall | SHA-1 |
+| `testdata/scan-batch.yaml` | test data with `md5` fields and an `md5:` prefix | MD5 |
+| `src/clock.js` | a comment that says what an old release did with RC4 | RC4 |
+| `src/idea.js` | a suggestion box whose entries are called ideas | IDEA |
+
+`corpus/ruby/badge-press`:
+
+| file | what it is | algorithm |
+| ---- | ---------- | --------- |
+| `lib/badge_press/usage.rb` | help text that says passwords stored with bcrypt are not accepted | bcrypt |
+| `lib/badge_press/features.rb` | a `defined?` guard that names PBKDF2 and sets a number of status lines | PBKDF2 |
+| `lib/badge_press/limits.rb` | the project's own constants `MD5_NAME_WIDTH`, `FALCON_ROOM` and `XMSS_BOOTH` | MD5, Falcon, XMSS |
+| `lib/badge_press/ribbons.rb` | ribbon names and labels that contain SHA-3 and LMS | SHA3, LMS |
+| `lib/badge_press/floor_plan.rb` | a `require_relative` of the project's own file `sha1.rb`, the opening hours of a building | SHA-1 |
+| `lib/badge_press/sha1.rb` | that file, the opening hours of a building | SHA-1 |
+| `spec/fixtures/attendees.yml` | test data with `photo_md5` fields and an `md5:` prefix | MD5 |
+| `lib/badge_press/layout.rb` | a comment that says why an old release cut names short for Blowfish | Blowfish |
+| `db/seeds.rb` | a constant `SEED` that holds example database rows | SEED |
+
+`corpus/php/parcel-desk`:
+
+| file | what it is | algorithm |
+| ---- | ---------- | --------- |
+| `src/Help.php` | the help text of the command, which says that old PINs hashed with scrypt cannot be imported | scrypt |
+| `src/Compat.php` | a branch guarded by the constant `PARCEL_DESK_BLOWFISH_LABELS` | Blowfish |
+| `src/Limits.php` | the project's own names `SHA1_COLUMN_LENGTH`, `ML_DSA_NOTICE_ID` and `$falconVans` | SHA-1, ML-DSA, Falcon |
+| `src/Switches.php` | switch names and labels that contain 3DES and SLH-DSA | 3DES, SLH-DSA |
+| `src/Depot.php` | an include of the project's own file `md5.php`, the shelf space of a depot floor | MD5 |
+| `src/md5.php` | that file, the shelf space of a depot floor | MD5 |
+| `testdata/import-batch.yaml` | test data with `sha1` fields and a `sha1:` prefix | SHA-1 |
+| `src/Clock.php` | a comment that says what an old release did with RC4 | RC4 |
+| `src/Seed.php` | sample rows for a new database, held in a constant called `SEED` | SEED |
+
+`corpus/zig/flintlog`:
+
+| file | what it is | algorithm |
+| ---- | ---------- | --------- |
+| `src/help.zig` | the help text of the program, which says that RSA station keys of an old release are not read | RSA |
+| `src/features.zig` | a compile-time test for a declaration called `LEGACY_MD5_INDEX` | MD5 |
+| `src/limits.zig` | the project's own `pbkdf2_hint_len`, `slh_dsa_page_id` and `xmss_bench_count` | PBKDF2, SLH-DSA, XMSS |
+| `src/labels.zig` | switch names and labels that contain RC4 and Falcon-512 | RC4, Falcon-512 |
+| `src/mast.zig` | an import of the project's own file `sha1.zig`, the pins of a hardware adapter | SHA-1 |
+| `src/sha1.zig` | that file, the pins of a hardware adapter | SHA-1 |
+| `testdata/replay.yaml` | test data with `sha1` fields and a `sha1:` prefix | SHA-1 |
+| `src/rounding.zig` | a comment that says what an old release did with 3DES | 3DES |
+| `src/lms.zig` | a reader for a lightning monitoring sensor, called LMS by its vendor | LMS |
+
+Each of these projects also calls a secure random number generator in the file
+that plants a predictable one. The secure call is not a planted asset:
+
+| file | what it is |
+| ---- | ---------- |
+| `corpus/kotlin/fieldpass/src/main/kotlin/io/proofstein/fieldpass/store/GateCodes.kt` | `newSalt` reads `SecureRandom`; the `kotlin.random.Random` call beside it is planted |
+| `corpus/c/meterseal/src/pairing.c` | `ms_pairing_secret` calls `psa_generate_random`; the `rand` call beside it is planted |
+| `corpus/c/deskvault/src/pairing.c` | `dv_random` calls `BCryptGenRandom`; the `rand` call beside it is planted |
+| `corpus/cpp/courierd/src/driver.cpp` | `new_handheld_token` reads Botan's system generator; the `std::mt19937` call beside it is planted |
+| `corpus/csharp/claims-desk/Crypto/Access.cs` | `NewKey` reads `RandomNumberGenerator`; the `System.Random` call beside it is planted |
+| `corpus/python/mailslot/src/mailslot/tickets.py` | `editor_session` calls `nacl.utils.random`; the `random` call beside it is planted |
+| `corpus/go/gatehouse/internal/passes/code.go` | `NewKioskSecret` reads `crypto/rand`; the `math/rand` call beside it is planted |
+| `corpus/javascript/turnstile/src/code.js` | `laneToken` calls `randomBytes`; the `Math.random` call beside it is planted |
+| `corpus/ruby/badge-press/lib/badge_press/codes.rb` | `scanner_token` calls `SecureRandom`; the `Random` call beside it is planted |
+| `corpus/php/parcel-desk/src/Code.php` | `scannerToken` calls `random_bytes`; the `mt_rand` call beside it is planted |
+| `corpus/zig/flintlog/src/access.zig` | `pairingKey` reads the system's secure generator; the `std.Random.Xoshiro256` call beside it is planted |
+
+`corpus/c/deskvault/src/cng_status.c` plants no asset either: `BCrypt` and `BCRYPT_` names of the Windows CNG interface that test a status and release a handle, in a project whose operator password hash is bcrypt.
+`deskvault` plants the bcrypt password hash in another file, so a report of bcrypt in
+this file is unmatched and not charged.
 
 ### Precision
 
