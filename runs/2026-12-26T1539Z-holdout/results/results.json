@@ -2,7 +2,7 @@
   "meta": {
     "corpus_version": "681118c",
     "line_tolerance": 2,
-    "scorer_commit": "674a4ba",
+    "scorer_commit": "5ada366",
     "corpus": "holdout",
     "schema_validated": true,
     "cboms_scored": 127,
@@ -88,11 +88,48 @@
           "sha256_16": "b9a4a30aab68fec0"
         },
         "known_unplanted": {
+          "entries": 11,
+          "sha256_16": "b706947f7e4f48e2"
+        }
+      },
+      "judgement_tables_collected": {
+        "oid_algorithms": {
+          "entries": 27,
+          "sha256_16": "f6fd6fa101db7a4d"
+        },
+        "location_property_names": {
+          "entries": 8,
+          "sha256_16": "0b8c15cc33ce242a"
+        },
+        "line_property_names": {
+          "entries": 5,
+          "sha256_16": "ed438ed351a5b930"
+        },
+        "token_aliases": {
+          "entries": 34,
+          "sha256_16": "e0dc56603bf469e2"
+        },
+        "family_markers": {
+          "entries": 48,
+          "sha256_16": "5a693385d2c7aff5"
+        },
+        "jose_names": {
+          "entries": 10,
+          "sha256_16": "08d16fb9eb9aecef"
+        },
+        "hybrid_groups": {
+          "entries": 4,
+          "sha256_16": "ebb21ecb7cbea298"
+        },
+        "whole_token_only": {
+          "entries": 8,
+          "sha256_16": "b9a4a30aab68fec0"
+        },
+        "known_unplanted": {
           "entries": 15,
           "sha256_16": "3a7fca80174e0cdd"
         }
       },
-      "judgement_tables_collected": null,
       "failed_invocations": [
         {
           "tool": "codeql",
@@ -347,7 +384,7 @@
       "reported_components": 230,
       "credited_claims": 153,
       "total_claims": 454,
-      "false_positives": 46,
+      "false_positives": 45,
       "by_layer": {
         "1": {
           "detected": 68,
@@ -391,7 +428,7 @@
       "reported_components": 250,
       "credited_claims": 198,
       "total_claims": 527,
-      "false_positives": 48,
+      "false_positives": 47,
       "by_layer": {
         "1": {
           "detected": 82,
@@ -17038,9 +17075,9 @@
           "total": 2
         }
       },
-      "false_positives": 2,
+      "false_positives": 1,
       "phantom_location": 0,
-      "phantom_algorithm": 2,
+      "phantom_algorithm": 1,
       "unmatched_reports": 1,
       "evidence": {
         "crypto_components": 21,
@@ -17350,9 +17387,9 @@
           "total": 2
         }
       },
-      "false_positives": 2,
+      "false_positives": 1,
       "phantom_location": 0,
-      "phantom_algorithm": 2,
+      "phantom_algorithm": 1,
       "unmatched_reports": 1,
       "evidence": {
         "crypto_components": 20,

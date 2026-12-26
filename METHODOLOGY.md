@@ -483,7 +483,7 @@ BF-CBOM can clone by `file://` URL.
 7. **Table changes.** The manifest lists under `judgement_table_changes` every
    judgement table whose digest changed since the previous run of the same kind,
    with its entries and digest before and after, and the generators that
-   prompted the change (§9.1, rules 2 and 6).
+   prompted the change, if any did (§9.1, rules 2 and 6).
 
 Run ids are the UTC start time to the minute and the kind:
 `<YYYY-MM-DD>T<HHMM>Z-public`, `-holdout`, or the name of a tool scored outside
@@ -526,7 +526,9 @@ Each run's manifest records a digest of every table at collection, and each
 results page gives the digests of the scorer commit that produced it.
 
 1. **A judgement-table change is its own commit**, separate from any run.
-2. **The run manifest names the generator that prompted each table change.**
+2. **The run manifest names the generator that prompted each table change.** A
+   change no generator prompted, such as a plain name equivalence, carries no
+   `prompted_by`.
 3. **Uniform application.** An entry applies to every tool. No entry can be
    scoped to a tool; `tests/test_no_tool_specific_logic.py` fails if one is.
 4. **Every entry is covered by the invariance test.**

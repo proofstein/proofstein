@@ -33,8 +33,8 @@ Both corpora were built with `tools/build-all.sh` in the image of `tools/build.D
 | cdxgen 12.8.2 | 393 | 3% (13/393) | 13% (8/61) | 2 |
 | cdxgen 13.8.0 | 393 | 8% (32/393) | 34% (27/79) | 0 |
 | pqprobe 5.4.4 | 393 | 100% (393/393) | 59% (449/765) | 0 |
-| cryptoscan 1.5.0, `--include-quantum-safe` | 393 | 50% (196/393) | 38% (198/527) | 48 |
-| cryptoscan 1.5.0 | 393 | 38% (149/393) | 34% (153/454) | 46 |
+| cryptoscan 1.5.0, `--include-quantum-safe` | 393 | 50% (196/393) | 38% (198/527) | 47 |
+| cryptoscan 1.5.0 | 393 | 38% (149/393) | 34% (153/454) | 45 |
 | CodeQL 2.27.5 | 181 | 9% (17/181) | 40% (17/42) | 1 |
 | cbomkit-theia 1.1.2 | 393 | 12% (48/393) | 75% (100/133) | 0 |
 | Opengrep 2.0.0 | 393 | 0% (1/393) | 11% (1/9) | 0 |
@@ -64,9 +64,9 @@ cdxgen 13.8.0, pqprobe 5.4.4, cbomkit-theia 1.1.2 and Opengrep 2.0.0: none.
 
 cdxgen 12.8.2: two phantom algorithms.
 
-cryptoscan 1.5.0, `--include-quantum-safe`: 48 phantom algorithms.
+cryptoscan 1.5.0, `--include-quantum-safe`: 47 phantom algorithms.
 
-cryptoscan 1.5.0: 46 phantom algorithms.
+cryptoscan 1.5.0: 45 phantom algorithms.
 
 CodeQL 2.27.5: one phantom algorithm.
 
