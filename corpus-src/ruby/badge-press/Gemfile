@@ -1,0 +1,12 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+ruby ">= 3.3"
+
+gem "openssl", "4.1.0"
+gem "rbnacl", "7.1.2"
+
+# Kept for the attendee export on the `exports` branch. Nothing on main
+# requires it.
+gem "lockbox", "2.1.0", require: false #@PS rb-dep-lockbox|lockbox|5|algorithm|declared crypto dependency (provides AES-GCM and XChaCha20-Poly1305 field encryption); never required by the press

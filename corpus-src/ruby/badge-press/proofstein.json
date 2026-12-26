@@ -1,0 +1,63 @@
+{
+  "description": "Badge press: seals attendee records, signs badges and the printed programme, agrees a post-quantum key with the venue.",
+  "build": [
+    "bundle install",
+    "bundle exec ruby bin/badge-press --config config/badge-press.yml"
+  ],
+  "toolchain": {
+    "ruby": ">=3.3",
+    "openssl": ">=3.5",
+    "libsodium": ">=1.0.18",
+    "notes": "The openssl gem 4.1.0 reaches ML-DSA-65, SLH-DSA and ML-KEM-768 through OpenSSL::PKey.generate_key, which needs OpenSSL 3.5 or newer; rbnacl loads the system libsodium."
+  },
+  "file_assets": [
+    {
+      "id": "rb-l6-badge-key",
+      "path": "keys/badge-signing-key.pem",
+      "algorithm": "Ed25519",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 Ed25519 badge signing key, throwaway test material"
+    },
+    {
+      "id": "rb-l6-ticketing-key",
+      "path": "keys/ticketing-key.pem",
+      "algorithm": "RSA-2048",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "RSA private key for the ticketing system, throwaway test material"
+    },
+    {
+      "id": "rb-l6-ticketing-cert",
+      "path": "keys/ticketing-cert.pem",
+      "algorithm": "RSA-2048",
+      "layer": 6,
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 presented to the ticketing system, throwaway test material"
+    }
+  ],
+  "holdout": {
+    "variant_name": "lanyard",
+    "seed": 31,
+    "rename_symbols": {
+      "SealedTray": "WrappedDrawer",
+      "Trays": "Drawers",
+      "REGISTRY": "DRAWER_TABLE",
+      "sealed-memory": "wrapped-memory",
+      "unseal": "unwrap",
+      "ContentName": "LineDigest",
+      "Crate": "Parcel",
+      "pickup_code": "collection_code",
+      "scanner_token": "door_token",
+      "VenueLink": "HallLink"
+    },
+    "substitutions": [
+      {
+        "from": "ML-DSA-65",
+        "to": "ML-DSA-87",
+        "from_algorithm": "ML-DSA-65",
+        "to_algorithm": "ML-DSA-87"
+      }
+    ]
+  }
+}

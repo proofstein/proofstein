@@ -1,0 +1,21 @@
+# Settings for one badge press.
+#
+# The crypto block decides what the press builds at startup. No algorithm is
+# hard-coded in the entry point.
+
+press:
+  name: "hall-east"
+  tray: "sealed-memory"
+  copies: 1
+
+crypto:
+  record_cipher: "AES-256-GCM"
+  badge_signature: "Ed25519"
+  programme_signature: "ML-DSA-65"
+  venue_key_agreement: "ML-KEM-768"
+  desk_password_hash: "argon2id"
+  key_file: "keys/badge-signing-key.pem"
+
+archive:
+  fingerprint_hash: "SHA-256"
+  keep_days: 365

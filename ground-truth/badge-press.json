@@ -1,0 +1,305 @@
+{
+  "project": "badge-press",
+  "language": "ruby",
+  "corpus_path": "corpus/ruby/badge-press",
+  "build": [
+    "bundle install",
+    "bundle exec ruby bin/badge-press --config config/badge-press.yml"
+  ],
+  "description": "Badge press: seals attendee records, signs badges and the printed programme, agrees a post-quantum key with the venue.",
+  "toolchain": {
+    "ruby": ">=3.3",
+    "openssl": ">=3.5",
+    "libsodium": ">=1.0.18",
+    "notes": "The openssl gem 4.1.0 reaches ML-DSA-65, SLH-DSA and ML-KEM-768 through OpenSSL::PKey.generate_key, which needs OpenSSL 3.5 or newer; rbnacl loads the system libsodium."
+  },
+  "layer_counts": {
+    "1": 11,
+    "2": 2,
+    "3": 1,
+    "4": 8,
+    "5": 1,
+    "6": 3
+  },
+  "asset_count": 26,
+  "assets": [
+    {
+      "id": "rb-dep-lockbox",
+      "file": "Gemfile",
+      "line": 12,
+      "algorithm": "lockbox",
+      "layer": 5,
+      "layer_name": "declared dependency, not called",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "declared crypto dependency (provides AES-GCM and XChaCha20-Poly1305 field encryption); never required by the press"
+    },
+    {
+      "id": "rb-l4-yaml-cipher",
+      "file": "config/badge-press.yml",
+      "line": 12,
+      "algorithm": "AES-256-GCM",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "attendee record AEAD selected by config"
+    },
+    {
+      "id": "rb-l4-yaml-sig",
+      "file": "config/badge-press.yml",
+      "line": 13,
+      "algorithm": "Ed25519",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "badge signature selected by config"
+    },
+    {
+      "id": "rb-l4-yaml-programme",
+      "file": "config/badge-press.yml",
+      "line": 14,
+      "algorithm": "ML-DSA-65",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "programme signature selected by config"
+    },
+    {
+      "id": "rb-l4-yaml-kem",
+      "file": "config/badge-press.yml",
+      "line": 15,
+      "algorithm": "ML-KEM-768",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "venue key agreement selected by config"
+    },
+    {
+      "id": "rb-l4-yaml-pwhash",
+      "file": "config/badge-press.yml",
+      "line": 16,
+      "algorithm": "Argon2id",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "desk password hash selected by config"
+    },
+    {
+      "id": "rb-l4-yaml-hash",
+      "file": "config/badge-press.yml",
+      "line": 20,
+      "algorithm": "SHA-256",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "badge fingerprint hash selected by config"
+    },
+    {
+      "id": "rb-l4-nginx-proto",
+      "file": "deploy/nginx.conf",
+      "line": 17,
+      "algorithm": "TLSv1.3",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "protocol",
+      "note": "edge TLS version"
+    },
+    {
+      "id": "rb-l4-nginx-curves",
+      "file": "deploy/nginx.conf",
+      "line": 18,
+      "algorithm": "X25519MLKEM768",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "edge key exchange groups, hybrid first"
+    },
+    {
+      "id": "rb-l6-badge-key",
+      "file": "keys/badge-signing-key.pem",
+      "line": 1,
+      "algorithm": "Ed25519",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 Ed25519 badge signing key, throwaway test material"
+    },
+    {
+      "id": "rb-l6-ticketing-cert",
+      "file": "keys/ticketing-cert.pem",
+      "line": 1,
+      "algorithm": "RSA-2048",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 presented to the ticketing system, throwaway test material"
+    },
+    {
+      "id": "rb-l6-ticketing-key",
+      "file": "keys/ticketing-key.pem",
+      "line": 1,
+      "algorithm": "RSA-2048",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "RSA private key for the ticketing system, throwaway test material"
+    },
+    {
+      "id": "rb-l1-random",
+      "file": "lib/badge_press/codes.rb",
+      "line": 12,
+      "algorithm": "Random MT19937 PRNG",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "pickup code drawn from Random, a predictable generator"
+    },
+    {
+      "id": "rb-l1-argon2",
+      "file": "lib/badge_press/desk_login.rb",
+      "line": 16,
+      "algorithm": "Argon2id",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "desk password hash"
+    },
+    {
+      "id": "rb-l2-sha256",
+      "file": "lib/badge_press/fingerprint.rb",
+      "line": 15,
+      "algorithm": "SHA-256",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "lib/badge_press/fingerprint.rb",
+          "line": 10
+        }
+      ],
+      "note": "aliased constant: OpenSSL::Digest::SHA256 as ContentName"
+    },
+    {
+      "id": "rb-l1-hmac",
+      "file": "lib/badge_press/fingerprint.rb",
+      "line": 19,
+      "algorithm": "HMAC-SHA-256",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "tag the reprint desk checks"
+    },
+    {
+      "id": "rb-l1-ed25519",
+      "file": "lib/badge_press/identity.rb",
+      "line": 13,
+      "algorithm": "Ed25519",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "badge signing key: RbNaCl::SigningKey"
+    },
+    {
+      "id": "rb-l1-ecdsa",
+      "file": "lib/badge_press/identity.rb",
+      "line": 14,
+      "algorithm": "ECDSA-P256",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "venue mutual TLS key"
+    },
+    {
+      "id": "rb-l1-rsa",
+      "file": "lib/badge_press/identity.rb",
+      "line": 15,
+      "algorithm": "RSA-2048",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "ticketing system key"
+    },
+    {
+      "id": "rb-l2-secretbox",
+      "file": "lib/badge_press/kiosk_box.rb",
+      "line": 14,
+      "algorithm": "XSalsa20-Poly1305",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "lib/badge_press/kiosk_box.rb",
+          "line": 8
+        }
+      ],
+      "note": "aliased constant: RbNaCl::SecretBox as Crate"
+    },
+    {
+      "id": "rb-l1-tls-groups",
+      "file": "lib/badge_press/listener.rb",
+      "line": 13,
+      "algorithm": "X25519MLKEM768",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "TLS 1.3 key exchange groups, hybrid first"
+    },
+    {
+      "id": "rb-l1-mldsa",
+      "file": "lib/badge_press/programme.rb",
+      "line": 13,
+      "algorithm": "ML-DSA-65",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "programme signing key"
+    },
+    {
+      "id": "rb-l1-slhdsa",
+      "file": "lib/badge_press/programme.rb",
+      "line": 14,
+      "algorithm": "SLH-DSA",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "archive countersigning key, parameter set SHA2-128s"
+    },
+    {
+      "id": "rb-l1-aesgcm",
+      "file": "lib/badge_press/sealer.rb",
+      "line": 15,
+      "algorithm": "AES-256-GCM",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "attendee record AEAD"
+    },
+    {
+      "id": "rb-l3-wrapper",
+      "file": "lib/badge_press/trays.rb",
+      "line": 17,
+      "algorithm": "AES-256-GCM",
+      "layer": 3,
+      "layer_name": "wrapper function",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "lib/badge_press/trays.rb",
+          "line": 32
+        }
+      ],
+      "note": "AEAD reached only through the tray table; the helper is in sealer.rb"
+    },
+    {
+      "id": "rb-l1-mlkem",
+      "file": "lib/badge_press/venue_link.rb",
+      "line": 10,
+      "algorithm": "ML-KEM-768",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "venue key agreement"
+    }
+  ]
+}
