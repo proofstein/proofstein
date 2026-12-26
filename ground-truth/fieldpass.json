@@ -1,0 +1,269 @@
+{
+  "project": "fieldpass",
+  "language": "kotlin",
+  "corpus_path": "corpus/kotlin/fieldpass",
+  "build": [
+    "gradle build",
+    "gradle run --args=config/fieldpass.properties"
+  ],
+  "description": "Offline access pass app: seals passes on the phone, signs them for a site gate, agrees a post-quantum gate link key.",
+  "toolchain": {
+    "gradle": "9.9+",
+    "kotlin": "2.5.0",
+    "jdk_build": "21+",
+    "notes": "The Android Keystore and AndroidX Security code is compiled against the Android 17 framework classes of org.robolectric:android-all and the AndroidX Security 1.1.0 library; no Android SDK is used and no APK is built. gradle run exercises the JDK and Bouncy Castle code only."
+  },
+  "layer_counts": {
+    "1": 10,
+    "2": 2,
+    "3": 1,
+    "4": 6,
+    "5": 1,
+    "6": 3
+  },
+  "asset_count": 23,
+  "assets": [
+    {
+      "id": "kt-dep-conscrypt",
+      "file": "build.gradle.kts",
+      "line": 61,
+      "algorithm": "conscrypt-android",
+      "layer": 5,
+      "layer_name": "declared dependency, not called",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "declared crypto dependency (provides a TLS stack and JCA ciphers); never called by the app"
+    },
+    {
+      "id": "kt-l4-prop-cipher",
+      "file": "config/fieldpass.properties",
+      "line": 8,
+      "algorithm": "AES-256-GCM",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "pass AEAD selected by config"
+    },
+    {
+      "id": "kt-l4-prop-sig",
+      "file": "config/fieldpass.properties",
+      "line": 9,
+      "algorithm": "ECDSA-P256",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "pass signature selected by config"
+    },
+    {
+      "id": "kt-l4-prop-kem",
+      "file": "config/fieldpass.properties",
+      "line": 10,
+      "algorithm": "ML-KEM-768",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "gate link key agreement selected by config"
+    },
+    {
+      "id": "kt-l4-prop-beacon",
+      "file": "config/fieldpass.properties",
+      "line": 11,
+      "algorithm": "ChaCha20-Poly1305",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "gate beacon AEAD selected by config"
+    },
+    {
+      "id": "kt-l4-prop-hash",
+      "file": "config/fieldpass.properties",
+      "line": 13,
+      "algorithm": "SHA-512",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "pass reference hash selected by config"
+    },
+    {
+      "id": "kt-l6-dispatch-cert",
+      "file": "keys/dispatch-cert.pem",
+      "line": 1,
+      "algorithm": "RSA-3072",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 presented to the dispatch office, throwaway test material"
+    },
+    {
+      "id": "kt-l6-dispatch-key",
+      "file": "keys/dispatch-key.pem",
+      "line": 1,
+      "algorithm": "RSA-3072",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "RSA private key for the dispatch office, throwaway test material"
+    },
+    {
+      "id": "kt-l6-pass-key",
+      "file": "keys/pass-signing-key.pem",
+      "line": 1,
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 P-256 pass signing key, throwaway test material"
+    },
+    {
+      "id": "kt-l2-chacha",
+      "file": "src/main/kotlin/io/proofstein/fieldpass/crypto/Beacon.kt",
+      "line": 19,
+      "algorithm": "ChaCha20-Poly1305",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/main/kotlin/io/proofstein/fieldpass/crypto/Beacon.kt",
+          "line": 3
+        }
+      ],
+      "note": "aliased import: Bouncy Castle ChaCha20Poly1305 imported as BeaconCipher"
+    },
+    {
+      "id": "kt-l1-rsa",
+      "file": "src/main/kotlin/io/proofstein/fieldpass/crypto/DispatchKey.kt",
+      "line": 20,
+      "algorithm": "RSA-3072",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "dispatch office key"
+    },
+    {
+      "id": "kt-l1-aesgcm",
+      "file": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+      "line": 17,
+      "algorithm": "AES-256-GCM",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "pass AEAD through the JDK"
+    },
+    {
+      "id": "kt-l2-sha512",
+      "file": "src/main/kotlin/io/proofstein/fieldpass/crypto/Fingerprint.kt",
+      "line": 8,
+      "algorithm": "SHA-512",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "aliased import: java.security.MessageDigest imported as Checksum"
+    },
+    {
+      "id": "kt-l1-mlkem",
+      "file": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+      "line": 29,
+      "algorithm": "ML-KEM-768",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "gate link key agreement through Bouncy Castle"
+    },
+    {
+      "id": "kt-l1-pbkdf2",
+      "file": "src/main/kotlin/io/proofstein/fieldpass/crypto/Pin.kt",
+      "line": 12,
+      "algorithm": "PBKDF2-HMAC-SHA256",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "unlock PIN stretching"
+    },
+    {
+      "id": "kt-l1-masterkey",
+      "file": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceFiles.kt",
+      "line": 14,
+      "algorithm": "AES-256-GCM",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "AndroidX Security master key scheme"
+    },
+    {
+      "id": "kt-l1-encrypted-file",
+      "file": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceFiles.kt",
+      "line": 21,
+      "algorithm": "AES-256-GCM",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "AndroidX Security EncryptedFile scheme for the crew roster"
+    },
+    {
+      "id": "kt-l1-keystore-aes",
+      "file": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceKeys.kt",
+      "line": 22,
+      "algorithm": "AES-256-GCM",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "Android Keystore key that seals passes at rest"
+    },
+    {
+      "id": "kt-l1-keystore-ec",
+      "file": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceKeys.kt",
+      "line": 39,
+      "algorithm": "ECDSA-P256",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "Android Keystore key that signs the pass shown at a gate"
+    },
+    {
+      "id": "kt-l1-keystore-mldsa",
+      "file": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceKeys.kt",
+      "line": 48,
+      "algorithm": "ML-DSA-65",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "Android Keystore key that signs the movement report"
+    },
+    {
+      "id": "kt-l1-random",
+      "file": "src/main/kotlin/io/proofstein/fieldpass/store/GateCodes.kt",
+      "line": 12,
+      "algorithm": "kotlin.random.Random PRNG",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "gate code drawn from kotlin.random.Random seeded with the time, a predictable generator"
+    },
+    {
+      "id": "kt-l3-wrapper",
+      "file": "src/main/kotlin/io/proofstein/fieldpass/store/PassStore.kt",
+      "line": 22,
+      "algorithm": "AES-256-GCM",
+      "layer": 3,
+      "layer_name": "wrapper function",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/main/kotlin/io/proofstein/fieldpass/store/PassStore.kt",
+          "line": 37
+        }
+      ],
+      "note": "AEAD reached only through the store table; its helper is in crypto/Envelope.kt"
+    },
+    {
+      "id": "kt-l4-xml-pin",
+      "file": "src/main/res/xml/network_security_config.xml",
+      "line": 8,
+      "algorithm": "SHA-256",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "certificate pin digest selected by the network security config"
+    }
+  ]
+}

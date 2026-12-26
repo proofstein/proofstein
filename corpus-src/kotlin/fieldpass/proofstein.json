@@ -1,0 +1,77 @@
+{
+  "description": "Offline access pass app: seals passes on the phone, signs them for a site gate, agrees a post-quantum gate link key.",
+  "build": [
+    "gradle build",
+    "gradle run --args=config/fieldpass.properties"
+  ],
+  "toolchain": {
+    "gradle": "9.9+",
+    "kotlin": "2.5.0",
+    "jdk_build": "21+",
+    "notes": "The Android Keystore and AndroidX Security code is compiled against the Android 17 framework classes of org.robolectric:android-all and the AndroidX Security 1.1.0 library; no Android SDK is used and no APK is built. gradle run exercises the JDK and Bouncy Castle code only."
+  },
+  "file_assets": [
+    {
+      "id": "kt-l6-pass-key",
+      "path": "keys/pass-signing-key.pem",
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 P-256 pass signing key, throwaway test material"
+    },
+    {
+      "id": "kt-l6-dispatch-key",
+      "path": "keys/dispatch-key.pem",
+      "algorithm": "RSA-3072",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "RSA private key for the dispatch office, throwaway test material"
+    },
+    {
+      "id": "kt-l6-dispatch-cert",
+      "path": "keys/dispatch-cert.pem",
+      "algorithm": "RSA-3072",
+      "layer": 6,
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 presented to the dispatch office, throwaway test material"
+    }
+  ],
+  "holdout": {
+    "variant_name": "crewbadge",
+    "seed": 29,
+    "rename_symbols": {
+      "SealedStore": "WrappedStore",
+      "openStore": "resolveStore",
+      "storeTable": "shelfTable",
+      "Envelope": "Wrapping",
+      "sealed-memory": "wrapped-memory",
+      "BeaconCipher": "PingCipher",
+      "Checksum": "ContentDigest",
+      "GateCodes": "DoorCodes",
+      "newSalt": "freshSalt",
+      "GateLink": "DoorLink",
+      "createPassKey": "makeBadgeKey",
+      "createSealingKey": "makeWrappingKey",
+      "createArchiveKey": "makeReportKey"
+    },
+    "rename_files": {
+      "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt": "src/main/kotlin/io/proofstein/fieldpass/crypto/Wrapping.kt",
+      "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt": "src/main/kotlin/io/proofstein/fieldpass/crypto/DoorLink.kt",
+      "src/main/kotlin/io/proofstein/fieldpass/store/GateCodes.kt": "src/main/kotlin/io/proofstein/fieldpass/store/DoorCodes.kt"
+    },
+    "substitutions": [
+      {
+        "from": "ML-KEM-768",
+        "to": "ML-KEM-1024",
+        "from_algorithm": "ML-KEM-768",
+        "to_algorithm": "ML-KEM-1024"
+      },
+      {
+        "from": "ml_kem_768",
+        "to": "ml_kem_1024",
+        "from_algorithm": "ML-KEM-768",
+        "to_algorithm": "ML-KEM-1024"
+      }
+    ]
+  }
+}
