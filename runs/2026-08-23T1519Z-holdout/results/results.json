@@ -405,7 +405,7 @@
         },
         {
           "id": "py-l3-wrapper",
-          "algorithm": "AES-128-GCM",
+          "algorithm": "AES-256-GCM",
           "layer": 3,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -415,7 +415,7 @@
         },
         {
           "id": "py-l1-aesgcm",
-          "algorithm": "AES-128-GCM",
+          "algorithm": "AES-256-GCM",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -697,7 +697,7 @@
         },
         {
           "id": "py-l3-wrapper",
-          "algorithm": "AES-128-GCM",
+          "algorithm": "AES-256-GCM",
           "layer": 3,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -707,7 +707,7 @@
         },
         {
           "id": "py-l1-aesgcm",
-          "algorithm": "AES-128-GCM",
+          "algorithm": "AES-256-GCM",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": true,
@@ -2117,7 +2117,7 @@
         },
         {
           "id": "go-l1-mlkem",
-          "algorithm": "ML-KEM-1024",
+          "algorithm": "ML-KEM-768",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -2369,7 +2369,7 @@
         },
         {
           "id": "go-l1-mlkem",
-          "algorithm": "ML-KEM-1024",
+          "algorithm": "ML-KEM-768",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": true,
