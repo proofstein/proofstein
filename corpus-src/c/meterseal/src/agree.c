@@ -19,7 +19,7 @@ int ms_agree_offer(uint8_t *public_key, size_t public_key_size, size_t *public_k
 
 	mbedtls_ecdh_init(&ctx);
 
-	if (mbedtls_ecdh_setup(&ctx, MBEDTLS_ECP_DP_CURVE25519) != 0) /*@PS c2-l1-x25519|X25519|1|algorithm|link key agreement with the concentrator */
+	if (mbedtls_ecdh_setup(&ctx, MBEDTLS_ECP_DP_CURVE25519) != 0) /*@PS c2-l1-x25519|ECDH-X25519|1|algorithm|link key agreement with the concentrator */
 		goto out;
 
 	if (mbedtls_ecdh_make_public(&ctx, public_key_len, public_key, public_key_size,
