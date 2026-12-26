@@ -1,0 +1,209 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:d3fb6897-532b-4bd7-b6c5-0fd893759d88",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:43:00Z",
+    "tools": {
+      "services": [
+        {
+          "provider": {
+            "name": "PQCA"
+          },
+          "name": "cbomkit-theia",
+          "version": "edge",
+          "services": [
+            {
+              "name": "OpenSSL Config Plugin"
+            },
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "Problematic CA Detection Plugin"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "1502ba9d-b248-4c1a-8943-314e0f0c5df0",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/handheld-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "cf6773bb-c2f6-46dc-85df-df16891b1418",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/handheld-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "402bd5af-973e-4e3f-a9ef-297025e4c885",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/handheld-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "bcc8efa6-8e98-4c77-9756-ceaf9a43f2cf",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/handheld-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "c854741b-ef24-41fe-bcfb-0c76fe4ffd61",
+      "type": "cryptographic-asset",
+      "name": "RSA-3072",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/handheld-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "bcc8efa6-8e98-4c77-9756-ceaf9a43f2cf",
+          "value": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAw16INx/L4O4H41UwDXoTd3SjObU2kU3r1FmVwxkxSqkFRgGZyPaCynOpLH31dlz/levM4HBWjsa3QLOh+L4O7WK0j8b6negMXwh8zypCZoDnjS88IQnJtabiE1lUXpwWJf9PtO22GON17owqbCJjbBElfoYnmHuJCSueGFT0fnrot2L8ztIk5X+vifajFsrJdGx4Fw/PYsHdxhLWHKJRmbHC+5gaIy8eMPPSwW1DzaDZ5akynK2XXpJ8BH60Ox+mewhLOpQlX0Dp5ZAzMDAZziSLc37948eX9Hlkuhf5fCofIGupNBvZWhuhjlhAFfAiNnOt40Nq8jRg/PvO9e5u0XB6EbTJ08NNK2cul0bFe4igHX2aqu+xwR11OJq+gpUV+9mNSWZ8D3IIuZzuc/JfSsQ/NJ915+RWK4l6rHM4vXITi3wFziJJrxKaHgmATVKurwo5Bj5BJJKli6n8hj24czXLSUMHZmJlpLfhvJYhAqBGcX30Zo8aT9Uv1IRU+iSrAgMBAAE=",
+          "size": 3072,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "f2e78b70-8bbe-40a1-8c68-463a993b5b9c",
+      "type": "cryptographic-asset",
+      "name": "dispatch.courier.internal",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/handheld-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "dispatch.courier.internal",
+          "issuerName": "dispatch.courier.internal",
+          "notValidBefore": "2026-12-26T00:10:16Z",
+          "notValidAfter": "2036-12-23T00:10:16Z",
+          "signatureAlgorithmRef": "402bd5af-973e-4e3f-a9ef-297025e4c885",
+          "subjectPublicKeyRef": "c854741b-ef24-41fe-bcfb-0c76fe4ffd61",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem"
+        }
+      }
+    },
+    {
+      "bom-ref": "876055fa-247a-4660-bcd5-3eac6caead36",
+      "type": "cryptographic-asset",
+      "name": "RSA-3072",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/handheld-key.pem",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 3072,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "402bd5af-973e-4e3f-a9ef-297025e4c885",
+      "dependsOn": [
+        "1502ba9d-b248-4c1a-8943-314e0f0c5df0",
+        "cf6773bb-c2f6-46dc-85df-df16891b1418"
+      ]
+    }
+  ]
+}

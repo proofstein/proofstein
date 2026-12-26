@@ -1,0 +1,1463 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:abeefed5-e0e1-4731-bfe5-0aa7c8b9070f",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:42:52Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "bom-ref": "tool-pqprobe",
+          "name": "pqprobe",
+          "version": "5.4.4"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pqprobe:filesScanned",
+        "value": "28"
+      },
+      {
+        "name": "pqprobe:findings",
+        "value": "34"
+      },
+      {
+        "name": "pqprobe:unmapped:doc_claim",
+        "value": "1"
+      },
+      {
+        "name": "pqprobe:uncorroborated:comment",
+        "value": "1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "algorithm-412c9d1e4b25508f",
+      "name": "BouncyCastle.Cryptography",
+      "version": "[2.6.2]",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "dotnet"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:pqcReady",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "RSA, ECDSA, AES, ML-KEM, ML-DSA"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "BouncyCastle.Cryptography",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "ClaimsDesk.csproj",
+            "line": 15,
+            "additionalContext": "The project depends on BouncyCastle.Cryptography, which provides RSA, ECDSA, AES, ML-KEM and ML-DSA."
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "algorithm-9b96280ea3ae50e5",
+      "name": "NSec.Cryptography",
+      "version": "[25.4.0]",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "dotnet"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "X25519, Ed25519, AES-GCM, BLAKE2b"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "NSec.Cryptography",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "ClaimsDesk.csproj",
+            "line": 17,
+            "additionalContext": "The project depends on NSec.Cryptography, which provides X25519, Ed25519, AES-GCM and BLAKE2b."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-a70b4b0102d87e8a",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ],
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.42"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "AES-256-GCM",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/claims-desk.json",
+            "line": 7,
+            "symbol": "documentCipher",
+            "additionalContext": "documentCipher selects AES-256-GCM."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-54c1c793dcfb6a0d",
+      "name": "AES-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call site does not reveal the AES key size"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "AES-GCM",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Crypto/DocumentCipher.cs",
+            "line": 21,
+            "additionalContext": "AES-GCM authenticated encryption is in use."
+          },
+          {
+            "location": "Storage/DocumentStore.cs",
+            "line": 16,
+            "symbol": "DocumentCipher.Seal",
+            "additionalContext": "calls DocumentCipher.Seal in Crypto/DocumentCipher.cs"
+          },
+          {
+            "location": "Storage/DocumentStore.cs",
+            "line": 17,
+            "symbol": "DocumentCipher.Seal",
+            "additionalContext": "calls DocumentCipher.Seal in Crypto/DocumentCipher.cs"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-5a8d2184988e9c63",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ChaCha20-Poly1305",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Crypto/AssessorBundle.cs",
+            "line": 16,
+            "additionalContext": "ChaCha20-Poly1305 authenticated encryption is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-14de25535b8e424f",
+      "name": "EC (unspecified curve)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "EC (unspecified curve)",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Crypto/DeskIdentity.cs",
+            "line": 24,
+            "additionalContext": "This code uses elliptic curve cryptography, which is not quantum-safe."
+          },
+          {
+            "location": "Program.cs",
+            "line": 23,
+            "symbol": "DeskIdentity.Generate",
+            "additionalContext": "calls DeskIdentity.Generate in Crypto/DeskIdentity.cs"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-09d59c49ebea1d5f",
+      "name": "ECDH-P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "curve": "P-256",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDH-P-256",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Crypto/Windows/MachineKeys.cs",
+            "line": 24,
+            "additionalContext": "ECDH-P256 key is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-0457e2f441ea30ce",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:composition",
+          "value": "implied"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.6,
+            "concludedValue": "ECDSA",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.6,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/policy-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=claims-north.insurer.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-256 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-82b090d93bf226a4",
+      "name": "ECDSA-P-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "P-384",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA-P-384",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Crypto/Windows/MachineKeys.cs",
+            "line": 16,
+            "additionalContext": "ECDSA-P384 key generation is not quantum-safe."
+          },
+          {
+            "location": "Crypto/Windows/MachineKeys.cs",
+            "line": 17,
+            "additionalContext": "ECDSA-P384 key is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-51252194b1cc2f96",
+      "name": "ECDSA-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA-SHA256",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/policy-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=claims-north.insurer.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-256 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-733b8576e83567de",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "Ed25519",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Crypto/DecisionSigner.cs",
+            "line": 25,
+            "symbol": "new",
+            "additionalContext": "Ed25519 signer is not quantum-safe."
+          },
+          {
+            "location": "Crypto/DecisionSigner.cs",
+            "line": 26,
+            "symbol": "new",
+            "additionalContext": "Ed25519 key is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-1dac6d43c3a53767",
+      "name": "ML-DSA-65",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "65",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.3.18"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "pqc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ML-DSA-65",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "pqc"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "pqc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Crypto/DecisionSigner.cs",
+            "line": 18,
+            "symbol": "MLDsaAlgorithm.MLDsa65",
+            "additionalContext": "This code uses ML-DSA-65, a post-quantum algorithm."
+          },
+          {
+            "location": "config/claims-desk.json",
+            "line": 8,
+            "symbol": "decisionSignature",
+            "additionalContext": "decisionSignature selects ML-DSA-65."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-345633c0bc4cda3d",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.4.2"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "pqc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ML-KEM-768",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "pqc"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "pqc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Crypto/ReinsurerLink.cs",
+            "line": 14,
+            "symbol": "MLKemAlgorithm.MLKem768",
+            "additionalContext": "This code uses ML-KEM-768, a post-quantum algorithm."
+          },
+          {
+            "location": "config/claims-desk.json",
+            "line": 9,
+            "symbol": "reinsurerKeyAgreement",
+            "additionalContext": "reinsurerKeyAgreement selects ML-KEM-768."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-0347b4d5303925a9",
+      "name": "PBKDF2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        },
+        "oid": "1.2.840.113549.1.5.12"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "PBKDF2",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Crypto/Access.cs",
+            "line": 14,
+            "additionalContext": "PBKDF2 key derivation (Rfc2898DeriveBytes) is in use. Check that the iteration count is at least 600000, as OWASP recommended in ."
+          },
+          {
+            "location": "config/claims-desk.json",
+            "line": 12,
+            "symbol": "passwordHash",
+            "additionalContext": "passwordHash selects PBKDF2."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-ffb931ce01575704",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "rsa"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "rsa"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Crypto/DeskIdentity.cs",
+            "line": 23,
+            "additionalContext": "RSA key generation is not quantum-safe."
+          },
+          {
+            "location": "Program.cs",
+            "line": 23,
+            "symbol": "DeskIdentity.Generate",
+            "additionalContext": "calls DeskIdentity.Generate in Crypto/DeskIdentity.cs"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-e5fda3cf8c259831",
+      "name": "SHA-2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call site names the SHA-2 family without a determinable digest length"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "SHA-2",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Crypto/Access.cs",
+            "line": 14,
+            "additionalContext": "SHA-2 hash is in use."
+          },
+          {
+            "location": "Crypto/DeskIdentity.cs",
+            "line": 30,
+            "additionalContext": "SHA-2 hash is in use."
+          },
+          {
+            "location": "Crypto/Fingerprints.cs",
+            "line": 13,
+            "additionalContext": "SHA-2 hash is in use."
+          },
+          {
+            "location": "Crypto/Windows/MachineKeys.cs",
+            "line": 18,
+            "additionalContext": "SHA-2 hash is in use."
+          },
+          {
+            "location": "Program.cs",
+            "line": 20,
+            "symbol": "Fingerprints.Of",
+            "additionalContext": "calls Fingerprints.Of in Crypto/Fingerprints.cs"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-67b02b3deb9f92c9",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "SHA-256",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/claims-desk.json",
+            "line": 11,
+            "symbol": "fingerprintHash",
+            "additionalContext": "fingerprintHash selects SHA-256."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-f82b670f05fc6887",
+      "name": "SLH-DSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the parameter set is not named, so no OID or NIST security category is asserted"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "pqc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "SLH-DSA",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.5,
+                "value": "pqc"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "pqc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Crypto/ArchiveSeal.cs",
+            "line": 14,
+            "symbol": "SlhDsa.GenerateKey",
+            "additionalContext": "This code uses SLH-DSA, a post-quantum algorithm."
+          },
+          {
+            "location": "config/claims-desk.json",
+            "line": 10,
+            "symbol": "archiveSeal",
+            "additionalContext": "archiveSeal selects SLH-DSA."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-a98e82cdf9aa9880",
+      "name": "System.Random",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "cryptoFunctions": [
+            "generate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "no-crypto-context"
+        },
+        {
+          "name": "pqprobe:cryptographicallySecure",
+          "value": "false"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "insecure_random"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "low"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "System.Random",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "insecure_random"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Crypto/Access.cs",
+            "line": 21,
+            "additionalContext": "System.Random is not a cryptographically secure random number generator. Use RandomNumberGenerator instead."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate-68be3ab5aecc4ae2",
+      "name": "X.509 certificate: CN=claims-north.insurer.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=claims-north.insurer.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "issuerName": "CN=claims-north.insurer.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "notValidBefore": "2026-12-26T00:10:25Z",
+          "notValidAfter": "2036-12-23T00:10:25Z",
+          "signatureAlgorithmRef": "algorithm-51252194b1cc2f96",
+          "subjectPublicKeyRef": "key-ffdc56681f3ea95e",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:certificateEncoding",
+          "value": "PEM"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:serialNumber",
+          "value": "276712424757272024671656446037615918124661397094"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X.509 certificate: CN=claims-north.insurer.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/policy-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=claims-north.insurer.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-256 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-fd60c2d1dda65d54",
+      "name": "TLS 1.3 (config/claims-desk.json)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "TLS 1.3 (config/claims-desk.json)",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/claims-desk.json",
+            "line": 13,
+            "symbol": "minimumTls",
+            "additionalContext": "minimumTls selects protocol TLSv1.3."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-e2d04042214f0b0c",
+      "name": "EC private key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-14de25535b8e424f"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "EC private key",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/policy-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds an EC private key, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-ffdc56681f3ea95e",
+      "name": "ECDSA public key (P-256) of CN=claims-north.insurer.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "algorithm-0457e2f441ea30ce",
+          "size": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA public key (P-256) of CN=claims-north.insurer.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/policy-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=claims-north.insurer.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-256 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-df6d2455ed8d11c7",
+      "name": "RSA private key (PKCS#8)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-ffb931ce01575704",
+          "size": 3072
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "rsa"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA private key (PKCS#8)",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "rsa"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/desk-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds a 3072-bit RSA private key in PKCS#8 format, which is not quantum-safe."
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "algorithm-0347b4d5303925a9"
+    },
+    {
+      "ref": "algorithm-0457e2f441ea30ce"
+    },
+    {
+      "ref": "algorithm-09d59c49ebea1d5f"
+    },
+    {
+      "ref": "algorithm-14de25535b8e424f"
+    },
+    {
+      "ref": "algorithm-1dac6d43c3a53767"
+    },
+    {
+      "ref": "algorithm-345633c0bc4cda3d"
+    },
+    {
+      "ref": "algorithm-412c9d1e4b25508f"
+    },
+    {
+      "ref": "algorithm-51252194b1cc2f96",
+      "dependsOn": [
+        "algorithm-67b02b3deb9f92c9"
+      ]
+    },
+    {
+      "ref": "algorithm-54c1c793dcfb6a0d"
+    },
+    {
+      "ref": "algorithm-5a8d2184988e9c63"
+    },
+    {
+      "ref": "algorithm-67b02b3deb9f92c9"
+    },
+    {
+      "ref": "algorithm-733b8576e83567de"
+    },
+    {
+      "ref": "algorithm-82b090d93bf226a4"
+    },
+    {
+      "ref": "algorithm-9b96280ea3ae50e5"
+    },
+    {
+      "ref": "algorithm-a70b4b0102d87e8a"
+    },
+    {
+      "ref": "algorithm-a98e82cdf9aa9880"
+    },
+    {
+      "ref": "algorithm-e5fda3cf8c259831"
+    },
+    {
+      "ref": "algorithm-f82b670f05fc6887"
+    },
+    {
+      "ref": "algorithm-ffb931ce01575704"
+    },
+    {
+      "ref": "certificate-68be3ab5aecc4ae2",
+      "dependsOn": [
+        "algorithm-51252194b1cc2f96",
+        "key-ffdc56681f3ea95e"
+      ]
+    },
+    {
+      "ref": "key-df6d2455ed8d11c7",
+      "dependsOn": [
+        "algorithm-ffb931ce01575704"
+      ]
+    },
+    {
+      "ref": "key-e2d04042214f0b0c",
+      "dependsOn": [
+        "algorithm-14de25535b8e424f"
+      ]
+    },
+    {
+      "ref": "key-ffdc56681f3ea95e",
+      "dependsOn": [
+        "algorithm-0457e2f441ea30ce"
+      ]
+    },
+    {
+      "ref": "protocol-fd60c2d1dda65d54"
+    }
+  ]
+}

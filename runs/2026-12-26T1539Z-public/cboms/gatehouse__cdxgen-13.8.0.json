@@ -1,0 +1,545 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:b2296b6d-523d-4eb2-9912-08360af4934e",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-26T15:41:59Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "go"
+        },
+        {
+          "name": "trustinspector",
+          "version": "4.3.1",
+          "description": "cdxgen trust-material inspection helper for repository keys, certificate stores, macOS code-signing, notarization, and Windows trust policy inventory.",
+          "purl": "pkg:generic/github.com/cdxgen/cdxgen-plugins-bin/trustinspector-cdxgen@4.3.1",
+          "bom-ref": "pkg:generic/github.com/cdxgen/cdxgen-plugins-bin/trustinspector-cdxgen@4.3.1",
+          "type": "application",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "714dad5fdd6b2be8f52cec750b812187a55e5a9ee7707ea9764b969fd732b8d5"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/cdxgen/cdxgen-plugins-bin/tree/main/thirdparty/trustinspector"
+            },
+            {
+              "type": "issue-tracker",
+              "url": "https://github.com/cdxgen/cdxgen/issues"
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:plugin:manifest:name",
+              "value": "trustinspector"
+            },
+            {
+              "name": "internal:binary_path",
+              "value": "plugins/trustinspector/trustinspector-cdxgen-linux-amd64"
+            }
+          ],
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ]
+        },
+        {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.8.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.8.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.8.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "component": {
+      "name": "github.com/proofstein/gatehouse",
+      "type": "application",
+      "purl": "pkg:golang/github.com/proofstein/gatehouse",
+      "bom-ref": "pkg:golang/github.com/proofstein/gatehouse",
+      "properties": [
+        {
+          "name": "cdx:golem:callGraphMode",
+          "value": "static"
+        },
+        {
+          "name": "cdx:golem:dataFlowCallGraphMode",
+          "value": "static"
+        },
+        {
+          "name": "cdx:golem:dataFlowMode",
+          "value": "none"
+        },
+        {
+          "name": "cdx:golem:dataFlowPacks",
+          "value": "all"
+        },
+        {
+          "name": "cdx:golem:diagnosticCount",
+          "value": "1"
+        },
+        {
+          "name": "cdx:golem:goDirectiveVersion",
+          "value": "1.24.0"
+        },
+        {
+          "name": "cdx:golem:includeAllFlows",
+          "value": "false"
+        },
+        {
+          "name": "cdx:golem:noRecurse",
+          "value": "false"
+        },
+        {
+          "name": "cdx:golem:toolVersion",
+          "value": "4.3.1"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "cdx:bom:componentNamespaces",
+        "value": "github.com/cloudflare\\ngolang.org/x"
+      },
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../src/go.mod\\n../src/testdata/site-cert.pem\\n../testdata/sheet-key.pem\\n../testdata/site-key.pem"
+      },
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "golang"
+      }
+    ]
+  },
+  "components": [
+    {
+      "group": "",
+      "name": "github.com/cloudflare/circl",
+      "version": "v1.6.1",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cea22a48f227772061d5b8cb5550c730fa552aaa7c4aefd5fba31e0f3cd0050d"
+        }
+      ],
+      "purl": "pkg:golang/github.com/cloudflare/circl@v1.6.1",
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/cloudflare/circl@v1.6.1",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/go.mod"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.7,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.7,
+                "value": "../src/go.mod"
+              }
+            ],
+            "concludedValue": "../src/go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "golang.org/x/crypto",
+      "version": "v0.45.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8cc06bbcaba3db7313953d1b4043817001349a383c98af515c58511fa9f21774"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/crypto@v0.45.0",
+      "type": "library",
+      "bom-ref": "pkg:golang/golang.org/x/crypto@v0.45.0",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/go.mod"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.7,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.7,
+                "value": "../src/go.mod"
+              }
+            ],
+            "concludedValue": "../src/go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "golang.org/x/sys",
+      "version": "v0.38.0",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "df2656c5a2630660965ea84dd6a874d8090e9c2435a682baa05f9aef158be867"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/sys@v0.38.0",
+      "type": "library",
+      "bom-ref": "pkg:golang/golang.org/x/sys@v0.38.0",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/go.mod"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.5,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.5,
+                "value": "../src/go.mod"
+              }
+            ],
+            "concludedValue": "../src/go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sheet-key.pem",
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Ftestdata%2Fsheet-key.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/testdata/sheet-key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../testdata/sheet-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "site-key.pem",
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Ftestdata%2Fsite-key.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "EC"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/testdata/site-key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../testdata/site-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/algorithm/ECDSA-SHA256@1.2.840.10045.4.3.2",
+      "name": "ECDSA-SHA256",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.4.3.2",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/algorithm/ECDSA@1.2.840.10045.2.1",
+      "name": "ECDSA",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/certificate/gatehouse.site.internal@sha256:8350318c5ec4fbd1cf96f174c22e80bb9f5c35cb5b58013c519f0f4168d163ca",
+      "name": "gatehouse.site.internal",
+      "type": "cryptographic-asset",
+      "version": "8350318c5ec4fbd1cf96f174c22e80bb9f5c35cb5b58013c519f0f4168d163ca",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "325b807cc6348c464444aba24563382a66bf6413"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e32a718502667801d10324b7a0a8ff751510e4c4f45d1a035ac40524240c69ba"
+        }
+      ],
+      "description": "CN=gatehouse.site.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        },
+        "certificateProperties": {
+          "subjectName": "CN=gatehouse.site.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "issuerName": "CN=gatehouse.site.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "notValidBefore": "2026-12-26T00:05:47Z",
+          "notValidAfter": "2036-12-23T00:05:47Z",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem",
+          "subjectPublicKeyRef": "crypto/public-key/ECDSA-P384@spki-sha256:00af088e1a3d4fc2845d3c6ccd24f4fd161f354cc89a86f57217c2c3497affc2",
+          "signatureAlgorithmRef": "crypto/algorithm/ECDSA-SHA256@1.2.840.10045.4.3.2"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/src/testdata/site-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:algorithm",
+          "value": "ECDSA"
+        },
+        {
+          "name": "cdx:crypto:authorityKeyId",
+          "value": "2ddf827b9feedd70949d9e0df17fe56158b9fb28"
+        },
+        {
+          "name": "cdx:crypto:certRole",
+          "value": "root"
+        },
+        {
+          "name": "cdx:crypto:fingerprint",
+          "value": "8350318c5ec4fbd1cf96f174c22e80bb9f5c35cb5b58013c519f0f4168d163ca"
+        },
+        {
+          "name": "cdx:crypto:isCA",
+          "value": "true"
+        },
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        },
+        {
+          "name": "cdx:crypto:selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "cdx:crypto:signatureAlgorithm",
+          "value": "ECDSA-SHA256"
+        },
+        {
+          "name": "cdx:crypto:signatureAlgorithmOid",
+          "value": "1.2.840.10045.4.3.2"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256",
+          "value": "00af088e1a3d4fc2845d3c6ccd24f4fd161f354cc89a86f57217c2c3497affc2"
+        },
+        {
+          "name": "cdx:crypto:subjectKeyId",
+          "value": "2ddf827b9feedd70949d9e0df17fe56158b9fb28"
+        },
+        {
+          "name": "cdx:crypto:trustDomain",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/testdata/site-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/public-key/ECDSA-P384@spki-sha256:00af088e1a3d4fc2845d3c6ccd24f4fd161f354cc89a86f57217c2c3497affc2",
+      "name": "ECDSA-P384",
+      "type": "cryptographic-asset",
+      "version": "00af088e1a3d4fc2845d3c6ccd24f4fd161f354cc89a86f57217c2c3497affc2",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 384,
+          "format": "SPKI",
+          "id": "2ddf827b9feedd70949d9e0df17fe56158b9fb28",
+          "algorithmRef": "crypto/algorithm/ECDSA@1.2.840.10045.2.1"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/src/testdata/site-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "certificate"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256",
+          "value": "00af088e1a3d4fc2845d3c6ccd24f4fd161f354cc89a86f57217c2c3497affc2"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256Base64",
+          "value": "AK8Ijho9T8KEXTxszST0/RYfNUzImob1chfCw0l6/8I="
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [
+    {
+      "ref": "pkg:golang/github.com/cloudflare/circl@v1.6.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/proofstein/gatehouse",
+      "dependsOn": [
+        "pkg:golang/github.com/cloudflare/circl@v1.6.1",
+        "pkg:golang/golang.org/x/crypto@v0.45.0"
+      ]
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/crypto@v0.45.0",
+      "dependsOn": [
+        "pkg:golang/golang.org/x/sys@v0.38.0"
+      ]
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/sys@v0.38.0",
+      "dependsOn": []
+    }
+  ],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "pkg:golang/github.com/proofstein/gatehouse"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.8.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.8.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.8.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:41:59Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026. The xBOM tools used are: go, trustinspector, and cdxgen. The data was captured during the build lifecycle phase. The document describes an application named 'github.com/proofstein/gatehouse'. There are 6 cryptographic assets listed under components in this CBOM. There are 9 components. The package type in this CBOM is golang with 2 purl namespaces described under components. The components were identified from 4 source files."
+    }
+  ]
+}

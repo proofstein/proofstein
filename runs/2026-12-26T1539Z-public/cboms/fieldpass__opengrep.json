@@ -1,0 +1,46 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "version": 1,
+ "metadata": {
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "opengrep",
+     "version": "2.0.0"
+    }
+   ]
+  }
+ },
+ "components": [
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-02851cfe4fb485ea",
+   "name": "gcm-detection",
+   "cryptoProperties": {
+    "assetType": "algorithm"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+      "line": 17
+     },
+     {
+      "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+      "line": 18
+     },
+     {
+      "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+      "line": 25
+     },
+     {
+      "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+      "line": 26
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,428 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:1d006a87-a022-4eb7-9612-047f2d87393e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:42:54Z",
+    "tools": [
+      {
+        "vendor": "CSNP",
+        "name": "CryptoScan",
+        "version": "1.5.0"
+      }
+    ],
+    "component": {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-inventory-summary",
+      "name": "Cryptographic Inventory Summary",
+      "description": "Migration Readiness: 38.1% (CRITICAL)"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-private-key-header-0",
+      "name": "Private Key Header",
+      "description": "Private key found in source code. This is a critical security issue.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/desk-key.pem",
+            "line": 1,
+            "symbol": "-----BEGIN PRIVATE KEY-----"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-ec-private-key-header-1",
+      "name": "EC Private Key Header",
+      "description": "EC private key found in source code. Both a secret exposure and quantum-vulnerable algorithm.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/policy-key.pem",
+            "line": 1,
+            "symbol": "-----BEGIN EC PRIVATE KEY-----"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-rsa-2",
+      "name": "RSA",
+      "description": "RSA algorithm detected. RSA is vulnerable to Shor's algorithm and will be broken by cryptographically relevant quantum computers.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Crypto/DeskIdentity.cs",
+            "line": 14,
+            "symbol": "RSA"
+          },
+          {
+            "location": "Crypto/DeskIdentity.cs",
+            "line": 11,
+            "symbol": "RSA"
+          },
+          {
+            "location": "Crypto/DeskIdentity.cs",
+            "line": 23,
+            "symbol": "RSA"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-ecc-3",
+      "name": "ECC",
+      "description": "Elliptic curve cryptography detected. ECC is vulnerable to Shor's algorithm on quantum computers.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Crypto/Windows/MachineKeys.cs",
+            "line": 24,
+            "symbol": "nistP256"
+          },
+          {
+            "location": "Crypto/DeskIdentity.cs",
+            "line": 12,
+            "symbol": "ECDsa"
+          },
+          {
+            "location": "Crypto/DeskIdentity.cs",
+            "line": 24,
+            "symbol": "ECDsa"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-3des-4",
+      "name": "3DES",
+      "description": "3DES detected. 3DES is deprecated by NIST and provides only 112-bit security.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Desk/Switches.cs",
+            "line": 18,
+            "symbol": "3des"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-scrypt-5",
+      "name": "scrypt",
+      "description": "scrypt detected (RFC 7914). Memory-hard password-based KDF.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Desk/Letters.cs",
+            "line": 1,
+            "symbol": "Scrypt"
+          },
+          {
+            "location": "Scrypt/Templates.cs",
+            "line": 1,
+            "symbol": "Scrypt"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-pbkdf2-6",
+      "name": "PBKDF2",
+      "description": "PBKDF2 detected (SP 800-132). NIST-approved password-based KDF.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Crypto/Access.cs",
+            "line": 14,
+            "symbol": "Pbkdf2"
+          },
+          {
+            "location": "config/claims-desk.json",
+            "line": 12,
+            "symbol": "PBKDF2"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-chacha20-poly1305-7",
+      "name": "ChaCha20-Poly1305",
+      "description": "ChaCha20-Poly1305 AEAD detected (RFC 8439). Fast, secure authenticated encryption.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "classicalSecurityLevel": 256
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Crypto/AssessorBundle.cs",
+            "line": 16,
+            "symbol": "ChaCha20Poly1305"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-bcrypt-8",
+      "name": "bcrypt",
+      "description": "bcrypt detected. Industry-standard password hashing function.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Desk/HelpText.cs",
+            "line": 15,
+            "symbol": "bcrypt"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-slh-dsa-9",
+      "name": "SLH-DSA",
+      "description": "SLH-DSA (FIPS 205) stateless hash-based signature detected. This is quantum-safe.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Crypto/ArchiveSeal.cs",
+            "line": 14,
+            "symbol": "SlhDsa"
+          },
+          {
+            "location": "config/claims-desk.json",
+            "line": 10,
+            "symbol": "SLH-DSA-"
+          },
+          {
+            "location": "ClaimsDesk.csproj",
+            "line": 9,
+            "symbol": "SlhDsa"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-ml-dsa-10",
+      "name": "ML-DSA",
+      "description": "ML-DSA (FIPS 204) post-quantum digital signature detected. This is quantum-safe.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Crypto/DecisionSigner.cs",
+            "line": 18,
+            "symbol": "MLDsa"
+          },
+          {
+            "location": "config/claims-desk.json",
+            "line": 8,
+            "symbol": "ML-DSA-65"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-ml-kem-11",
+      "name": "ML-KEM",
+      "description": "ML-KEM (FIPS 203) post-quantum key encapsulation detected. This is quantum-safe.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Crypto/ReinsurerLink.cs",
+            "line": 14,
+            "symbol": "MLKem"
+          },
+          {
+            "location": "config/claims-desk.json",
+            "line": 9,
+            "symbol": "ML-KEM-768"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-aes-gcm-12",
+      "name": "AES-GCM",
+      "description": "AES-GCM AEAD detected (SP 800-38D). NIST-approved authenticated encryption.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "classicalSecurityLevel": 256
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/claims-desk.json",
+            "line": 7,
+            "symbol": "AES-256-GCM"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-mutual-tls-(mtls)-13",
+      "name": "Mutual TLS (mTLS)",
+      "description": "Mutual TLS (mTLS) configuration detected. Good practice for service authentication.",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/claims-desk.json",
+            "line": 13,
+            "symbol": "mTls"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-certificate-key-usage-14",
+      "name": "Certificate Key Usage",
+      "description": "Certificate key usage extension detected. Defines permitted cryptographic operations.",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/claims-desk.json",
+            "line": 9,
+            "symbol": "KeyAgreement"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-tls-15",
+      "name": "TLS",
+      "description": "TLS 1.2/1.3 detected. TLS 1.3 cipher suites using ECDHE are quantum-vulnerable for key exchange.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/claims-desk.json",
+            "line": 13,
+            "symbol": "TLSv1.3"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-x.509-certificate-16",
+      "name": "X.509 Certificate",
+      "description": "X.509 certificate detected. Certificate algorithm and key size should be verified for quantum safety.",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/policy-cert.pem",
+            "line": 1,
+            "symbol": "-----BEGIN CERTIFICATE-----"
+          }
+        ]
+      }
+    }
+  ]
+}

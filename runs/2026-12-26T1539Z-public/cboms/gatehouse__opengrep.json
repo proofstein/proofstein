@@ -1,0 +1,34 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "version": 1,
+ "metadata": {
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "opengrep",
+     "version": "2.0.0"
+    }
+   ]
+  }
+ },
+ "components": [
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-f62c7fed8dd77fce",
+   "name": "math-random-used",
+   "cryptoProperties": {
+    "assetType": "algorithm"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "internal/passes/code.go",
+      "line": 6
+     }
+    ]
+   }
+  }
+ ]
+}

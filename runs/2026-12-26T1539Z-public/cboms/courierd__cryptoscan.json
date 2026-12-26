@@ -1,0 +1,367 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:fd792e39-698e-46b4-914a-c56bce453282",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:42:55Z",
+    "tools": [
+      {
+        "vendor": "CSNP",
+        "name": "CryptoScan",
+        "version": "1.5.0"
+      }
+    ],
+    "component": {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-inventory-summary",
+      "name": "Cryptographic Inventory Summary",
+      "description": "Migration Readiness: 39.1% (CRITICAL)"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-md5-0",
+      "name": "MD5",
+      "description": "MD5 detected. MD5 is cryptographically broken with practical collision attacks.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/routes.cpp",
+            "line": 8,
+            "symbol": "md5"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-private-key-header-1",
+      "name": "Private Key Header",
+      "description": "Private key found in source code. This is a critical security issue.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/handheld-key.pem",
+            "line": 1,
+            "symbol": "-----BEGIN PRIVATE KEY-----"
+          },
+          {
+            "location": "keys/proof-key.pem",
+            "line": 1,
+            "symbol": "-----BEGIN PRIVATE KEY-----"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-ecc-2",
+      "name": "ECC",
+      "description": "Elliptic curve cryptography detected. ECC is vulnerable to Shor's algorithm on quantum computers.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/identity.cpp",
+            "line": 21,
+            "symbol": "P-256"
+          },
+          {
+            "location": "etc/courierd.conf",
+            "line": 10,
+            "symbol": "Ed25519"
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 9,
+            "symbol": "ed25519"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-3des-3",
+      "name": "3DES",
+      "description": "3DES detected. 3DES is deprecated by NIST and provides only 112-bit security.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/usage.cpp",
+            "line": 18,
+            "symbol": "3DES"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-sha-1-4",
+      "name": "SHA-1",
+      "description": "SHA-1 detected. SHA-1 has practical collision attacks (SHAttered) and is deprecated.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/data/labels.yaml",
+            "line": 10,
+            "symbol": "sha1"
+          },
+          {
+            "location": "tests/data/labels.yaml",
+            "line": 12,
+            "symbol": "sha1"
+          },
+          {
+            "location": "tests/data/labels.yaml",
+            "line": 13,
+            "symbol": "sha1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-rsa-5",
+      "name": "RSA",
+      "description": "RSA algorithm detected. RSA is vulnerable to Shor's algorithm and will be broken by cryptographically relevant quantum computers.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/identity.cpp",
+            "line": 10,
+            "symbol": "rsa"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-argon2-6",
+      "name": "Argon2",
+      "description": "Argon2 detected (RFC 9106). Password Hashing Competition winner. Recommended for password hashing.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/driver.cpp",
+            "line": 15,
+            "symbol": "Argon2id"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-chacha20-poly1305-7",
+      "name": "ChaCha20-Poly1305",
+      "description": "ChaCha20-Poly1305 AEAD detected (RFC 8439). Fast, secure authenticated encryption.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "classicalSecurityLevel": 256
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/spool.cpp",
+            "line": 13,
+            "symbol": "ChaCha20Poly1305"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-aes-gcm-8",
+      "name": "AES-GCM",
+      "description": "AES-GCM AEAD detected (SP 800-38D). NIST-approved authenticated encryption.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "classicalSecurityLevel": 256
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "etc/courierd.conf",
+            "line": 9,
+            "symbol": "AES-256-GCM"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-ml-kem-9",
+      "name": "ML-KEM",
+      "description": "ML-KEM (FIPS 203) post-quantum key encapsulation detected. This is quantum-safe.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/depot.cpp",
+            "line": 15,
+            "symbol": "ML_KEM_768"
+          },
+          {
+            "location": "etc/courierd.conf",
+            "line": 12,
+            "symbol": "ML-KEM-768"
+          },
+          {
+            "location": "src/depot.cpp",
+            "line": 7,
+            "symbol": "ml_kem"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-hybrid-kem-10",
+      "name": "Hybrid-KEM",
+      "description": "Hybrid key exchange detected (classical + PQC). Excellent transition strategy.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "combiner",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/tls.cpp",
+            "line": 18,
+            "symbol": "X25519MLKEM768"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-ml-dsa-11",
+      "name": "ML-DSA",
+      "description": "ML-DSA (FIPS 204) post-quantum digital signature detected. This is quantum-safe.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "etc/courierd.conf",
+            "line": 11,
+            "symbol": "ML-DSA-65"
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 10,
+            "symbol": "ml_dsa"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-xmss-12",
+      "name": "XMSS",
+      "description": "XMSS stateful hash-based signature detected (SP 800-208). Quantum-safe but requires careful state management.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "etc/courierd.conf",
+            "line": 14,
+            "symbol": "XMSS-"
+          },
+          {
+            "location": "src/archive.cpp",
+            "line": 11,
+            "symbol": "xmss"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-x.509-certificate-13",
+      "name": "X.509 Certificate",
+      "description": "X.509 certificate detected. Certificate algorithm and key size should be verified for quantum safety.",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/handheld-cert.pem",
+            "line": 1,
+            "symbol": "-----BEGIN CERTIFICATE-----"
+          }
+        ]
+      }
+    }
+  ]
+}

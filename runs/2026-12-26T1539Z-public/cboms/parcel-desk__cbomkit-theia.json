@@ -1,0 +1,230 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:66c5e9ce-631a-4846-9550-c53f07abf175",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:43:01Z",
+    "tools": {
+      "services": [
+        {
+          "provider": {
+            "name": "PQCA"
+          },
+          "name": "cbomkit-theia",
+          "version": "edge",
+          "services": [
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            },
+            {
+              "name": "Problematic CA Detection Plugin"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "c25c8c4e-fd27-474c-8b3e-70426fb597cc",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/courier-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "76904754-5542-4314-944f-8aa86c8bbe1f",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/courier-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "6d70bb77-564f-4017-a525-4d9a446dd227",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/courier-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "0a25ad66-ead9-4a42-9399-4548c3ae240b",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/courier-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "a97b7de7-f2ca-461b-8fcc-cc0b4fe20850",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/courier-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "0a25ad66-ead9-4a42-9399-4548c3ae240b",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkcBQIvBJ3A5a1bzayQ9ZJHd4mtmSCDz83A+8Nxuetsc7hm/htIR4wg0TN92X0/JlRlyeVXLXyP0We+AS2/driMbGAZ2WpiCQjWe7SCb6ZsOw1xFiKK5cZh/zKoZxwvfX2fr354XGzWOao0f/GGOhLj2pHVODZO79UQ1JoMHCkazIFsv1YO0+D12SAbPSSKa9eGGAhTNevyZnLS0J56S/WR81V9p8t/U3fi8a6L3pJ5Z7q5ULc9ktH0qz2mKNIMVXM5IdvoFfceEnKl1bj4sSIkP5Be/QSCKGPgi+QbH4v6scYORzH6tndE0vT2lRZkyAfmZG6LVlfWzIU8YI+9e6UQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "27144215-a0f2-42b1-8ded-4c6b0687a5e8",
+      "type": "cryptographic-asset",
+      "name": "parcels.internal",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/courier-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "parcels.internal",
+          "issuerName": "parcels.internal",
+          "notValidBefore": "2026-12-26T00:10:26Z",
+          "notValidAfter": "2036-12-23T00:10:26Z",
+          "signatureAlgorithmRef": "6d70bb77-564f-4017-a525-4d9a446dd227",
+          "subjectPublicKeyRef": "a97b7de7-f2ca-461b-8fcc-cc0b4fe20850",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem"
+        }
+      }
+    },
+    {
+      "bom-ref": "14a84d5b-4206-4e70-a8cb-e259971aff73",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/courier-key.pem",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "638ca89d-aa8a-436f-ac4b-9f83fdb3cff1",
+      "type": "cryptographic-asset",
+      "name": "ED25519",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/slip-key.pem",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "6d70bb77-564f-4017-a525-4d9a446dd227",
+      "dependsOn": [
+        "c25c8c4e-fd27-474c-8b3e-70426fb597cc",
+        "76904754-5542-4314-944f-8aa86c8bbe1f"
+      ]
+    }
+  ]
+}

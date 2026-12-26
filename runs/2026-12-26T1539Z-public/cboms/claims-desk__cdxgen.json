@@ -1,0 +1,807 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:c404a63f-b901-46fe-b986-2f9e5248c73c",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-26T15:39:34Z",
+    "tools": {
+      "components": [
+        {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "properties": [
+        {
+          "name": "Namespaces",
+          "value": "ClaimsDesk"
+        },
+        {
+          "name": "cdx:dotnet:target_framework",
+          "value": "net10.0"
+        }
+      ],
+      "name": "ClaimsDesk",
+      "purl": "pkg:nuget/ClaimsDesk@latest?output_type=Exe",
+      "bom-ref": "pkg:nuget/ClaimsDesk@latest?output_type=Exe"
+    },
+    "properties": [
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "nuget"
+      },
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../src/ClaimsDesk.csproj\\n../src/Crypto/Access.cs\\n../src/Crypto/DeskIdentity.cs\\n../src/Crypto/Fingerprints.cs\\n../src/Crypto/Windows/MachineKeys.cs\\n../src/Desk/DesClient.cs\\n../src/keys/desk-key.pem\\n../src/keys/policy-cert.pem\\n../src/keys/policy-key.pem\\n../src/packages.lock.json"
+      }
+    ]
+  },
+  "components": [
+    {
+      "group": "",
+      "name": "BouncyCastle.Cryptography",
+      "version": "2.6.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ee858e72f9e7b6630a3730cbb1dc4062a029b7e023a51a4fd824a18cc7c86b7ba6678d9440cbc7d2d975a8096260f3583babd375c18caa746b08f9ac7f34c8d7"
+        }
+      ],
+      "purl": "pkg:nuget/BouncyCastle.Cryptography@2.6.2",
+      "type": "framework",
+      "bom-ref": "pkg:nuget/BouncyCastle.Cryptography@2.6.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/packages.lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/packages.lock.json"
+              }
+            ],
+            "concludedValue": "../src/packages.lock.json"
+          }
+        ]
+      },
+      "tags": [
+        "framework"
+      ]
+    },
+    {
+      "group": "",
+      "name": "NSec.Cryptography",
+      "version": "25.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "677c0fa46d3179f30b9a19fd4fe29afc4cc098c40f4f44c72ffe44e257fd71723f37dadb187d06db7645a5170f9c3d1ab2dda4ee2786e904953488e67cf09705"
+        }
+      ],
+      "purl": "pkg:nuget/NSec.Cryptography@25.4.0",
+      "type": "library",
+      "bom-ref": "pkg:nuget/NSec.Cryptography@25.4.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/packages.lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/packages.lock.json"
+              }
+            ],
+            "concludedValue": "../src/packages.lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "libsodium",
+      "version": "1.0.20.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a6489c784a890d01478db81ade4fe83df4d55fd83e18a259d55ae4ba22e16b29adf58370d43afb717f6136e66e35a59cafd583d26a16e79938a4cc3343b25a65"
+        }
+      ],
+      "purl": "pkg:nuget/libsodium@1.0.20.1",
+      "type": "library",
+      "bom-ref": "pkg:nuget/libsodium@1.0.20.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/packages.lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/packages.lock.json"
+              }
+            ],
+            "concludedValue": "../src/packages.lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "BouncyCastle.Cryptography",
+      "version": "[2.6.2]",
+      "purl": "pkg:nuget/BouncyCastle.Cryptography@[2.6.2]",
+      "type": "framework",
+      "bom-ref": "pkg:nuget/BouncyCastle.Cryptography@[2.6.2]",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/ClaimsDesk.csproj"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.7,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.7,
+                "value": "../src/ClaimsDesk.csproj"
+              }
+            ],
+            "concludedValue": "../src/ClaimsDesk.csproj"
+          }
+        ]
+      },
+      "tags": [
+        "framework"
+      ]
+    },
+    {
+      "group": "",
+      "name": "NSec.Cryptography",
+      "version": "[25.4.0]",
+      "purl": "pkg:nuget/NSec.Cryptography@[25.4.0]",
+      "type": "library",
+      "bom-ref": "pkg:nuget/NSec.Cryptography@[25.4.0]",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/ClaimsDesk.csproj"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.7,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.7,
+                "value": "../src/ClaimsDesk.csproj"
+              }
+            ],
+            "concludedValue": "../src/ClaimsDesk.csproj"
+          }
+        ]
+      }
+    },
+    {
+      "name": "policy-key.pem",
+      "type": "cryptographic-asset",
+      "version": "4f0276c572328b4079630ba9c5f1a303279af32668088462335c8e6bdb26b1d9",
+      "bom-ref": "crypto/certificate/policy-key.pem@sha256:4f0276c572328b4079630ba9c5f1a303279af32668088462335c8e6bdb26b1d9",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/policy-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "policy-cert.pem",
+      "type": "cryptographic-asset",
+      "version": "18ff7ed68c717533a514038d25a4e02ce2d410a63a5c2a13a482d0a2cc4676e4",
+      "bom-ref": "crypto/certificate/policy-cert.pem@sha256:18ff7ed68c717533a514038d25a4e02ce2d410a63a5c2a13a482d0a2cc4676e4",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/policy-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "desk-key.pem",
+      "type": "cryptographic-asset",
+      "version": "6b520388641b2fe70dceecf21afae02147d2b377fd353c5c5d620cd642d3aae3",
+      "bom-ref": "crypto/certificate/desk-key.pem@sha256:6b520388641b2fe70dceecf21afae02147d2b377fd353c5c5d620cd642d3aae3",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/desk-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "des",
+      "bom-ref": "crypto/algorithm/des@1.3.36.3.1.1",
+      "description": "Teletrust encryption algorithm",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.3.36.3.1.1"
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Desk/DesClient.cs"
+        },
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "symmetric"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Desk/DesClient.cs:3:60"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "dosai:asset"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cas20"
+        },
+        {
+          "name": "cdx:dosai:crypto:strength",
+          "value": "weak"
+        },
+        {
+          "name": "cdx:dosai:crypto:reachableFromEntryPoint",
+          "value": "false"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Desk/DesClient.cs:6:51"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cas21"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Desk/DesClient.cs:14:22"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cas22"
+        },
+        {
+          "name": "SrcFile",
+          "value": "../src/Crypto/DeskIdentity.cs"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Crypto/DeskIdentity.cs:25:16"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cas13"
+        },
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "use"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "dosai:operation"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop20"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop21"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop22"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop13"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "PBKDF2",
+      "bom-ref": "crypto/algorithm/PBKDF2@1.2.840.113549.1.5.12",
+      "description": "PBKDF2 key derivation algorithm",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.5.12"
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Crypto/Access.cs"
+        },
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "kdf"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Crypto/Access.cs:14:20"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "dosai:asset"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cas2"
+        },
+        {
+          "name": "cdx:dosai:crypto:strength",
+          "value": "acceptable"
+        },
+        {
+          "name": "cdx:dosai:crypto:reachableFromEntryPoint",
+          "value": "false"
+        },
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "key-derivation"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "dosai:operation"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop2"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "rc4",
+      "bom-ref": "crypto/algorithm/rc4@1.2.840.113549.3.4",
+      "description": "Rivest, Shamir and Adleman (RSA) that uses the Rivest Cipher 4 (RC4) block cipher algorithm coupled with a cipher-block",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.3.4"
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Desk/DesClient.cs"
+        },
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "symmetric"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Desk/DesClient.cs:3:60"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "dosai:asset"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cas20"
+        },
+        {
+          "name": "cdx:dosai:crypto:strength",
+          "value": "weak"
+        },
+        {
+          "name": "cdx:dosai:crypto:reachableFromEntryPoint",
+          "value": "false"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Desk/DesClient.cs:6:51"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cas21"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Desk/DesClient.cs:14:22"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cas22"
+        },
+        {
+          "name": "SrcFile",
+          "value": "../src/Crypto/DeskIdentity.cs"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Crypto/DeskIdentity.cs:25:16"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cas13"
+        },
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "use"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "dosai:operation"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop20"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop21"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop22"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop13"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "rsa",
+      "bom-ref": "crypto/algorithm/rsa@2.5.8.1.1",
+      "description": "X.500 algorithms.  Ambiguous, since no padding rules specified",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.5.8.1.1"
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Crypto/DeskIdentity.cs"
+        },
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "asymmetric"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Crypto/DeskIdentity.cs:6:68"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "dosai:asset"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cas16"
+        },
+        {
+          "name": "cdx:dosai:crypto:strength",
+          "value": "acceptable"
+        },
+        {
+          "name": "cdx:dosai:crypto:reachableFromEntryPoint",
+          "value": "false"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Crypto/DeskIdentity.cs:11:22"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cas17"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Crypto/DeskIdentity.cs:23:25"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cas11"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Crypto/DeskIdentity.cs:30:9"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cas14"
+        },
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "sign/encrypt"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "dosai:operation"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop16"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop17"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop11"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop14"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "sha-256",
+      "bom-ref": "crypto/algorithm/sha-256@2.16.840.1.101.3.4.2.1",
+      "description": "NIST Algorithm",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Crypto/Access.cs"
+        },
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "use"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Crypto/Access.cs:14:92"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "dosai:operation"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop4"
+        },
+        {
+          "name": "cdx:dosai:crypto:reachableFromEntryPoint",
+          "value": "false"
+        },
+        {
+          "name": "SrcFile",
+          "value": "../src/Crypto/DeskIdentity.cs"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Crypto/DeskIdentity.cs:30:55"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop19"
+        },
+        {
+          "name": "SrcFile",
+          "value": "../src/Crypto/Fingerprints.cs"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Crypto/Fingerprints.cs:1:50"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop7"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Crypto/Fingerprints.cs:13:34"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop6"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "sha-384",
+      "bom-ref": "crypto/algorithm/sha-384@2.16.840.1.101.3.4.2.2",
+      "description": "NIST Algorithm",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.2.2"
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Crypto/Windows/MachineKeys.cs"
+        },
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "use"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "Crypto/Windows/MachineKeys.cs:18:61"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "dosai:operation"
+        },
+        {
+          "name": "cdx:dosai:crypto:id",
+          "value": "cop26"
+        },
+        {
+          "name": "cdx:dosai:crypto:reachableFromEntryPoint",
+          "value": "false"
+        },
+        {
+          "name": "cdx:dosai:crypto:dataFlowSliceIds",
+          "value": "dfs7"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [
+    {
+      "ref": "pkg:nuget/ClaimsDesk@latest?output_type=Exe",
+      "dependsOn": [
+        "pkg:nuget/BouncyCastle.Cryptography@2.6.2",
+        "pkg:nuget/BouncyCastle.Cryptography@[2.6.2]",
+        "pkg:nuget/NSec.Cryptography@25.4.0",
+        "pkg:nuget/NSec.Cryptography@[25.4.0]"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/BouncyCastle.Cryptography@2.6.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/NSec.Cryptography@25.4.0",
+      "dependsOn": [
+        "pkg:nuget/libsodium@1.0.20.1"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/libsodium@1.0.20.1",
+      "dependsOn": []
+    }
+  ],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "pkg:nuget/ClaimsDesk@latest?output_type=Exe"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:39:34Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026 with cdxgen. The data was captured during the build lifecycle phase. The document describes an application named 'ClaimsDesk'. There are 9 cryptographic assets listed under components in this CBOM. There are 14 components."
+    }
+  ]
+}

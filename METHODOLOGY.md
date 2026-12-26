@@ -486,6 +486,9 @@ Run ids are the UTC start time to the minute and the kind:
 `<YYYY-MM-DD>T<HHMM>Z-public`, `-holdout`, or the name of a tool scored outside
 the main table.
 
+The newest run of the seventeen projects is `runs/2026-12-26T1539Z-public`, with
+its holdout in `runs/2026-12-26T1539Z-holdout`.
+
 ---
 
 ## 9. Maintenance

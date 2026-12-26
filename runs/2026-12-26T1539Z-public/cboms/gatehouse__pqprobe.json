@@ -1,0 +1,1759 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:45248efe-68e0-48bf-a545-c27f16ad0cf6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:42:52Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "bom-ref": "tool-pqprobe",
+          "name": "pqprobe",
+          "version": "5.4.4"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pqprobe:filesScanned",
+        "value": "30"
+      },
+      {
+        "name": "pqprobe:findings",
+        "value": "36"
+      },
+      {
+        "name": "pqprobe:unmapped:doc_claim",
+        "value": "1"
+      },
+      {
+        "name": "pqprobe:uncorroborated:comment",
+        "value": "1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "algorithm-d34a3ad685796a19",
+      "name": "Go crypto/mlkem",
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "crypto_library"
+        },
+        {
+          "name": "pqprobe:provides",
+          "value": "post-quantum"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "Go crypto/mlkem",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "crypto_library"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "internal/uplink/uplink.go",
+            "line": 9,
+            "additionalContext": "This code references Go crypto/mlkem, ML-KEM in the Go standard library."
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "algorithm-a493859d63503376",
+      "name": "github.com/cloudflare/circl",
+      "version": "v1.6.1",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "go"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:pqcReady",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "ML-KEM, ML-DSA, X25519, P-256, SIDH"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "github.com/cloudflare/circl",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 11,
+            "additionalContext": "The project depends on github.com/cloudflare/circl v1.6.1, which provides ML-KEM, ML-DSA, X25519, P-256 and SIDH."
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "algorithm-a57949b57c50118e",
+      "name": "golang.org/x/crypto",
+      "version": "v0.45.0",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "go"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "ChaCha20-Poly1305, Curve25519, NaCl, SSH, Argon2"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "golang.org/x/crypto",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 5,
+            "additionalContext": "The project depends on golang.org/x/crypto v0.45.0, which provides ChaCha20-Poly1305, Curve25519, NaCl, SSH and Argon2."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-5a8d2184988e9c63",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "string"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ChaCha20-Poly1305",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "internal/sealing/aead.go",
+            "line": 11,
+            "additionalContext": "ChaCha20-Poly1305 authenticated encryption is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-14de25535b8e424f",
+      "name": "EC (unspecified curve)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:composition",
+          "value": "implied"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        },
+        {
+          "name": "pqprobe:testOnly",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.6,
+            "concludedValue": "EC (unspecified curve)",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.6,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "testdata/site-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds an EC private key, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-0457e2f441ea30ce",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/gatehouse/main.go",
+            "line": 37,
+            "symbol": "signing.Generate",
+            "additionalContext": "calls Generate in internal/signing/keys.go"
+          },
+          {
+            "location": "internal/signing/keys.go",
+            "line": 31,
+            "symbol": "ecdsa.GenerateKey",
+            "additionalContext": "ECDSA key generation is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-51252194b1cc2f96",
+      "name": "ECDSA-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        },
+        {
+          "name": "pqprobe:testOnly",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA-SHA256",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "testdata/site-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=gatehouse.site.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-384 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-733b8576e83567de",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "Ed25519",
+          "cryptoFunctions": [
+            "keygen",
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "Ed25519",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/gatehouse/main.go",
+            "line": 37,
+            "symbol": "signing.Generate",
+            "additionalContext": "calls Generate in internal/signing/keys.go"
+          },
+          {
+            "location": "configs/gatehouse.yaml",
+            "line": 13,
+            "symbol": "sheet_signature",
+            "additionalContext": "sheet_signature selects Ed25519."
+          },
+          {
+            "location": "internal/passes/sheet.go",
+            "line": 7,
+            "symbol": "signing.Endorse",
+            "additionalContext": "calls Endorse in internal/signing/endorse.go"
+          },
+          {
+            "location": "internal/signing/endorse.go",
+            "line": 7,
+            "symbol": "ed25519.Sign",
+            "additionalContext": "This code uses Ed25519, which is not quantum-safe."
+          },
+          {
+            "location": "internal/signing/keys.go",
+            "line": 26,
+            "symbol": "ed25519.GenerateKey",
+            "additionalContext": "Ed25519 key generation is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-0ac26ce4db1be269",
+      "name": "HMAC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "HMAC",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/gatehouse/main.go",
+            "line": 70,
+            "symbol": "audit.Tag",
+            "additionalContext": "calls Tag in internal/audit/audit.go"
+          },
+          {
+            "location": "internal/audit/audit.go",
+            "line": 23,
+            "symbol": "hmac.New",
+            "additionalContext": "HMAC message authentication code is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-bcc2e57f38017a69",
+      "name": "ML-KEM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": [
+            "decapsulate",
+            "encapsulate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the parameter set is not named, so no OID or NIST security category is asserted"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "pqc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "ML-KEM",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "pqc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/gatehouse/main.go",
+            "line": 42,
+            "symbol": "uplink.New",
+            "additionalContext": "calls New in internal/uplink/uplink.go"
+          },
+          {
+            "location": "internal/uplink/uplink.go",
+            "line": 9,
+            "symbol": "mlkem",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "internal/uplink/uplink.go",
+            "line": 16,
+            "symbol": "mlkem.DecapsulationKey1024",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "internal/uplink/uplink.go",
+            "line": 22,
+            "symbol": "mlkem.GenerateKey1024",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-399d5e5f1feb56bf",
+      "name": "ML-KEM-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "1024",
+          "cryptoFunctions": [
+            "decapsulate",
+            "encapsulate"
+          ],
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.4.3"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ML-KEM-1024",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "configs/gatehouse.yaml",
+            "line": 14,
+            "symbol": "uplink_key_exchange",
+            "additionalContext": "uplink_key_exchange selects ML-KEM-1024."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-345633c0bc4cda3d",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.4.2"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:composition",
+          "value": "implied"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.6,
+            "concludedValue": "ML-KEM-768",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.6,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "deploy/haproxy.cfg",
+            "line": 10,
+            "symbol": "X25519MLKEM768:X25519",
+            "additionalContext": "HAProxy ssl-default-bind-curves selects X25519MLKEM768."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-ffb931ce01575704",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "rsa"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "rsa"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/gatehouse/main.go",
+            "line": 37,
+            "symbol": "signing.Generate",
+            "additionalContext": "calls Generate in internal/signing/keys.go"
+          },
+          {
+            "location": "internal/signing/keys.go",
+            "line": 36,
+            "symbol": "rsa.GenerateKey",
+            "additionalContext": "RSA key generation is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-e5fda3cf8c259831",
+      "name": "SHA-2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "string"
+        },
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call site names the SHA-2 family without a determinable digest length"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "SHA-2",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "internal/audit/audit.go",
+            "line": 9,
+            "additionalContext": "SHA-2 hash is in use."
+          },
+          {
+            "location": "internal/audit/audit.go",
+            "line": 12,
+            "additionalContext": "SHA-2 hash is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-67b02b3deb9f92c9",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "SHA-256",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/gatehouse/main.go",
+            "line": 70,
+            "symbol": "audit.Tag",
+            "additionalContext": "calls Tag in internal/audit/audit.go"
+          },
+          {
+            "location": "internal/audit/audit.go",
+            "line": 23,
+            "symbol": "sha256.New",
+            "additionalContext": "SHA-256 hash is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-27c101b84fe38e7e",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 512
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "SHA-512",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/gatehouse/main.go",
+            "line": 58,
+            "symbol": "audit.Reference",
+            "additionalContext": "calls Reference in internal/audit/audit.go"
+          },
+          {
+            "location": "configs/gatehouse.yaml",
+            "line": 19,
+            "symbol": "reference_hash",
+            "additionalContext": "reference_hash selects SHA-512."
+          },
+          {
+            "location": "internal/audit/audit.go",
+            "line": 17,
+            "symbol": "sha512.Sum512",
+            "additionalContext": "SHA-512 hash is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-93d759bac5ef19a1",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "curve": "Curve25519",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.110"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X25519",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/gatehouse/main.go",
+            "line": 42,
+            "symbol": "uplink.New",
+            "additionalContext": "calls New in internal/uplink/uplink.go"
+          },
+          {
+            "location": "deploy/haproxy.cfg",
+            "line": 10,
+            "symbol": "X25519MLKEM768:X25519",
+            "additionalContext": "HAProxy ssl-default-bind-curves selects X25519."
+          },
+          {
+            "location": "internal/uplink/uplink.go",
+            "line": 26,
+            "symbol": "ecdh.X25519",
+            "additionalContext": "X25519 key agreement is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-d497eba39d9572a9",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X25519MLKEM768",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "deploy/haproxy.cfg",
+            "line": 10,
+            "symbol": "X25519MLKEM768:X25519",
+            "additionalContext": "HAProxy ssl-default-bind-curves selects X25519MLKEM768."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-af8e161eac2dcd0c",
+      "name": "XChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "XChaCha20-Poly1305",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "configs/gatehouse.yaml",
+            "line": 12,
+            "symbol": "pass_cipher",
+            "additionalContext": "pass_cipher selects XChaCha20-Poly1305."
+          },
+          {
+            "location": "internal/passes/store.go",
+            "line": 23,
+            "symbol": "sealing.NewPassAEAD",
+            "additionalContext": "references NewPassAEAD in internal/sealing/aead.go"
+          },
+          {
+            "location": "internal/passes/store.go",
+            "line": 24,
+            "symbol": "sealing.NewPassAEAD",
+            "additionalContext": "references NewPassAEAD in internal/sealing/aead.go"
+          },
+          {
+            "location": "internal/sealing/aead.go",
+            "line": 17,
+            "symbol": "chacha20poly1305.NewX",
+            "additionalContext": "XChaCha20-Poly1305 authenticated encryption is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-cf3e108ee1d1dadd",
+      "name": "XSalsa20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "XSalsa20-Poly1305",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "internal/sealing/offline.go",
+            "line": 17,
+            "symbol": "secretbox.Seal",
+            "additionalContext": "XSalsa20-Poly1305 authenticated encryption is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-25027d845b61cc8e",
+      "name": "argon2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "CycloneDX 1.6 has no password-hash primitive; kdf is the closest"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "argon2",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "internal/pin/pin.go",
+            "line": 17,
+            "symbol": "stretch",
+            "additionalContext": "calls stretch in internal/pin/stretch.go"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-a8b3a38c053595e6",
+      "name": "argon2id",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "argon2id",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "configs/gatehouse.yaml",
+            "line": 15,
+            "symbol": "pin_hash",
+            "additionalContext": "pin_hash selects argon2id."
+          },
+          {
+            "location": "internal/pin/pin.go",
+            "line": 17,
+            "symbol": "stretch",
+            "additionalContext": "calls stretch in internal/pin/stretch.go"
+          },
+          {
+            "location": "internal/pin/stretch.go",
+            "line": 8,
+            "symbol": "argon2.IDKey",
+            "additionalContext": "argon2id key derivation function is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-df0d3cbd65b4ad22",
+      "name": "math/rand",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "cryptoFunctions": [
+            "generate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "no-crypto-context"
+        },
+        {
+          "name": "pqprobe:cryptographicallySecure",
+          "value": "false"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "insecure_random"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "critical"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "math/rand",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "insecure_random"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "internal/passes/code.go",
+            "line": 12,
+            "additionalContext": "math/rand is not a cryptographically secure random number generator. Use crypto/rand instead."
+          },
+          {
+            "location": "internal/passes/code.go",
+            "line": 18,
+            "additionalContext": "math/rand is not a cryptographically secure random number generator. Use crypto/rand instead."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate-1b3f7afff9ac0ad2",
+      "name": "X.509 certificate: CN=gatehouse.site.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=gatehouse.site.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "issuerName": "CN=gatehouse.site.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "notValidBefore": "2026-12-26T00:05:47Z",
+          "notValidAfter": "2036-12-23T00:05:47Z",
+          "signatureAlgorithmRef": "algorithm-51252194b1cc2f96",
+          "subjectPublicKeyRef": "key-acbb3d60b309177f",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:certificateEncoding",
+          "value": "PEM"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:serialNumber",
+          "value": "511576235776988292144753223814400866391561980201"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        },
+        {
+          "name": "pqprobe:testOnly",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X.509 certificate: CN=gatehouse.site.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "testdata/site-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=gatehouse.site.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-384 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-030fdf55666bcd51",
+      "name": "TLS 1.3 (deploy/haproxy.cfg)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "TLS 1.3 (deploy/haproxy.cfg)",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "deploy/haproxy.cfg",
+            "line": 9,
+            "symbol": "TLSv1.3",
+            "additionalContext": "HAProxy ssl-min-ver selects protocol TLSv1.3."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-e2d04042214f0b0c",
+      "name": "EC private key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-14de25535b8e424f"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        },
+        {
+          "name": "pqprobe:testOnly",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "EC private key",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "testdata/site-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds an EC private key, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-acbb3d60b309177f",
+      "name": "ECDSA public key (P-384) of CN=gatehouse.site.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "algorithm-0457e2f441ea30ce",
+          "size": 384
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        },
+        {
+          "name": "pqprobe:testOnly",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA public key (P-384) of CN=gatehouse.site.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "testdata/site-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=gatehouse.site.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-384 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-0ae25665354d01cc",
+      "name": "Ed25519 private key (PKCS#8)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-733b8576e83567de",
+          "size": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        },
+        {
+          "name": "pqprobe:testOnly",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "Ed25519 private key (PKCS#8)",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "testdata/sheet-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds an Ed25519 private key in PKCS#8 format, which is not quantum-safe."
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "algorithm-0457e2f441ea30ce"
+    },
+    {
+      "ref": "algorithm-0ac26ce4db1be269"
+    },
+    {
+      "ref": "algorithm-14de25535b8e424f"
+    },
+    {
+      "ref": "algorithm-25027d845b61cc8e"
+    },
+    {
+      "ref": "algorithm-27c101b84fe38e7e"
+    },
+    {
+      "ref": "algorithm-345633c0bc4cda3d"
+    },
+    {
+      "ref": "algorithm-399d5e5f1feb56bf"
+    },
+    {
+      "ref": "algorithm-51252194b1cc2f96",
+      "dependsOn": [
+        "algorithm-67b02b3deb9f92c9"
+      ]
+    },
+    {
+      "ref": "algorithm-5a8d2184988e9c63"
+    },
+    {
+      "ref": "algorithm-67b02b3deb9f92c9"
+    },
+    {
+      "ref": "algorithm-733b8576e83567de"
+    },
+    {
+      "ref": "algorithm-93d759bac5ef19a1"
+    },
+    {
+      "ref": "algorithm-a493859d63503376"
+    },
+    {
+      "ref": "algorithm-a57949b57c50118e"
+    },
+    {
+      "ref": "algorithm-a8b3a38c053595e6"
+    },
+    {
+      "ref": "algorithm-af8e161eac2dcd0c"
+    },
+    {
+      "ref": "algorithm-bcc2e57f38017a69"
+    },
+    {
+      "ref": "algorithm-cf3e108ee1d1dadd"
+    },
+    {
+      "ref": "algorithm-d34a3ad685796a19"
+    },
+    {
+      "ref": "algorithm-d497eba39d9572a9",
+      "dependsOn": [
+        "algorithm-345633c0bc4cda3d",
+        "algorithm-93d759bac5ef19a1"
+      ]
+    },
+    {
+      "ref": "algorithm-df0d3cbd65b4ad22"
+    },
+    {
+      "ref": "algorithm-e5fda3cf8c259831"
+    },
+    {
+      "ref": "algorithm-ffb931ce01575704"
+    },
+    {
+      "ref": "certificate-1b3f7afff9ac0ad2",
+      "dependsOn": [
+        "algorithm-51252194b1cc2f96",
+        "key-acbb3d60b309177f"
+      ]
+    },
+    {
+      "ref": "key-0ae25665354d01cc",
+      "dependsOn": [
+        "algorithm-733b8576e83567de"
+      ]
+    },
+    {
+      "ref": "key-acbb3d60b309177f",
+      "dependsOn": [
+        "algorithm-0457e2f441ea30ce"
+      ]
+    },
+    {
+      "ref": "key-e2d04042214f0b0c",
+      "dependsOn": [
+        "algorithm-14de25535b8e424f"
+      ]
+    },
+    {
+      "ref": "protocol-030fdf55666bcd51"
+    }
+  ]
+}

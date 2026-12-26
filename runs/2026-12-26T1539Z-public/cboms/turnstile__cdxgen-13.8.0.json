@@ -1,0 +1,1603 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:39dfe1be-2843-4858-b2a6-4aebbdbb718c",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-26T15:42:44Z",
+    "tools": {
+      "components": [
+        {
+          "name": "trustinspector",
+          "version": "4.3.1",
+          "description": "cdxgen trust-material inspection helper for repository keys, certificate stores, macOS code-signing, notarization, and Windows trust policy inventory.",
+          "purl": "pkg:generic/github.com/cdxgen/cdxgen-plugins-bin/trustinspector-cdxgen@4.3.1",
+          "bom-ref": "pkg:generic/github.com/cdxgen/cdxgen-plugins-bin/trustinspector-cdxgen@4.3.1",
+          "type": "application",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "714dad5fdd6b2be8f52cec750b812187a55e5a9ee7707ea9764b969fd732b8d5"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/cdxgen/cdxgen-plugins-bin/tree/main/thirdparty/trustinspector"
+            },
+            {
+              "type": "issue-tracker",
+              "url": "https://github.com/cdxgen/cdxgen/issues"
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:plugin:manifest:name",
+              "value": "trustinspector"
+            },
+            {
+              "name": "internal:binary_path",
+              "value": "plugins/trustinspector/trustinspector-cdxgen-linux-amd64"
+            }
+          ],
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ]
+        },
+        {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.8.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.8.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.8.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "component": {
+      "name": "turnstile",
+      "group": "",
+      "version": "2.3.0",
+      "description": "Admits ticket holders and keeps a sealed journal per lane",
+      "purl": "pkg:npm/turnstile@2.3.0",
+      "bom-ref": "pkg:npm/turnstile@2.3.0",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "cdx:npm:buildScripts",
+          "value": "minify, build"
+        },
+        {
+          "name": "cdx:npm:scripts",
+          "value": "minify, build, start"
+        }
+      ],
+      "type": "application",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://opensource.org/licenses/Apache-2.0",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "cdx:bom:componentNamespaces",
+        "value": "@jridgewell"
+      },
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../keys/office-key.pem\\n../keys/ticket-key.pem\\n../src/keys/office-cert.pem\\n../src/package-lock.json\\n../src/src/reference.js\\n../src/src/stub.js\\n../src/src/stub.min.js"
+      },
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "npm"
+      }
+    ]
+  },
+  "components": [
+    {
+      "group": "",
+      "name": "tweetnacl",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "eabb7e44deda3a2d6718cc82e176b90dd622ba497651609b7097eded887145e046403ece00cf0f6f1c3a60ca38af676234403c1449aedf660e9fdae16a2139cb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Unlicense",
+            "url": "https://opensource.org/licenses/Unlicense",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Public Domain"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:npm/tweetnacl@1.0.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tweetnacl/-/tweetnacl-1.0.3.tgz"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:npm/tweetnacl@1.0.3",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Public Domain"
+        },
+        {
+          "name": "internal:ResolvedUrl",
+          "value": "https://registry.npmjs.org/tweetnacl/-/tweetnacl-1.0.3.tgz"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/package-lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/package-lock.json"
+              }
+            ],
+            "concludedValue": "../src/package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "terser",
+      "version": "5.51.4",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "54f8b50a40ef0962c6515213a1cb4d046f8d7476d25f038f8c7267437a5d0745e49da95d9c8efac1290014e1b157665d93338fe5dea0a50e5ce7c5ef0e0851bf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "url": "https://opensource.org/licenses/BSD-2-Clause",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:npm/terser@5.51.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:npm/terser@5.51.4",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "cdx:npm:bin",
+          "value": "terser"
+        },
+        {
+          "name": "cdx:npm:binPaths",
+          "value": "node_modules/.bin/terser"
+        },
+        {
+          "name": "cdx:npm:has_binary",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "internal:ResolvedUrl",
+          "value": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/package-lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/package-lock.json"
+              }
+            ],
+            "concludedValue": "../src/package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "group": "@jridgewell",
+      "name": "source-map",
+      "version": "0.3.11",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "64ca7557c64570f1b97485a740baf7352235322094ed4113752fc0d06f15fd7587bc9bf766c16abad267d58e513e600f5fa177062137f7b3aabde53ff4d0ae20"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40jridgewell/source-map@0.3.11",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@jridgewell/source-map/-/source-map-0.3.11.tgz"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:npm/@jridgewell/source-map@0.3.11",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "internal:ResolvedUrl",
+          "value": "https://registry.npmjs.org/@jridgewell/source-map/-/source-map-0.3.11.tgz"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/package-lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/package-lock.json"
+              }
+            ],
+            "concludedValue": "../src/package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "group": "@jridgewell",
+      "name": "gen-mapping",
+      "version": "0.3.13",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "da492dffb9e227a32010fc45d1b61d43a7ad65a03e7d0bc370b29c921cb5c8840ecdaa0a8c10634a3eb7fda2d58d8137aa146de5dbccfae5327c283a50a0816c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40jridgewell/gen-mapping@0.3.13",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:npm/@jridgewell/gen-mapping@0.3.13",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "internal:ResolvedUrl",
+          "value": "https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/package-lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/package-lock.json"
+              }
+            ],
+            "concludedValue": "../src/package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "group": "@jridgewell",
+      "name": "sourcemap-codec",
+      "version": "1.6.0",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4fb8dffb9ce0b191f0349e25bd0eff69ecdbca4d27357fb32555a998703b558b04c7b6bbaabe5183921bb4916a920cdee58dacaeeab545463c43cdfb39dee217"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:npm/@jridgewell/sourcemap-codec@1.6.0",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "internal:ResolvedUrl",
+          "value": "https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/package-lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/package-lock.json"
+              }
+            ],
+            "concludedValue": "../src/package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "group": "@jridgewell",
+      "name": "trace-mapping",
+      "version": "0.3.31",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cf3351f9275048327373c8e869e3fc410a0242bf0db98c76748232b65d507811191c9f6e5ba85e6ecad881bcfc849c1441aa374d608cb667d5f0dbb5b7038b03"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40jridgewell/trace-mapping@0.3.31",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:npm/@jridgewell/trace-mapping@0.3.31",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "internal:ResolvedUrl",
+          "value": "https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/package-lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/package-lock.json"
+              }
+            ],
+            "concludedValue": "../src/package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "group": "@jridgewell",
+      "name": "resolve-uri",
+      "version": "3.1.3",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9614ed8eda0402b5818e2b26b5f4bbeb54bd1e5ca7fa7219a8e6556286755e7f363cc34c56793e8e3fcd842e1f017193b3bc9d38d709891e6fc90053303bb6ee"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40jridgewell/resolve-uri@3.1.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.3.tgz"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:npm/@jridgewell/resolve-uri@3.1.3",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "internal:ResolvedUrl",
+          "value": "https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.3.tgz"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/package-lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/package-lock.json"
+              }
+            ],
+            "concludedValue": "../src/package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "acorn",
+      "version": "8.19.2",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5255f3d5b9bee63af9f3eeb06c86e9d9da147855bc8fe690ccb42374fe68de3ca6609e06cd071882a10aacc5c6fb8192690dd407aa45e939adc50c0b98baba80"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:npm/acorn@8.19.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/acorn/-/acorn-8.19.2.tgz"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:npm/acorn@8.19.2",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "cdx:npm:bin",
+          "value": "acorn"
+        },
+        {
+          "name": "cdx:npm:binPaths",
+          "value": "node_modules/.bin/acorn"
+        },
+        {
+          "name": "cdx:npm:has_binary",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "internal:ResolvedUrl",
+          "value": "https://registry.npmjs.org/acorn/-/acorn-8.19.2.tgz"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/package-lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/package-lock.json"
+              }
+            ],
+            "concludedValue": "../src/package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "commander",
+      "version": "2.20.3",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1a956498cf2f176bd05248f62ef6660f7e49c5e24e2c2c09f5c524ba0ca4da7ba16efdfe989be92d862dfb4f9448cc44fa88fe7b2fe52449e1670ef9c7f38c71"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:npm/commander@2.20.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/commander/-/commander-2.20.3.tgz"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:npm/commander@2.20.3",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "internal:ResolvedUrl",
+          "value": "https://registry.npmjs.org/commander/-/commander-2.20.3.tgz"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/package-lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/package-lock.json"
+              }
+            ],
+            "concludedValue": "../src/package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "source-map-support",
+      "version": "0.5.21",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b811d4dcbddccec232617297f3c7ddac6a2fc5d482a13183459e92617b524712d95331e0e4fffae87b7aba85251eef4466877e8a75e12a8dea420c17513ff2d7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:npm/source-map-support@0.5.21",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/source-map-support/-/source-map-support-0.5.21.tgz"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:npm/source-map-support@0.5.21",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "internal:ResolvedUrl",
+          "value": "https://registry.npmjs.org/source-map-support/-/source-map-support-0.5.21.tgz"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/package-lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/package-lock.json"
+              }
+            ],
+            "concludedValue": "../src/package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "buffer-from",
+      "version": "1.1.2",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "13e5d0091c126da6a20a1b6fea4e83c2073e6f1f81b3abee2891c7979928c7f05a29b8625f3a903b02b870edb6c84946a763829a3c15853dc79b18323c69c97d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:npm/buffer-from@1.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:npm/buffer-from@1.1.2",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "internal:ResolvedUrl",
+          "value": "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/package-lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/package-lock.json"
+              }
+            ],
+            "concludedValue": "../src/package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "source-map",
+      "version": "0.6.1",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "52381aa6e99695b3219018334fb624739617513e3a17488abbc4865ead1b7303f9773fe1d0f963e9e9c9aa3cf565bab697959aa989eb55bc16396332177178ee"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "url": "https://opensource.org/licenses/BSD-3-Clause",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:npm/source-map@0.6.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:npm/source-map@0.6.1",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "internal:ResolvedUrl",
+          "value": "https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/package-lock.json"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/package-lock.json"
+              }
+            ],
+            "concludedValue": "../src/package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "office-key.pem",
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fkeys%2Foffice-key.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/keys/office-key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../keys/office-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "ticket-key.pem",
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fkeys%2Fticket-key.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/keys/ticket-key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../keys/ticket-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/algorithm/ECDSA-SHA256@1.2.840.10045.4.3.2",
+      "name": "ECDSA-SHA256",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.4.3.2",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/algorithm/ECDSA@1.2.840.10045.2.1",
+      "name": "ECDSA",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/certificate/north.turnstile.internal@sha256:0141f016a80671e0efa8f8ed4961fb58253958cfdace8b0eec13975380f5ef5b",
+      "name": "north.turnstile.internal",
+      "type": "cryptographic-asset",
+      "version": "0141f016a80671e0efa8f8ed4961fb58253958cfdace8b0eec13975380f5ef5b",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "345630255e390c05b460ea0ab95bea29a6a4d512"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "940a42dbfa66d8edfa68f8bf89bd6e6c6073694ad53443436e055974ac887f0b"
+        }
+      ],
+      "description": "CN=north.turnstile.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        },
+        "certificateProperties": {
+          "subjectName": "CN=north.turnstile.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "issuerName": "CN=north.turnstile.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "notValidBefore": "2026-12-26T00:08:38Z",
+          "notValidAfter": "2036-12-23T00:08:38Z",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem",
+          "subjectPublicKeyRef": "crypto/public-key/ECDSA-P384@spki-sha256:e21b7b5ad264a05788545f1a5e2db1544d5191675344bec40177cea067d0fcc0",
+          "signatureAlgorithmRef": "crypto/algorithm/ECDSA-SHA256@1.2.840.10045.4.3.2"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/src/keys/office-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:algorithm",
+          "value": "ECDSA"
+        },
+        {
+          "name": "cdx:crypto:authorityKeyId",
+          "value": "2b11703396fa3c699884b537efd8f2dbcdcd31f1"
+        },
+        {
+          "name": "cdx:crypto:certRole",
+          "value": "root"
+        },
+        {
+          "name": "cdx:crypto:fingerprint",
+          "value": "0141f016a80671e0efa8f8ed4961fb58253958cfdace8b0eec13975380f5ef5b"
+        },
+        {
+          "name": "cdx:crypto:isCA",
+          "value": "true"
+        },
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        },
+        {
+          "name": "cdx:crypto:selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "cdx:crypto:signatureAlgorithm",
+          "value": "ECDSA-SHA256"
+        },
+        {
+          "name": "cdx:crypto:signatureAlgorithmOid",
+          "value": "1.2.840.10045.4.3.2"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256",
+          "value": "e21b7b5ad264a05788545f1a5e2db1544d5191675344bec40177cea067d0fcc0"
+        },
+        {
+          "name": "cdx:crypto:subjectKeyId",
+          "value": "2b11703396fa3c699884b537efd8f2dbcdcd31f1"
+        },
+        {
+          "name": "cdx:crypto:trustDomain",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/keys/office-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/public-key/ECDSA-P384@spki-sha256:e21b7b5ad264a05788545f1a5e2db1544d5191675344bec40177cea067d0fcc0",
+      "name": "ECDSA-P384",
+      "type": "cryptographic-asset",
+      "version": "e21b7b5ad264a05788545f1a5e2db1544d5191675344bec40177cea067d0fcc0",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 384,
+          "format": "SPKI",
+          "id": "2b11703396fa3c699884b537efd8f2dbcdcd31f1",
+          "algorithmRef": "crypto/algorithm/ECDSA@1.2.840.10045.2.1"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/src/keys/office-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "certificate"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256",
+          "value": "e21b7b5ad264a05788545f1a5e2db1544d5191675344bec40177cea067d0fcc0"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256Base64",
+          "value": "4ht7WtJkoFeIVF8aXi2xVE1RkWdTRL7EAXfOoGfQ/MA="
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "sha-256",
+      "bom-ref": "crypto/algorithm/sha-256@2.16.840.1.101.3.4.2.1",
+      "description": "NIST Algorithm",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.2.1",
+        "algorithmProperties": {}
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "hmac"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "src/stub.js:18:9"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "src/stub.min.js:1:100"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:node:crypto.createHmac"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/src/stub.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/src/stub.min.js"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "sha-512",
+      "bom-ref": "crypto/algorithm/sha-512@2.16.840.1.101.3.4.2.3",
+      "description": "NIST Algorithm",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.2.3",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "hash"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "src/reference.js:16:9"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:node:crypto.createHash"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/src/reference.js"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [
+    {
+      "ref": "pkg:npm/tweetnacl@1.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/@jridgewell/sourcemap-codec@1.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/@jridgewell/resolve-uri@3.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/@jridgewell/trace-mapping@0.3.31",
+      "dependsOn": [
+        "pkg:npm/@jridgewell/resolve-uri@3.1.3",
+        "pkg:npm/@jridgewell/sourcemap-codec@1.6.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/@jridgewell/gen-mapping@0.3.13",
+      "dependsOn": [
+        "pkg:npm/@jridgewell/sourcemap-codec@1.6.0",
+        "pkg:npm/@jridgewell/trace-mapping@0.3.31"
+      ]
+    },
+    {
+      "ref": "pkg:npm/@jridgewell/source-map@0.3.11",
+      "dependsOn": [
+        "pkg:npm/@jridgewell/gen-mapping@0.3.13",
+        "pkg:npm/@jridgewell/trace-mapping@0.3.31"
+      ]
+    },
+    {
+      "ref": "pkg:npm/acorn@8.19.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/commander@2.20.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/buffer-from@1.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/source-map@0.6.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/source-map-support@0.5.21",
+      "dependsOn": [
+        "pkg:npm/buffer-from@1.1.2",
+        "pkg:npm/source-map@0.6.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/terser@5.51.4",
+      "dependsOn": [
+        "pkg:npm/@jridgewell/source-map@0.3.11",
+        "pkg:npm/acorn@8.19.2",
+        "pkg:npm/commander@2.20.3",
+        "pkg:npm/source-map-support@0.5.21"
+      ]
+    },
+    {
+      "ref": "pkg:npm/turnstile@2.3.0",
+      "dependsOn": [
+        "pkg:npm/terser@5.51.4",
+        "pkg:npm/tweetnacl@1.0.3"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "pkg:npm/turnstile@2.3.0"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.8.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.8.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.8.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:42:44Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026. The xBOM tools used are: trustinspector and cdxgen. The data was captured during the build lifecycle phase. The document describes an application named 'turnstile' with version '2.3.0'. There are 8 cryptographic assets listed under components in this CBOM. There are 20 components. The package type in this CBOM is npm with a single purl namespace '@jridgewell' described under components. The components were identified from 7 source files."
+    }
+  ]
+}

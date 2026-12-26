@@ -1,0 +1,423 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:6d2582ae-03f9-4178-8adf-5a3ad94101f2",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:42:57Z",
+    "tools": [
+      {
+        "vendor": "CSNP",
+        "name": "CryptoScan",
+        "version": "1.5.0"
+      }
+    ],
+    "component": {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-inventory-summary",
+      "name": "Cryptographic Inventory Summary",
+      "description": "Migration Readiness: 28.0% (CRITICAL)"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-md5-0",
+      "name": "MD5",
+      "description": "MD5 detected. MD5 is cryptographically broken with practical collision attacks.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/md5/TileIndex.kt",
+            "line": 8,
+            "symbol": "md5"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/ui/SiteMap.kt",
+            "line": 10,
+            "symbol": "md5"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-private-key-header-1",
+      "name": "Private Key Header",
+      "description": "Private key found in source code. This is a critical security issue.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/dispatch-key.pem",
+            "line": 1,
+            "symbol": "-----BEGIN PRIVATE KEY-----"
+          },
+          {
+            "location": "keys/pass-signing-key.pem",
+            "line": 1,
+            "symbol": "-----BEGIN PRIVATE KEY-----"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-rsa-2",
+      "name": "RSA",
+      "description": "RSA algorithm detected. RSA is vulnerable to Shor's algorithm and will be broken by cryptographically relevant quantum computers.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/DispatchKey.kt",
+            "line": 20,
+            "symbol": "RSA"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-ecc-3",
+      "name": "ECC",
+      "description": "Elliptic curve cryptography detected. ECC is vulnerable to Shor's algorithm on quantum computers.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceKeys.kt",
+            "line": 39,
+            "symbol": "secp256r1"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/ui/Switches.kt",
+            "line": 14,
+            "symbol": "ed25519"
+          },
+          {
+            "location": "config/fieldpass.properties",
+            "line": 9,
+            "symbol": "ECDSA"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-certificate-signature-algorithm-4",
+      "name": "Certificate Signature Algorithm",
+      "description": "Certificate signature algorithm detected. RSA and ECDSA signatures are quantum-vulnerable.",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/DispatchKey.kt",
+            "line": 10,
+            "symbol": "SHA256withRSA"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-blowfish-5",
+      "name": "Blowfish",
+      "description": "Blowfish detected. Blowfish has a 64-bit block size which is vulnerable to birthday attacks.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/ui/Switches.kt",
+            "line": 13,
+            "symbol": "blowfish"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-chacha20-poly1305-6",
+      "name": "ChaCha20-Poly1305",
+      "description": "ChaCha20-Poly1305 AEAD detected (RFC 8439). Fast, secure authenticated encryption.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "classicalSecurityLevel": 256
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Beacon.kt",
+            "line": 3,
+            "symbol": "ChaCha20Poly1305"
+          },
+          {
+            "location": "config/fieldpass.properties",
+            "line": 11,
+            "symbol": "ChaCha20-Poly1305"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-aes-7",
+      "name": "AES",
+      "description": "AES detected. AES-256 provides adequate quantum resistance. AES-128 security is reduced to 64-bit against Grover's algorithm.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "classicalSecurityLevel": 256
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+            "line": 18,
+            "symbol": "AES"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+            "line": 26,
+            "symbol": "AES"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceFiles.kt",
+            "line": 14,
+            "symbol": "AES256_GCM"
+          },
+          {
+            "location": "config/fieldpass.properties",
+            "line": 8,
+            "symbol": "AES-256-GCM"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+            "line": 17,
+            "symbol": "AES"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+            "line": 25,
+            "symbol": "AES"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-sha-2-8",
+      "name": "SHA-2",
+      "description": "SHA-2 family hash detected. SHA-256 security is reduced to 128-bit against Grover's algorithm, which remains secure.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Fingerprint.kt",
+            "line": 8,
+            "symbol": "SHA-512"
+          },
+          {
+            "location": "config/fieldpass.properties",
+            "line": 13,
+            "symbol": "SHA-512"
+          },
+          {
+            "location": "src/main/res/xml/network_security_config.xml",
+            "line": 8,
+            "symbol": "SHA-256"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-argon2-9",
+      "name": "Argon2",
+      "description": "Argon2 detected (RFC 9106). Password Hashing Competition winner. Recommended for password hashing.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/ui/AboutText.kt",
+            "line": 15,
+            "symbol": "Argon2"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-poly1305-10",
+      "name": "Poly1305",
+      "description": "Poly1305 one-time MAC detected (RFC 8439). Used with ChaCha20 for AEAD.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/fieldpass.properties",
+            "line": 11,
+            "symbol": "Poly1305"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-certificate-key-usage-11",
+      "name": "Certificate Key Usage",
+      "description": "Certificate key usage extension detected. Defines permitted cryptographic operations.",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/Settings.kt",
+            "line": 11,
+            "symbol": "KeyAgreement"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/Settings.kt",
+            "line": 24,
+            "symbol": "KeyAgreement"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-ml-kem-12",
+      "name": "ML-KEM",
+      "description": "ML-KEM (FIPS 203) post-quantum key encapsulation detected. This is quantum-safe.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 29,
+            "symbol": "ml_kem_768"
+          },
+          {
+            "location": "config/fieldpass.properties",
+            "line": 10,
+            "symbol": "ML-KEM-768"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-slh-dsa-13",
+      "name": "SLH-DSA",
+      "description": "SLH-DSA (FIPS 205) stateless hash-based signature detected. This is quantum-safe.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/ui/PreviewGate.kt",
+            "line": 12,
+            "symbol": "slh_dsa"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-certificate-expiration-check-14",
+      "name": "Certificate Expiration Check",
+      "description": "Certificate validity period handling detected. Important for certificate lifecycle management.",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/res/xml/network_security_config.xml",
+            "line": 7,
+            "symbol": "expiration"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-x.509-certificate-15",
+      "name": "X.509 Certificate",
+      "description": "X.509 certificate detected. Certificate algorithm and key size should be verified for quantum safety.",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/dispatch-cert.pem",
+            "line": 1,
+            "symbol": "-----BEGIN CERTIFICATE-----"
+          }
+        ]
+      }
+    }
+  ]
+}

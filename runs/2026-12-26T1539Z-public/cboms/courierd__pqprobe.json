@@ -1,0 +1,1740 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:8862e406-627c-4ac1-ba74-006b618596a7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:42:52Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "bom-ref": "tool-pqprobe",
+          "name": "pqprobe",
+          "version": "5.4.4"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pqprobe:filesScanned",
+        "value": "29"
+      },
+      {
+        "name": "pqprobe:findings",
+        "value": "61"
+      },
+      {
+        "name": "pqprobe:unmapped:doc_claim",
+        "value": "1"
+      },
+      {
+        "name": "pqprobe:uncorroborated:comment",
+        "value": "1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "algorithm-55de825052051ef3",
+      "name": "Botan",
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "crypto_library"
+        },
+        {
+          "name": "pqprobe:provides",
+          "value": "general"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "Botan",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "crypto_library"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/archive.cpp",
+            "line": 9,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/archive.cpp",
+            "line": 10,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/archive.cpp",
+            "line": 11,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/archive.cpp",
+            "line": 16,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/archive.cpp",
+            "line": 17,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/archive.cpp",
+            "line": 18,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/depot.cpp",
+            "line": 7,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/depot.cpp",
+            "line": 8,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/depot.cpp",
+            "line": 9,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/depot.cpp",
+            "line": 14,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/depot.cpp",
+            "line": 15,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/depot.cpp",
+            "line": 16,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/driver.cpp",
+            "line": 5,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/driver.cpp",
+            "line": 6,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/driver.cpp",
+            "line": 15,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/driver.cpp",
+            "line": 32,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 9,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 10,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 11,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 12,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 16,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 19,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 20,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 21,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 26,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 28,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/spool.cpp",
+            "line": 8,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/spool.cpp",
+            "line": 13,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          },
+          {
+            "location": "src/spool.cpp",
+            "line": 15,
+            "additionalContext": "This code references Botan, a C++ cryptography library."
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "algorithm-bc38e32366cbedb7",
+      "name": "botan",
+      "version": "3.13.0",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "conan"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:pqcReady",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "RSA, ECDSA, Ed25519, X25519, AES, ChaCha20, SHA-2, SHA-3, ML-KEM, ML-DSA, SLH-DSA, Classic McEliece, FrodoKEM"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "botan",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "conanfile.txt",
+            "line": 3,
+            "additionalContext": "The project depends on botan 3.13.0, which provides RSA, ECDSA, Ed25519, X25519, AES, ChaCha20, SHA-2, SHA-3, ML-KEM, ML-DSA, SLH-DSA, Classic McEliece and FrodoKEM."
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "algorithm-57eea8a0a8a48525",
+      "name": "cryptopp",
+      "version": "8.9.0",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "conan"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "RSA, ECDSA, Ed25519, X25519, AES, ChaCha20, SHA-2, SHA-3"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "cryptopp",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "conanfile.txt",
+            "line": 5,
+            "additionalContext": "The project depends on cryptopp 8.9.0, which provides RSA, ECDSA, Ed25519, X25519, AES, ChaCha20, SHA-2 and SHA-3."
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "algorithm-f3f98acd4c727923",
+      "name": "openssl",
+      "version": "3.5.10",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "conan"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:pqcReady",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "RSA, ECDSA, ECDH, Ed25519, X25519, AES, ChaCha20, SHA-2, SHA-3, ML-KEM, ML-DSA"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "openssl",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "conanfile.txt",
+            "line": 2,
+            "additionalContext": "The project depends on openssl 3.5.10, which provides RSA, ECDSA, ECDH, Ed25519, X25519, AES, ChaCha20, SHA-2, SHA-3, ML-KEM and ML-DSA."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-a70b4b0102d87e8a",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ],
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.42"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "AES-256-GCM",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "etc/courierd.conf",
+            "line": 9,
+            "symbol": "manifest_cipher",
+            "additionalContext": "manifest_cipher selects AES-256-GCM."
+          },
+          {
+            "location": "src/outbox.cpp",
+            "line": 19,
+            "symbol": "seal_manifest",
+            "additionalContext": "references seal_manifest in src/seal.cpp"
+          },
+          {
+            "location": "src/outbox.cpp",
+            "line": 20,
+            "symbol": "seal_manifest",
+            "additionalContext": "references seal_manifest in src/seal.cpp"
+          },
+          {
+            "location": "src/seal.cpp",
+            "line": 38,
+            "additionalContext": "AES-256-GCM authenticated encryption is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-5a8d2184988e9c63",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "string"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ChaCha20-Poly1305",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main.cpp",
+            "line": 35,
+            "symbol": "spool",
+            "additionalContext": "calls spool in src/spool.cpp"
+          },
+          {
+            "location": "src/spool.cpp",
+            "line": 13,
+            "additionalContext": "ChaCha20-Poly1305 authenticated encryption is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-be4b163b571707db",
+      "name": "EC P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "curve": "P-256",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "EC P-256",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/identity.cpp",
+            "line": 21,
+            "additionalContext": "This code uses EC P-256, which is not quantum-safe."
+          },
+          {
+            "location": "src/main.cpp",
+            "line": 22,
+            "symbol": "generate_identity",
+            "additionalContext": "calls generate_identity in src/identity.cpp"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-733b8576e83567de",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "Ed25519",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "Ed25519",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "etc/courierd.conf",
+            "line": 10,
+            "symbol": "manifest_signature",
+            "additionalContext": "manifest_signature selects Ed25519."
+          },
+          {
+            "location": "src/main.cpp",
+            "line": 33,
+            "symbol": "sign_manifest",
+            "additionalContext": "calls sign_manifest in src/proof.cpp"
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 16,
+            "symbol": "Botan::Ed25519_PrivateKey",
+            "additionalContext": "This code uses Ed25519, which is not quantum-safe."
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 27,
+            "symbol": "Botan::Ed25519_PrivateKey",
+            "additionalContext": "This code uses Ed25519, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-d9a52b33f8a11760",
+      "name": "ML-DSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the parameter set is not named, so no OID or NIST security category is asserted"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "pqc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "ML-DSA",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "pqc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main.cpp",
+            "line": 24,
+            "symbol": "sign_proof",
+            "additionalContext": "calls sign_proof in src/proof.cpp"
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 10,
+            "symbol": "ml_dsa.h",
+            "additionalContext": "This code uses ML-DSA, a post-quantum algorithm."
+          },
+          {
+            "location": "src/proof.cpp",
+            "line": 20,
+            "symbol": "ML_DSA_PrivateKey",
+            "additionalContext": "This code uses ML-DSA, a post-quantum algorithm."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-1dac6d43c3a53767",
+      "name": "ML-DSA-65",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "65",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.3.18"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ML-DSA-65",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "etc/courierd.conf",
+            "line": 11,
+            "symbol": "proof_signature",
+            "additionalContext": "proof_signature selects ML-DSA-65."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-bcc2e57f38017a69",
+      "name": "ML-KEM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": [
+            "decapsulate",
+            "encapsulate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the parameter set is not named, so no OID or NIST security category is asserted"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "pqc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "ML-KEM",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "pqc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/depot.cpp",
+            "line": 7,
+            "symbol": "ml_kem.h",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-345633c0bc4cda3d",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.4.2"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ML-KEM-768",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "etc/courierd.conf",
+            "line": 12,
+            "symbol": "depot_key_agreement",
+            "additionalContext": "depot_key_agreement selects ML-KEM-768."
+          },
+          {
+            "location": "src/depot.cpp",
+            "line": 15,
+            "symbol": "ML_KEM_768",
+            "additionalContext": "This code uses ML-KEM-768, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main.cpp",
+            "line": 23,
+            "symbol": "agree_depot_key",
+            "additionalContext": "calls agree_depot_key in src/depot.cpp"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-ffb931ce01575704",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "rsa"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "rsa"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/identity.cpp",
+            "line": 20,
+            "additionalContext": "RSA key generation is not quantum-safe."
+          },
+          {
+            "location": "src/main.cpp",
+            "line": 22,
+            "symbol": "generate_identity",
+            "additionalContext": "calls generate_identity in src/identity.cpp"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-e5fda3cf8c259831",
+      "name": "SHA-2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call site names the SHA-2 family without a determinable digest length"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "SHA-2",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/fingerprint.cpp",
+            "line": 15,
+            "additionalContext": "SHA-2 hash is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-67b02b3deb9f92c9",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "SHA-256",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "etc/courierd.conf",
+            "line": 13,
+            "symbol": "fingerprint",
+            "additionalContext": "fingerprint selects SHA-256."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-b7cec2bcbb2d002d",
+      "name": "SHA256-RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "SHA256-RSA",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/handheld-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=dispatch.courier.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has a 3072-bit RSA key and a SHA256-RSA signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-93d759bac5ef19a1",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "curve": "Curve25519",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.110"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X25519",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/tls.cpp",
+            "line": 18,
+            "symbol": "SSL_CTX_set1_groups_list",
+            "additionalContext": "SSL_CTX_set1_groups_list selects X25519."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-eda068f0c5c313c8",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "combiner",
+          "parameterSetIdentifier": "768",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "pqc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X25519MLKEM768",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "pqc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main.cpp",
+            "line": 26,
+            "symbol": "handheld_listener_ready",
+            "additionalContext": "calls handheld_listener_ready in src/tls.cpp"
+          },
+          {
+            "location": "src/tls.cpp",
+            "line": 18,
+            "symbol": "X25519MLKEM768",
+            "additionalContext": "This code uses the hybrid X25519+ML-KEM-768, a post-quantum key exchange."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-d497eba39d9572a9",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X25519MLKEM768",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/tls.cpp",
+            "line": 18,
+            "symbol": "SSL_CTX_set1_groups_list",
+            "additionalContext": "SSL_CTX_set1_groups_list selects X25519MLKEM768."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-e5cc04fb3b1ac867",
+      "name": "XMSS",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        },
+        "oid": "1.3.6.1.5.5.7.6.34"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the parameter set is not named, so the signature capacity of the key is unknown"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "XMSS",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.5,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "etc/courierd.conf",
+            "line": 14,
+            "symbol": "archive_seal",
+            "additionalContext": "archive_seal selects XMSS."
+          },
+          {
+            "location": "src/archive.cpp",
+            "line": 11,
+            "symbol": "xmss.h",
+            "additionalContext": "This code uses XMSS from RFC 8391, a post-quantum algorithm."
+          },
+          {
+            "location": "src/archive.cpp",
+            "line": 17,
+            "symbol": "XMSS_PrivateKey",
+            "additionalContext": "This code uses XMSS from RFC 8391, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main.cpp",
+            "line": 34,
+            "symbol": "seal_archive",
+            "additionalContext": "calls seal_archive in src/archive.cpp"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-25027d845b61cc8e",
+      "name": "argon2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "string"
+        },
+        {
+          "name": "pqprobe:degraded",
+          "value": "CycloneDX 1.6 has no password-hash primitive; kdf is the closest"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "argon2",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/driver.cpp",
+            "line": 15,
+            "additionalContext": "argon2 password hashing is in use."
+          },
+          {
+            "location": "src/main.cpp",
+            "line": 38,
+            "symbol": "enrol_pin",
+            "additionalContext": "calls enrol_pin in src/driver.cpp"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-2c398d574891afbd",
+      "name": "std::mt19937",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "cryptoFunctions": [
+            "generate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "no-crypto-context"
+        },
+        {
+          "name": "pqprobe:cryptographicallySecure",
+          "value": "false"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "insecure_random"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "low"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "std::mt19937",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "insecure_random"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/driver.cpp",
+            "line": 25,
+            "additionalContext": "std::mt19937 is not a cryptographically secure random number generator. Use std::random_device instead."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate-02d313f6fa5b3a5e",
+      "name": "X.509 certificate: CN=dispatch.courier.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=dispatch.courier.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "issuerName": "CN=dispatch.courier.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "notValidBefore": "2026-12-26T00:10:16Z",
+          "notValidAfter": "2036-12-23T00:10:16Z",
+          "signatureAlgorithmRef": "algorithm-b7cec2bcbb2d002d",
+          "subjectPublicKeyRef": "key-fc78ecd65483d8d5",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:certificateEncoding",
+          "value": "PEM"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:serialNumber",
+          "value": "407008256552230371112075096625697220233013944986"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X.509 certificate: CN=dispatch.courier.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/handheld-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=dispatch.courier.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has a 3072-bit RSA key and a SHA256-RSA signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-22db6ccaf2592a5d",
+      "name": "ML-DSA-65 private key (PKCS#8)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-1dac6d43c3a53767"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "pqc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ML-DSA-65 private key (PKCS#8)",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "pqc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/proof-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds an ML-DSA-65 private key in PKCS#8 format."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-df6d2455ed8d11c7",
+      "name": "RSA private key (PKCS#8)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-ffb931ce01575704",
+          "size": 3072
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "rsa"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA private key (PKCS#8)",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "rsa"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/handheld-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds a 3072-bit RSA private key in PKCS#8 format, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-fc78ecd65483d8d5",
+      "name": "RSA public key (3072-bit) of CN=dispatch.courier.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "algorithm-ffb931ce01575704",
+          "size": 3072
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA public key (3072-bit) of CN=dispatch.courier.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/handheld-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=dispatch.courier.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has a 3072-bit RSA key and a SHA256-RSA signature, which are not quantum-safe."
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "algorithm-1dac6d43c3a53767"
+    },
+    {
+      "ref": "algorithm-25027d845b61cc8e"
+    },
+    {
+      "ref": "algorithm-2c398d574891afbd"
+    },
+    {
+      "ref": "algorithm-345633c0bc4cda3d"
+    },
+    {
+      "ref": "algorithm-55de825052051ef3"
+    },
+    {
+      "ref": "algorithm-57eea8a0a8a48525"
+    },
+    {
+      "ref": "algorithm-5a8d2184988e9c63"
+    },
+    {
+      "ref": "algorithm-67b02b3deb9f92c9"
+    },
+    {
+      "ref": "algorithm-733b8576e83567de"
+    },
+    {
+      "ref": "algorithm-93d759bac5ef19a1"
+    },
+    {
+      "ref": "algorithm-a70b4b0102d87e8a"
+    },
+    {
+      "ref": "algorithm-b7cec2bcbb2d002d",
+      "dependsOn": [
+        "algorithm-67b02b3deb9f92c9"
+      ]
+    },
+    {
+      "ref": "algorithm-bc38e32366cbedb7"
+    },
+    {
+      "ref": "algorithm-bcc2e57f38017a69"
+    },
+    {
+      "ref": "algorithm-be4b163b571707db"
+    },
+    {
+      "ref": "algorithm-d497eba39d9572a9",
+      "dependsOn": [
+        "algorithm-345633c0bc4cda3d",
+        "algorithm-93d759bac5ef19a1"
+      ]
+    },
+    {
+      "ref": "algorithm-d9a52b33f8a11760"
+    },
+    {
+      "ref": "algorithm-e5cc04fb3b1ac867"
+    },
+    {
+      "ref": "algorithm-e5fda3cf8c259831"
+    },
+    {
+      "ref": "algorithm-eda068f0c5c313c8",
+      "dependsOn": [
+        "algorithm-345633c0bc4cda3d",
+        "algorithm-93d759bac5ef19a1"
+      ]
+    },
+    {
+      "ref": "algorithm-f3f98acd4c727923"
+    },
+    {
+      "ref": "algorithm-ffb931ce01575704"
+    },
+    {
+      "ref": "certificate-02d313f6fa5b3a5e",
+      "dependsOn": [
+        "algorithm-b7cec2bcbb2d002d",
+        "key-fc78ecd65483d8d5"
+      ]
+    },
+    {
+      "ref": "key-22db6ccaf2592a5d",
+      "dependsOn": [
+        "algorithm-1dac6d43c3a53767"
+      ]
+    },
+    {
+      "ref": "key-df6d2455ed8d11c7",
+      "dependsOn": [
+        "algorithm-ffb931ce01575704"
+      ]
+    },
+    {
+      "ref": "key-fc78ecd65483d8d5",
+      "dependsOn": [
+        "algorithm-ffb931ce01575704"
+      ]
+    }
+  ]
+}

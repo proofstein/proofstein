@@ -1,0 +1,38 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "version": 1,
+ "metadata": {
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "codeql",
+     "version": "2.27.5"
+    }
+   ]
+  }
+ },
+ "components": [
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-23759997b3c59884",
+   "name": "UNKNOWN",
+   "cryptoProperties": {
+    "assetType": "algorithm"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/identity.cpp",
+      "line": 20
+     },
+     {
+      "location": "src/identity.cpp",
+      "line": 21
+     }
+    ]
+   }
+  }
+ ]
+}

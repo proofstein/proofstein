@@ -1,0 +1,230 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:3d5a628a-fc10-4698-99db-83a80602334a",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:43:00Z",
+    "tools": {
+      "services": [
+        {
+          "provider": {
+            "name": "PQCA"
+          },
+          "name": "cbomkit-theia",
+          "version": "edge",
+          "services": [
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            },
+            {
+              "name": "Problematic CA Detection Plugin"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "c0da90aa-7a3a-4aaf-b145-e12d70a8d599",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/dispatch-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "060429a3-c006-4a9e-9419-699d7debc511",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/dispatch-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "64b41999-9b44-4730-a052-23fab5c09444",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/dispatch-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "7ccbd261-54f6-4fc0-b160-46f130785886",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/dispatch-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "39930e04-fb66-43a4-9b1c-67d08261c861",
+      "type": "cryptographic-asset",
+      "name": "RSA-3072",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/dispatch-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "7ccbd261-54f6-4fc0-b160-46f130785886",
+          "value": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAtT35SPY4/9/II98WITxMvbCoeMPdcgwNS2aUv551eC/dwhtQl9wD1Ol0BjtWPOXO1FTX4lbEDB6C+2MHVdcNiu1hdsAk2p+b8iJTO/hjGUqEkTp/dt9GzDGbiVBeS+JXVyuhCMxfM5YkH1USHkkzW3OMoq4HA/bGrwinBeTuhSV54LODV4zLm8o4YVocI2LMU4LOH9koYf26VtrfF4snYJKqYkwpUoDsCjDYZS5+wxlAGCixknSkwkQefwVsxie3W0hc38kpKk1khqgAgqhiydT5qjSI6SnKtPIM9gfOzXwwragKTzQD+epoa/0QdYmXuURFUqhEeu/vbvGKS7355TeveyzlP6eCGyqQq/YFaHWsBKH0ZWZlRBNPondj3DMG4TQQSY3Nh+0piPQYJWpNk8jKjdCFygx4QjUnFeENqlsa+E20qJMhBQ+1FN43hTePZe1UTijmgcysaB1+5JmrOuI4K1GV+cKFgbSnjHl44fA6rCDmSpa3rTsrfX8vmVkFAgMBAAE=",
+          "size": 3072,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "2f2ea272-3a60-4626-bc53-a08a4722f834",
+      "type": "cryptographic-asset",
+      "name": "crew17.fieldpass.internal",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/dispatch-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "crew17.fieldpass.internal",
+          "issuerName": "crew17.fieldpass.internal",
+          "notValidBefore": "2026-12-26T00:09:01Z",
+          "notValidAfter": "2036-12-23T00:09:01Z",
+          "signatureAlgorithmRef": "64b41999-9b44-4730-a052-23fab5c09444",
+          "subjectPublicKeyRef": "39930e04-fb66-43a4-9b1c-67d08261c861",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem"
+        }
+      }
+    },
+    {
+      "bom-ref": "e9e74c1e-f99d-4055-8da8-e3ea8b768f56",
+      "type": "cryptographic-asset",
+      "name": "RSA-3072",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/dispatch-key.pem",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 3072,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "a93c2926-f561-42d2-b270-a564211892cc",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "description": "Curve: P-256;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/pass-signing-key.pem",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "64b41999-9b44-4730-a052-23fab5c09444",
+      "dependsOn": [
+        "c0da90aa-7a3a-4aaf-b145-e12d70a8d599",
+        "060429a3-c006-4a9e-9419-699d7debc511"
+      ]
+    }
+  ]
+}

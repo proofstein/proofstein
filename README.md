@@ -76,6 +76,22 @@ separately (METHODOLOGY.md §6).
 
 | run | date | kind | assets | tool | detection rate |
 |---|---|---|---|---|---|
+| [2026-12-26T1539Z-public](runs/2026-12-26T1539Z-public/) | 2026-12-26 | public | 393 | cdxgen 12.8.2 | 3% (13/393) |
+|  |  |  |  | cdxgen 13.8.0 | 8% (32/393) |
+|  |  |  |  | pqprobe 5.4.4 | 100% (393/393) |
+|  |  |  |  | cryptoscan 1.5.0, `--include-quantum-safe` | 50% (196/393) |
+|  |  |  |  | cryptoscan 1.5.0 | 38% (149/393) |
+|  |  |  |  | CodeQL 2.27.5 | 9% (17/181) |
+|  |  |  |  | cbomkit-theia 1.1.2 | 12% (48/393) |
+|  |  |  |  | Opengrep 2.0.0 | 0% (1/393) |
+| [2026-12-26T1539Z-holdout](runs/2026-12-26T1539Z-holdout/) | 2026-12-26 | holdout | 393 | cdxgen 12.8.2 | 3% (13/393) |
+|  |  |  |  | cdxgen 13.8.0 | 8% (32/393) |
+|  |  |  |  | pqprobe 5.4.4 | 100% (393/393) |
+|  |  |  |  | cryptoscan 1.5.0, `--include-quantum-safe` | 50% (196/393) |
+|  |  |  |  | cryptoscan 1.5.0 | 38% (149/393) |
+|  |  |  |  | CodeQL 2.27.5 | 9% (17/181) |
+|  |  |  |  | cbomkit-theia 1.1.2 | 12% (48/393) |
+|  |  |  |  | Opengrep 2.0.0 | 0% (1/393) |
 | [2026-11-24T1156Z-public](runs/2026-11-24T1156Z-public/) | 2026-11-24 | public | 131 | cdxgen 12.8.2 | 5% (6/131) |
 |  |  |  |  | cdxgen 13.8.0 | 8% (11/131) |
 |  |  |  |  | pqprobe 5.1.2 | 96% (126/131) |

@@ -1,0 +1,230 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:9b340a3a-373c-4606-bbdd-35b33b3d380e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:42:59Z",
+    "tools": {
+      "services": [
+        {
+          "provider": {
+            "name": "PQCA"
+          },
+          "name": "cbomkit-theia",
+          "version": "edge",
+          "services": [
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            },
+            {
+              "name": "Problematic CA Detection Plugin"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "f0bebcba-07ac-4d9a-bcb0-a8d18b5ee572",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/ticketing-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "f42240db-8bce-41b0-825a-561123520873",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/ticketing-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "c2cfa805-b8e5-479e-b5b8-c0c44765cd47",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/ticketing-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "d099f966-f0bc-4cd6-90a2-4eb5358a14c0",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/ticketing-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "9a0c1c9f-e5c2-4d53-afa4-df4917ed780a",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/ticketing-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "d099f966-f0bc-4cd6-90a2-4eb5358a14c0",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuTCYOaBvsDvDE2UQVWA2tPgtuWTOpDR0+dtdz0WTEjRQGYw5sMHAkirOziiqQoU5OKqb2XZV82vyvshLGwKxCSASHLasa7GmivUpQvUXjdRM5Jkl0C1uT8cBlCOZ9E+evCc/wchiq5+dmp/PAUo5xOaMdsr7JWVeF3abmF/FViguDb2h1PDvaYJVIH5Fau2jlxy7IZODZhOgdHS4SKOCCSwu5NkyXuYo1ftcifXQYIlwLb3Jh38Up0SxlRV3F6jmkTsbA0dx5mfpI+PQPEgUqm4lF0edobiBtXvfosSeRDjbiOndT3sxAxxvZ+87kTvogK0ldZkpajQLTiYirp927QIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "498395d3-8fb6-4810-9a99-22bffe6a3726",
+      "type": "cryptographic-asset",
+      "name": "press.badges.internal",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/ticketing-cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "press.badges.internal",
+          "issuerName": "press.badges.internal",
+          "notValidBefore": "2026-12-26T00:10:03Z",
+          "notValidAfter": "2036-12-23T00:10:03Z",
+          "signatureAlgorithmRef": "c2cfa805-b8e5-479e-b5b8-c0c44765cd47",
+          "subjectPublicKeyRef": "9a0c1c9f-e5c2-4d53-afa4-df4917ed780a",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem"
+        }
+      }
+    },
+    {
+      "bom-ref": "5d528bb9-3ac5-4eb1-bfd1-531a9a27494f",
+      "type": "cryptographic-asset",
+      "name": "ED25519",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/badge-signing-key.pem",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      }
+    },
+    {
+      "bom-ref": "bd575ce5-dec7-4d03-9525-2f84f900172b",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/ticketing-key.pem",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "c2cfa805-b8e5-479e-b5b8-c0c44765cd47",
+      "dependsOn": [
+        "f0bebcba-07ac-4d9a-bcb0-a8d18b5ee572",
+        "f42240db-8bce-41b0-825a-561123520873"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:1ba6ec80-0626-4175-85e2-c53e755a078f",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:41:57Z",
+    "tools": {
+      "components": [
+        {
+          "name": "trustinspector",
+          "version": "4.3.1",
+          "description": "cdxgen trust-material inspection helper for repository keys, certificate stores, macOS code-signing, notarization, and Windows trust policy inventory.",
+          "purl": "pkg:generic/github.com/cdxgen/cdxgen-plugins-bin/trustinspector-cdxgen@4.3.1",
+          "bom-ref": "pkg:generic/github.com/cdxgen/cdxgen-plugins-bin/trustinspector-cdxgen@4.3.1",
+          "type": "application",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "714dad5fdd6b2be8f52cec750b812187a55e5a9ee7707ea9764b969fd732b8d5"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/cdxgen/cdxgen-plugins-bin/tree/main/thirdparty/trustinspector"
+            },
+            {
+              "type": "issue-tracker",
+              "url": "https://github.com/cdxgen/cdxgen/issues"
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:plugin:manifest:name",
+              "value": "trustinspector"
+            },
+            {
+              "name": "internal:binary_path",
+              "value": "plugins/trustinspector/trustinspector-cdxgen-linux-amd64"
+            }
+          ],
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ]
+        },
+        {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.8.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.8.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.8.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "properties": [
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../keys/archive-client-key.pem\\n../keys/segment-signing-key.pem\\n../src/keys/archive-client-cert.pem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "archive-client-key.pem",
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fkeys%2Farchive-client-key.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/keys/archive-client-key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../keys/archive-client-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "segment-signing-key.pem",
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fkeys%2Fsegment-signing-key.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/keys/segment-signing-key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../keys/segment-signing-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/algorithm/ECDSA-SHA256@1.2.840.10045.4.3.2",
+      "name": "ECDSA-SHA256",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.4.3.2",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/algorithm/ECDSA@1.2.840.10045.2.1",
+      "name": "ECDSA",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/certificate/ridge-04.weather.internal@sha256:5176fb737cd680e973948bc47e39d38eda8f70326d9297acb7bdae6ac12ff04a",
+      "name": "ridge-04.weather.internal",
+      "type": "cryptographic-asset",
+      "version": "5176fb737cd680e973948bc47e39d38eda8f70326d9297acb7bdae6ac12ff04a",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "093f6b21af936ca1b2f6fa4e3ca120be810d61ef"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0ce78ee04d72dcb9a07f6c5726a4f0053d18b012e1cf8005f599154ab073e075"
+        }
+      ],
+      "description": "CN=ridge-04.weather.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        },
+        "certificateProperties": {
+          "subjectName": "CN=ridge-04.weather.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "issuerName": "CN=ridge-04.weather.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "notValidBefore": "2026-12-26T00:08:03Z",
+          "notValidAfter": "2036-12-23T00:08:03Z",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem",
+          "subjectPublicKeyRef": "crypto/public-key/ECDSA-P256@spki-sha256:bd9303bce2d9f0651fc0fd1f853949fc6a099b99126158c182854152ac623109",
+          "signatureAlgorithmRef": "crypto/algorithm/ECDSA-SHA256@1.2.840.10045.4.3.2"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/src/keys/archive-client-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:algorithm",
+          "value": "ECDSA"
+        },
+        {
+          "name": "cdx:crypto:authorityKeyId",
+          "value": "789f9ebf485d037b9580243d6c3895773fd7d85d"
+        },
+        {
+          "name": "cdx:crypto:certRole",
+          "value": "root"
+        },
+        {
+          "name": "cdx:crypto:fingerprint",
+          "value": "5176fb737cd680e973948bc47e39d38eda8f70326d9297acb7bdae6ac12ff04a"
+        },
+        {
+          "name": "cdx:crypto:isCA",
+          "value": "true"
+        },
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        },
+        {
+          "name": "cdx:crypto:selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "cdx:crypto:signatureAlgorithm",
+          "value": "ECDSA-SHA256"
+        },
+        {
+          "name": "cdx:crypto:signatureAlgorithmOid",
+          "value": "1.2.840.10045.4.3.2"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256",
+          "value": "bd9303bce2d9f0651fc0fd1f853949fc6a099b99126158c182854152ac623109"
+        },
+        {
+          "name": "cdx:crypto:subjectKeyId",
+          "value": "789f9ebf485d037b9580243d6c3895773fd7d85d"
+        },
+        {
+          "name": "cdx:crypto:trustDomain",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/keys/archive-client-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/public-key/ECDSA-P256@spki-sha256:bd9303bce2d9f0651fc0fd1f853949fc6a099b99126158c182854152ac623109",
+      "name": "ECDSA-P256",
+      "type": "cryptographic-asset",
+      "version": "bd9303bce2d9f0651fc0fd1f853949fc6a099b99126158c182854152ac623109",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 256,
+          "format": "SPKI",
+          "id": "789f9ebf485d037b9580243d6c3895773fd7d85d",
+          "algorithmRef": "crypto/algorithm/ECDSA@1.2.840.10045.2.1"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/src/keys/archive-client-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "certificate"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256",
+          "value": "bd9303bce2d9f0651fc0fd1f853949fc6a099b99126158c182854152ac623109"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256Base64",
+          "value": "vZMDvOLZ8GUfwP0fhTlJ/GoJm5kSYVjBgoVBUqxiMQk="
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "urn:uuid:1ba6ec80-0626-4175-85e2-c53e755a078f"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.8.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.8.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.8.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:41:57Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026. The xBOM tools used are: trustinspector and cdxgen. The data was captured during the build lifecycle phase. There are 6 components."
+    }
+  ]
+}

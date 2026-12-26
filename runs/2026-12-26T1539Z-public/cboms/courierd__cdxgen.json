@@ -1,0 +1,170 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:0e205c63-2746-40aa-b059-67d768dfe4f5",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-26T15:39:39Z",
+    "tools": {
+      "components": [
+        {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "properties": [
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "conan"
+      },
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../src/keys/handheld-cert.pem\\n../src/keys/handheld-key.pem\\n../src/keys/proof-key.pem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "group": "",
+      "name": "openssl",
+      "version": "3.5.10",
+      "scope": "required",
+      "purl": "pkg:conan/openssl@3.5.10",
+      "type": "library",
+      "bom-ref": "pkg:conan/openssl@3.5.10"
+    },
+    {
+      "group": "",
+      "name": "botan",
+      "version": "3.13.0",
+      "scope": "required",
+      "purl": "pkg:conan/botan@3.13.0",
+      "type": "library",
+      "bom-ref": "pkg:conan/botan@3.13.0"
+    },
+    {
+      "group": "",
+      "name": "cryptopp",
+      "version": "8.9.0",
+      "scope": "required",
+      "purl": "pkg:conan/cryptopp@8.9.0",
+      "type": "library",
+      "bom-ref": "pkg:conan/cryptopp@8.9.0"
+    },
+    {
+      "name": "proof-key.pem",
+      "type": "cryptographic-asset",
+      "version": "c55ef956f271e08c73b0b60cec62bad3fb7c6c51c08a0e7224e039e3d7d85e5a",
+      "bom-ref": "crypto/certificate/proof-key.pem@sha256:c55ef956f271e08c73b0b60cec62bad3fb7c6c51c08a0e7224e039e3d7d85e5a",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/proof-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "handheld-key.pem",
+      "type": "cryptographic-asset",
+      "version": "c822f536797ca264c7e608b5b959b3270dd69e3bcf0d7bef239055069251db05",
+      "bom-ref": "crypto/certificate/handheld-key.pem@sha256:c822f536797ca264c7e608b5b959b3270dd69e3bcf0d7bef239055069251db05",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/handheld-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "handheld-cert.pem",
+      "type": "cryptographic-asset",
+      "version": "d79d726c7530ea3b090318709212b49b1d34c533aaacabc1a8d899d4827f555f",
+      "bom-ref": "crypto/certificate/handheld-cert.pem@sha256:d79d726c7530ea3b090318709212b49b1d34c533aaacabc1a8d899d4827f555f",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/handheld-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "urn:uuid:0e205c63-2746-40aa-b059-67d768dfe4f5"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:39:39Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026 with cdxgen. The data was captured during the build lifecycle phase. There are 6 components."
+    }
+  ]
+}

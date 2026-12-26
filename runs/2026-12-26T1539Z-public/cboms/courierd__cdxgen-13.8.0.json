@@ -1,0 +1,391 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:bd1d5ba9-8da5-4325-acfe-5b10d8949c73",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-26T15:41:43Z",
+    "tools": {
+      "components": [
+        {
+          "name": "trustinspector",
+          "version": "4.3.1",
+          "description": "cdxgen trust-material inspection helper for repository keys, certificate stores, macOS code-signing, notarization, and Windows trust policy inventory.",
+          "purl": "pkg:generic/github.com/cdxgen/cdxgen-plugins-bin/trustinspector-cdxgen@4.3.1",
+          "bom-ref": "pkg:generic/github.com/cdxgen/cdxgen-plugins-bin/trustinspector-cdxgen@4.3.1",
+          "type": "application",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "714dad5fdd6b2be8f52cec750b812187a55e5a9ee7707ea9764b969fd732b8d5"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/cdxgen/cdxgen-plugins-bin/tree/main/thirdparty/trustinspector"
+            },
+            {
+              "type": "issue-tracker",
+              "url": "https://github.com/cdxgen/cdxgen/issues"
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:plugin:manifest:name",
+              "value": "trustinspector"
+            },
+            {
+              "name": "internal:binary_path",
+              "value": "plugins/trustinspector/trustinspector-cdxgen-linux-amd64"
+            }
+          ],
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ]
+        },
+        {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.8.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.8.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.8.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "properties": [
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../keys/handheld-key.pem\\n../keys/proof-key.pem\\n../src/keys/handheld-cert.pem"
+      },
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "conan"
+      }
+    ]
+  },
+  "components": [
+    {
+      "group": "",
+      "name": "openssl",
+      "version": "3.5.10",
+      "scope": "required",
+      "purl": "pkg:conan/openssl@3.5.10",
+      "type": "library",
+      "bom-ref": "pkg:conan/openssl@3.5.10"
+    },
+    {
+      "group": "",
+      "name": "botan",
+      "version": "3.13.0",
+      "scope": "required",
+      "purl": "pkg:conan/botan@3.13.0",
+      "type": "library",
+      "bom-ref": "pkg:conan/botan@3.13.0"
+    },
+    {
+      "group": "",
+      "name": "cryptopp",
+      "version": "8.9.0",
+      "scope": "required",
+      "purl": "pkg:conan/cryptopp@8.9.0",
+      "type": "library",
+      "bom-ref": "pkg:conan/cryptopp@8.9.0"
+    },
+    {
+      "name": "handheld-key.pem",
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fkeys%2Fhandheld-key.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/keys/handheld-key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../keys/handheld-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "proof-key.pem",
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fkeys%2Fproof-key.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/keys/proof-key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../keys/proof-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/algorithm/RSA@1.2.840.113549.1.1.1",
+      "name": "RSA",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/algorithm/SHA256-RSA@1.2.840.113549.1.1.11",
+      "name": "SHA256-RSA",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/certificate/dispatch.courier.internal@sha256:b90877cc2688869bbfce4165f78976ad40948f00b5afe3b2ff0e7b4c91dc01c0",
+      "name": "dispatch.courier.internal",
+      "type": "cryptographic-asset",
+      "version": "b90877cc2688869bbfce4165f78976ad40948f00b5afe3b2ff0e7b4c91dc01c0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "1862c8f2dc91cf5493a09c500ea0a08860cf3ebf"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d79d726c7530ea3b090318709212b49b1d34c533aaacabc1a8d899d4827f555f"
+        }
+      ],
+      "description": "CN=dispatch.courier.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        },
+        "certificateProperties": {
+          "subjectName": "CN=dispatch.courier.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "issuerName": "CN=dispatch.courier.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "notValidBefore": "2026-12-26T00:10:16Z",
+          "notValidAfter": "2036-12-23T00:10:16Z",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem",
+          "subjectPublicKeyRef": "crypto/public-key/RSA-3072@spki-sha256:ecb23c7b3df5259de34cb193fa8132431129d06fcffefbb85061a7faef9fe508",
+          "signatureAlgorithmRef": "crypto/algorithm/SHA256-RSA@1.2.840.113549.1.1.11"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/src/keys/handheld-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "cdx:crypto:authorityKeyId",
+          "value": "a596061b35aaa42b8ece4f63262e4533ffd8e683"
+        },
+        {
+          "name": "cdx:crypto:certRole",
+          "value": "root"
+        },
+        {
+          "name": "cdx:crypto:fingerprint",
+          "value": "b90877cc2688869bbfce4165f78976ad40948f00b5afe3b2ff0e7b4c91dc01c0"
+        },
+        {
+          "name": "cdx:crypto:isCA",
+          "value": "true"
+        },
+        {
+          "name": "cdx:crypto:keyStrength",
+          "value": "3072"
+        },
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.1"
+        },
+        {
+          "name": "cdx:crypto:selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "cdx:crypto:signatureAlgorithm",
+          "value": "SHA256-RSA"
+        },
+        {
+          "name": "cdx:crypto:signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256",
+          "value": "ecb23c7b3df5259de34cb193fa8132431129d06fcffefbb85061a7faef9fe508"
+        },
+        {
+          "name": "cdx:crypto:subjectKeyId",
+          "value": "a596061b35aaa42b8ece4f63262e4533ffd8e683"
+        },
+        {
+          "name": "cdx:crypto:trustDomain",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/keys/handheld-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/public-key/RSA-3072@spki-sha256:ecb23c7b3df5259de34cb193fa8132431129d06fcffefbb85061a7faef9fe508",
+      "name": "RSA-3072",
+      "type": "cryptographic-asset",
+      "version": "ecb23c7b3df5259de34cb193fa8132431129d06fcffefbb85061a7faef9fe508",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 3072,
+          "format": "SPKI",
+          "id": "a596061b35aaa42b8ece4f63262e4533ffd8e683",
+          "algorithmRef": "crypto/algorithm/RSA@1.2.840.113549.1.1.1"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/src/keys/handheld-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.1"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "certificate"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256",
+          "value": "ecb23c7b3df5259de34cb193fa8132431129d06fcffefbb85061a7faef9fe508"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256Base64",
+          "value": "7LI8ez31JZ3jTLGT+oEyQxEp0G/P/vu4UGGn+u+f5Qg="
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "urn:uuid:bd1d5ba9-8da5-4325-acfe-5b10d8949c73"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.8.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.8.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.8.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:41:43Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026. The xBOM tools used are: trustinspector and cdxgen. The data was captured during the build lifecycle phase. There are 9 components."
+    }
+  ]
+}

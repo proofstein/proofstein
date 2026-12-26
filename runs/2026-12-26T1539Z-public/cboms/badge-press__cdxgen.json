@@ -1,0 +1,734 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:8d9c358b-225c-4b11-b359-278fa2ee06ac",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-26T15:39:20Z",
+    "tools": {
+      "components": [
+        {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "component": {
+      "group": "",
+      "name": "src",
+      "version": "latest",
+      "type": "application",
+      "bom-ref": "pkg:gem/src@latest",
+      "purl": "pkg:gem/src@latest"
+    },
+    "properties": [
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "gem"
+      },
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../src/Gemfile.lock\\n../src/keys/badge-signing-key.pem\\n../src/keys/ticketing-cert.pem\\n../src/keys/ticketing-key.pem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "group": "",
+      "name": "ffi",
+      "version": "1.17.4",
+      "purl": "pkg:gem/ffi@1.17.4",
+      "type": "library",
+      "bom-ref": "pkg:gem/ffi@1.17.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "ffi",
+      "version": "1.17.4-aarch64-linux-gnu",
+      "purl": "pkg:gem/ffi@1.17.4-aarch64-linux-gnu",
+      "type": "library",
+      "bom-ref": "pkg:gem/ffi@1.17.4-aarch64-linux-gnu",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        },
+        {
+          "name": "cdx:gem:platform",
+          "value": "aarch64-linux-gnu"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "ffi",
+      "version": "1.17.4-aarch64-linux-musl",
+      "purl": "pkg:gem/ffi@1.17.4-aarch64-linux-musl",
+      "type": "library",
+      "bom-ref": "pkg:gem/ffi@1.17.4-aarch64-linux-musl",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        },
+        {
+          "name": "cdx:gem:platform",
+          "value": "aarch64-linux-musl"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "ffi",
+      "version": "1.17.4-arm-linux-gnu",
+      "purl": "pkg:gem/ffi@1.17.4-arm-linux-gnu",
+      "type": "library",
+      "bom-ref": "pkg:gem/ffi@1.17.4-arm-linux-gnu",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        },
+        {
+          "name": "cdx:gem:platform",
+          "value": "arm-linux-gnu"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "ffi",
+      "version": "1.17.4-arm-linux-musl",
+      "purl": "pkg:gem/ffi@1.17.4-arm-linux-musl",
+      "type": "library",
+      "bom-ref": "pkg:gem/ffi@1.17.4-arm-linux-musl",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        },
+        {
+          "name": "cdx:gem:platform",
+          "value": "arm-linux-musl"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "ffi",
+      "version": "1.17.4-arm64-darwin",
+      "purl": "pkg:gem/ffi@1.17.4-arm64-darwin",
+      "type": "library",
+      "bom-ref": "pkg:gem/ffi@1.17.4-arm64-darwin",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        },
+        {
+          "name": "cdx:gem:platform",
+          "value": "arm64-darwin"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "ffi",
+      "version": "1.17.4-x86-linux-gnu",
+      "purl": "pkg:gem/ffi@1.17.4-x86-linux-gnu",
+      "type": "library",
+      "bom-ref": "pkg:gem/ffi@1.17.4-x86-linux-gnu",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        },
+        {
+          "name": "cdx:gem:platform",
+          "value": "x86-linux-gnu"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "ffi",
+      "version": "1.17.4-x86-linux-musl",
+      "purl": "pkg:gem/ffi@1.17.4-x86-linux-musl",
+      "type": "library",
+      "bom-ref": "pkg:gem/ffi@1.17.4-x86-linux-musl",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        },
+        {
+          "name": "cdx:gem:platform",
+          "value": "x86-linux-musl"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "ffi",
+      "version": "1.17.4-x86_64-darwin",
+      "purl": "pkg:gem/ffi@1.17.4-x86_64-darwin",
+      "type": "library",
+      "bom-ref": "pkg:gem/ffi@1.17.4-x86_64-darwin",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        },
+        {
+          "name": "cdx:gem:platform",
+          "value": "x86_64-darwin"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "ffi",
+      "version": "1.17.4-x86_64-linux-gnu",
+      "purl": "pkg:gem/ffi@1.17.4-x86_64-linux-gnu",
+      "type": "library",
+      "bom-ref": "pkg:gem/ffi@1.17.4-x86_64-linux-gnu",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        },
+        {
+          "name": "cdx:gem:platform",
+          "value": "x86_64-linux-gnu"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "ffi",
+      "version": "1.17.4-x86_64-linux-musl",
+      "purl": "pkg:gem/ffi@1.17.4-x86_64-linux-musl",
+      "type": "library",
+      "bom-ref": "pkg:gem/ffi@1.17.4-x86_64-linux-musl",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        },
+        {
+          "name": "cdx:gem:platform",
+          "value": "x86_64-linux-musl"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "lockbox",
+      "version": "2.1.0",
+      "purl": "pkg:gem/lockbox@2.1.0",
+      "type": "library",
+      "bom-ref": "pkg:gem/lockbox@2.1.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "openssl",
+      "version": "4.1.0",
+      "purl": "pkg:gem/openssl@4.1.0",
+      "type": "library",
+      "bom-ref": "pkg:gem/openssl@4.1.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "rbnacl",
+      "version": "7.1.2",
+      "purl": "pkg:gem/rbnacl@7.1.2",
+      "type": "library",
+      "bom-ref": "pkg:gem/rbnacl@7.1.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/Gemfile.lock"
+        },
+        {
+          "name": "cdx:gem:remote",
+          "value": "https://rubygems.org/"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.8,
+                "value": "../src/Gemfile.lock"
+              }
+            ],
+            "concludedValue": "../src/Gemfile.lock"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ticketing-key.pem",
+      "type": "cryptographic-asset",
+      "version": "6a3076a9d293384ffa1e88eb3e3ffb7c690f1a8cd36c5a7efeda8d84d3b3208a",
+      "bom-ref": "crypto/certificate/ticketing-key.pem@sha256:6a3076a9d293384ffa1e88eb3e3ffb7c690f1a8cd36c5a7efeda8d84d3b3208a",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/ticketing-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "ticketing-cert.pem",
+      "type": "cryptographic-asset",
+      "version": "3e7eac45249619b50cb64af2505fdc020c2f2db520bbe6e9fc23929a90001560",
+      "bom-ref": "crypto/certificate/ticketing-cert.pem@sha256:3e7eac45249619b50cb64af2505fdc020c2f2db520bbe6e9fc23929a90001560",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/ticketing-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "badge-signing-key.pem",
+      "type": "cryptographic-asset",
+      "version": "9637cf838a58d81b90b33c1d11632432e67d21bbf1d07590c7310b23fd13c8e5",
+      "bom-ref": "crypto/certificate/badge-signing-key.pem@sha256:9637cf838a58d81b90b33c1d11632432e67d21bbf1d07590c7310b23fd13c8e5",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/badge-signing-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [
+    {
+      "ref": "pkg:gem/ffi@1.17.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:gem/ffi@1.17.4-aarch64-linux-gnu",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:gem/ffi@1.17.4-aarch64-linux-musl",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:gem/ffi@1.17.4-arm-linux-gnu",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:gem/ffi@1.17.4-arm-linux-musl",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:gem/ffi@1.17.4-arm64-darwin",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:gem/ffi@1.17.4-x86-linux-gnu",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:gem/ffi@1.17.4-x86-linux-musl",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:gem/ffi@1.17.4-x86_64-darwin",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:gem/ffi@1.17.4-x86_64-linux-gnu",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:gem/ffi@1.17.4-x86_64-linux-musl",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:gem/lockbox@2.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:gem/openssl@4.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:gem/rbnacl@7.1.2",
+      "dependsOn": [
+        "pkg:gem/ffi@1.17.4"
+      ]
+    },
+    {
+      "ref": "pkg:gem/src@latest",
+      "dependsOn": [
+        "pkg:gem/lockbox@2.1.0",
+        "pkg:gem/openssl@4.1.0",
+        "pkg:gem/rbnacl@7.1.2"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "pkg:gem/src@latest"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:39:20Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026 with cdxgen. The data was captured during the build lifecycle phase. The document describes an application named 'src'. There are 3 cryptographic assets listed under components in this CBOM. There are 17 components."
+    }
+  ]
+}

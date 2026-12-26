@@ -1,0 +1,1712 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:9fdcda5e-8fc0-4369-b2b8-9400f283e77d",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:42:53Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "bom-ref": "tool-pqprobe",
+          "name": "pqprobe",
+          "version": "5.4.4"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pqprobe:filesScanned",
+        "value": "28"
+      },
+      {
+        "name": "pqprobe:findings",
+        "value": "35"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "algorithm-97cf17ffffd1901f",
+      "name": "mbedtls",
+      "version": "3.6.8",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "conan"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "RSA, ECDSA, ECDH, AES, ChaCha20-Poly1305, SHA-2"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "mbedtls",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "conanfile.txt",
+            "line": 2,
+            "additionalContext": "The project depends on mbedtls 3.6.8, which provides RSA, ECDSA, ECDH, AES, ChaCha20-Poly1305 and SHA-2."
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "algorithm-dcd4eccc93bc641e",
+      "name": "wolfssl",
+      "version": "5.9.4",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "conan"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:pqcReady",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "RSA, ECDSA, Ed25519, X25519, AES, ChaCha20-Poly1305, SHA-2, SHA-3, ML-KEM, ML-DSA"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "wolfssl",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "conanfile.txt",
+            "line": 5,
+            "additionalContext": "The project depends on wolfssl 5.9.4, which provides RSA, ECDSA, Ed25519, X25519, AES, ChaCha20-Poly1305, SHA-2, SHA-3, ML-KEM and ML-DSA."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-d29c5dae76c031b0",
+      "name": "AES-128-CCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "mode": "ccm",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ],
+          "nistQuantumSecurityLevel": 1
+        },
+        "oid": "2.16.840.1.101.3.4.1.2"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "AES-128-CCM",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "etc/meterseal.conf",
+            "line": 9,
+            "symbol": "frame_cipher",
+            "additionalContext": "frame_cipher selects AES-128-CCM."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-3ac4d6f2e868556d",
+      "name": "AES-CCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "mode": "ccm",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call names a mode without a key size"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "AES-CCM",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/links.c",
+            "line": 13,
+            "symbol": "ms_seal_frame",
+            "additionalContext": "references ms_seal_frame in src/seal.c"
+          },
+          {
+            "location": "src/links.c",
+            "line": 14,
+            "symbol": "ms_seal_frame",
+            "additionalContext": "references ms_seal_frame in src/seal.c"
+          },
+          {
+            "location": "src/seal.c",
+            "line": 24,
+            "symbol": "PSA_ALG_CCM",
+            "additionalContext": "AES-CCM authenticated encryption is in use."
+          },
+          {
+            "location": "src/seal.c",
+            "line": 30,
+            "symbol": "PSA_ALG_CCM",
+            "additionalContext": "AES-CCM authenticated encryption is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-022599335677640c",
+      "name": "AES-ECB",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "mode": "ecb",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call names a mode without a key size"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "weak_cipher"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "medium"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "AES-ECB",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "weak_cipher"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main.c",
+            "line": 113,
+            "symbol": "ms_bus_tag",
+            "additionalContext": "calls ms_bus_tag in src/tag.c"
+          },
+          {
+            "location": "src/tag.c",
+            "line": 15,
+            "symbol": "MBEDTLS_CIPHER_AES_128_ECB",
+            "additionalContext": "This code uses AES-ECB usage, which is weak because ECB mode encrypts equal blocks to equal ciphertext."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-781b4755ca3c5135",
+      "name": "CMAC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "CMAC",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main.c",
+            "line": 113,
+            "symbol": "ms_bus_tag",
+            "additionalContext": "calls ms_bus_tag in src/tag.c"
+          },
+          {
+            "location": "src/tag.c",
+            "line": 20,
+            "symbol": "mbedtls_cipher_cmac",
+            "additionalContext": "CMAC message authentication code is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-5a8d2184988e9c63",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ChaCha20-Poly1305",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/backhaul.c",
+            "line": 13,
+            "additionalContext": "ChaCha20-Poly1305 authenticated encryption is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-14de25535b8e424f",
+      "name": "EC (unspecified curve)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:composition",
+          "value": "implied"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.6,
+            "concludedValue": "EC (unspecified curve)",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.6,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/totals-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds an EC private key, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-8d9f6e57fb1d0f09",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDH",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/agree.c",
+            "line": 25,
+            "symbol": "mbedtls_ecdh_make_public",
+            "additionalContext": "ECDH key agreement is not quantum-safe."
+          },
+          {
+            "location": "src/main.c",
+            "line": 97,
+            "symbol": "ms_agree_offer",
+            "additionalContext": "calls ms_agree_offer in src/agree.c"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-0457e2f441ea30ce",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/identity.c",
+            "line": 27,
+            "symbol": "PSA_ALG_ECDSA",
+            "additionalContext": "ECDSA signature is not quantum-safe."
+          },
+          {
+            "location": "src/identity.c",
+            "line": 47,
+            "symbol": "PSA_ALG_ECDSA",
+            "additionalContext": "ECDSA signature is not quantum-safe."
+          },
+          {
+            "location": "src/main.c",
+            "line": 92,
+            "symbol": "ms_identity_generate",
+            "additionalContext": "calls ms_identity_generate in src/identity.c"
+          },
+          {
+            "location": "src/main.c",
+            "line": 111,
+            "symbol": "ms_identity_sign_total",
+            "additionalContext": "calls ms_identity_sign_total in src/identity.c"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-5afeb6e3820d1798",
+      "name": "ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "P-256",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA-P-256",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "etc/meterseal.conf",
+            "line": 10,
+            "symbol": "total_signature",
+            "additionalContext": "total_signature selects ECDSA-P256."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-3bb9b2acb86add61",
+      "name": "HKDF",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "HKDF",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/agree.c",
+            "line": 40,
+            "symbol": "PSA_ALG_HKDF",
+            "additionalContext": "HKDF key derivation function is in use."
+          },
+          {
+            "location": "src/main.c",
+            "line": 99,
+            "symbol": "ms_agree_expand",
+            "additionalContext": "calls ms_agree_expand in src/agree.c"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-f2e0ab5fbe8f70e7",
+      "name": "LMS",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "LMS",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "etc/meterseal.conf",
+            "line": 13,
+            "symbol": "manifest_signature",
+            "additionalContext": "manifest_signature selects LMS."
+          },
+          {
+            "location": "src/firmware.c",
+            "line": 21,
+            "symbol": "mbedtls_lms_import_public_key",
+            "additionalContext": "This code uses LMS, a post-quantum algorithm."
+          },
+          {
+            "location": "src/firmware.c",
+            "line": 24,
+            "symbol": "mbedtls_lms_verify",
+            "additionalContext": "This code uses LMS, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main.c",
+            "line": 86,
+            "symbol": "ms_firmware_check",
+            "additionalContext": "calls ms_firmware_check in src/firmware.c"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-ffb931ce01575704",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "rsa"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "rsa"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/identity.c",
+            "line": 30,
+            "symbol": "PSA_KEY_TYPE_RSA_KEY_PAIR",
+            "additionalContext": "RSA key type is not quantum-safe."
+          },
+          {
+            "location": "src/main.c",
+            "line": 92,
+            "symbol": "ms_identity_generate",
+            "additionalContext": "calls ms_identity_generate in src/identity.c"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-8a597a402e44ac88",
+      "name": "RSA-PSS",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.10"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "rsa"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA-PSS",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "rsa"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/identity.c",
+            "line": 30,
+            "symbol": "PSA_ALG_RSA_PSS",
+            "additionalContext": "RSA-PSS signature is not quantum-safe."
+          },
+          {
+            "location": "src/main.c",
+            "line": 92,
+            "symbol": "ms_identity_generate",
+            "additionalContext": "calls ms_identity_generate in src/identity.c"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-e5fda3cf8c259831",
+      "name": "SHA-2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call site names the SHA-2 family without a determinable digest length"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "SHA-2",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/backhaul.c",
+            "line": 13,
+            "additionalContext": "SHA-2 hash is in use."
+          },
+          {
+            "location": "src/digest.c",
+            "line": 12,
+            "additionalContext": "SHA-2 hash is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-67b02b3deb9f92c9",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "SHA-256",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "etc/meterseal.conf",
+            "line": 12,
+            "symbol": "image_digest",
+            "additionalContext": "image_digest selects SHA-256."
+          },
+          {
+            "location": "src/agree.c",
+            "line": 40,
+            "symbol": "PSA_ALG_SHA_256",
+            "additionalContext": "SHA-256 hash is in use."
+          },
+          {
+            "location": "src/backhaul.c",
+            "line": 13,
+            "symbol": "MBEDTLS_TLS1_3_CHACHA20_POLY1305_SHA256",
+            "additionalContext": "Mbed TLS cipher suite TLS_CHACHA20_POLY1305_SHA256 (ChaCha20-Poly1305, SHA-256)."
+          },
+          {
+            "location": "src/identity.c",
+            "line": 27,
+            "symbol": "PSA_ALG_SHA_256",
+            "additionalContext": "SHA-256 hash is in use."
+          },
+          {
+            "location": "src/identity.c",
+            "line": 30,
+            "symbol": "PSA_ALG_SHA_256",
+            "additionalContext": "SHA-256 hash is in use."
+          },
+          {
+            "location": "src/identity.c",
+            "line": 47,
+            "symbol": "PSA_ALG_SHA_256",
+            "additionalContext": "SHA-256 hash is in use."
+          },
+          {
+            "location": "src/main.c",
+            "line": 92,
+            "symbol": "ms_identity_generate",
+            "additionalContext": "calls ms_identity_generate in src/identity.c"
+          },
+          {
+            "location": "src/main.c",
+            "line": 99,
+            "symbol": "ms_agree_expand",
+            "additionalContext": "calls ms_agree_expand in src/agree.c"
+          },
+          {
+            "location": "src/main.c",
+            "line": 111,
+            "symbol": "ms_identity_sign_total",
+            "additionalContext": "calls ms_identity_sign_total in src/identity.c"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-b7cec2bcbb2d002d",
+      "name": "SHA256-RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "SHA256-RSA",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/commissioning-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=commissioning.meter.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has a 2048-bit RSA key and a SHA256-RSA signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-93d759bac5ef19a1",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "curve": "Curve25519",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.110"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X25519",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "etc/meterseal.conf",
+            "line": 11,
+            "symbol": "link_agreement",
+            "additionalContext": "link_agreement selects X25519."
+          },
+          {
+            "location": "src/agree.c",
+            "line": 22,
+            "symbol": "MBEDTLS_ECP_DP_CURVE25519",
+            "additionalContext": "X25519 key agreement is not quantum-safe."
+          },
+          {
+            "location": "src/main.c",
+            "line": 97,
+            "symbol": "ms_agree_offer",
+            "additionalContext": "calls ms_agree_offer in src/agree.c"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-76c6fe4c6dc4b030",
+      "name": "rand()/srand()",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "cryptoFunctions": [
+            "generate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "no-crypto-context"
+        },
+        {
+          "name": "pqprobe:cryptographicallySecure",
+          "value": "false"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "insecure_random"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "low"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "rand()/srand()",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "insecure_random"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/pairing.c",
+            "line": 16,
+            "additionalContext": "rand() or srand() is not a cryptographically secure random number generator. Use OpenSSL's RAND_bytes() instead."
+          },
+          {
+            "location": "src/pairing.c",
+            "line": 17,
+            "additionalContext": "rand() or srand() is not a cryptographically secure random number generator. Use OpenSSL's RAND_bytes() instead."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate-0c00e42d4215ce84",
+      "name": "X.509 certificate: CN=commissioning.meter.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=commissioning.meter.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "issuerName": "CN=commissioning.meter.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "notValidBefore": "2026-12-26T00:09:42Z",
+          "notValidAfter": "2036-12-23T00:09:42Z",
+          "signatureAlgorithmRef": "algorithm-b7cec2bcbb2d002d",
+          "subjectPublicKeyRef": "key-6e6a5c4c61190687",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:certificateEncoding",
+          "value": "PEM"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:serialNumber",
+          "value": "105076875848222668415274521533238193796218371386"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X.509 certificate: CN=commissioning.meter.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/commissioning-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=commissioning.meter.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has a 2048-bit RSA key and a SHA256-RSA signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-604571887eb2d41e",
+      "name": "TLS (src/backhaul.c)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "cipherSuites": [
+            {
+              "name": "TLS_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "protocol-604571887eb2d41e"
+              ]
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:cipherSuite",
+          "value": "TLS_CHACHA20_POLY1305_SHA256"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "TLS (src/backhaul.c)",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/backhaul.c",
+            "line": 13,
+            "symbol": "MBEDTLS_TLS1_3_CHACHA20_POLY1305_SHA256",
+            "additionalContext": "Mbed TLS cipher suite TLS_CHACHA20_POLY1305_SHA256 (ChaCha20-Poly1305, SHA-256)."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-98d99bc87e4b8ba6",
+      "name": "TLS 1.3 (etc/meterseal.conf)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "TLS 1.3 (etc/meterseal.conf)",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "etc/meterseal.conf",
+            "line": 14,
+            "symbol": "backhaul_tls",
+            "additionalContext": "backhaul_tls selects protocol TLSv1.3."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-7c0610fcbee1eadb",
+      "name": "TLS 1.3 (src/backhaul.c)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "protocol-604571887eb2d41e"
+              ]
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "TLS 1.3 (src/backhaul.c)",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/backhaul.c",
+            "line": 28,
+            "symbol": "mbedtls_ssl_conf_min_tls_version",
+            "additionalContext": "mbedtls_ssl_conf_min_tls_version selects protocol TLSv1.3."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-e2d04042214f0b0c",
+      "name": "EC private key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-14de25535b8e424f"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "EC private key",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/totals-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds an EC private key, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-df6d2455ed8d11c7",
+      "name": "RSA private key (PKCS#8)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-ffb931ce01575704",
+          "size": 2048
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "rsa"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA private key (PKCS#8)",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "rsa"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/commissioning-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds a 2048-bit RSA private key in PKCS#8 format, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-6e6a5c4c61190687",
+      "name": "RSA public key (2048-bit) of CN=commissioning.meter.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "algorithm-ffb931ce01575704",
+          "size": 2048
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA public key (2048-bit) of CN=commissioning.meter.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/commissioning-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=commissioning.meter.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has a 2048-bit RSA key and a SHA256-RSA signature, which are not quantum-safe."
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "algorithm-022599335677640c"
+    },
+    {
+      "ref": "algorithm-0457e2f441ea30ce"
+    },
+    {
+      "ref": "algorithm-14de25535b8e424f"
+    },
+    {
+      "ref": "algorithm-3ac4d6f2e868556d"
+    },
+    {
+      "ref": "algorithm-3bb9b2acb86add61"
+    },
+    {
+      "ref": "algorithm-5a8d2184988e9c63"
+    },
+    {
+      "ref": "algorithm-5afeb6e3820d1798"
+    },
+    {
+      "ref": "algorithm-67b02b3deb9f92c9"
+    },
+    {
+      "ref": "algorithm-76c6fe4c6dc4b030"
+    },
+    {
+      "ref": "algorithm-781b4755ca3c5135"
+    },
+    {
+      "ref": "algorithm-8a597a402e44ac88"
+    },
+    {
+      "ref": "algorithm-8d9f6e57fb1d0f09"
+    },
+    {
+      "ref": "algorithm-93d759bac5ef19a1"
+    },
+    {
+      "ref": "algorithm-97cf17ffffd1901f"
+    },
+    {
+      "ref": "algorithm-b7cec2bcbb2d002d",
+      "dependsOn": [
+        "algorithm-67b02b3deb9f92c9"
+      ]
+    },
+    {
+      "ref": "algorithm-d29c5dae76c031b0"
+    },
+    {
+      "ref": "algorithm-dcd4eccc93bc641e"
+    },
+    {
+      "ref": "algorithm-e5fda3cf8c259831"
+    },
+    {
+      "ref": "algorithm-f2e0ab5fbe8f70e7"
+    },
+    {
+      "ref": "algorithm-ffb931ce01575704"
+    },
+    {
+      "ref": "certificate-0c00e42d4215ce84",
+      "dependsOn": [
+        "algorithm-b7cec2bcbb2d002d",
+        "key-6e6a5c4c61190687"
+      ]
+    },
+    {
+      "ref": "key-6e6a5c4c61190687",
+      "dependsOn": [
+        "algorithm-ffb931ce01575704"
+      ]
+    },
+    {
+      "ref": "key-df6d2455ed8d11c7",
+      "dependsOn": [
+        "algorithm-ffb931ce01575704"
+      ]
+    },
+    {
+      "ref": "key-e2d04042214f0b0c",
+      "dependsOn": [
+        "algorithm-14de25535b8e424f"
+      ]
+    },
+    {
+      "ref": "protocol-604571887eb2d41e"
+    },
+    {
+      "ref": "protocol-7c0610fcbee1eadb",
+      "dependsOn": [
+        "protocol-604571887eb2d41e"
+      ]
+    },
+    {
+      "ref": "protocol-98d99bc87e4b8ba6"
+    }
+  ]
+}

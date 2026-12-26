@@ -1,0 +1,139 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:6d83c841-13c9-431f-9c5e-851c9c81c448",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-26T15:39:51Z",
+    "tools": {
+      "components": [
+        {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "properties": [
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../src/keys/dispatch-cert.pem\\n../src/keys/dispatch-key.pem\\n../src/keys/pass-signing-key.pem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "pass-signing-key.pem",
+      "type": "cryptographic-asset",
+      "version": "96766e36bf45acfc13eea1f6894ebb9c0cfab76af8845c26c724bef999fbcffd",
+      "bom-ref": "crypto/certificate/pass-signing-key.pem@sha256:96766e36bf45acfc13eea1f6894ebb9c0cfab76af8845c26c724bef999fbcffd",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/pass-signing-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "dispatch-key.pem",
+      "type": "cryptographic-asset",
+      "version": "1f4c7ee7fed9ec668ff08b9cf15a5bf43825fbb17275d89577a3d441fe1277b7",
+      "bom-ref": "crypto/certificate/dispatch-key.pem@sha256:1f4c7ee7fed9ec668ff08b9cf15a5bf43825fbb17275d89577a3d441fe1277b7",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/dispatch-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "dispatch-cert.pem",
+      "type": "cryptographic-asset",
+      "version": "ccd37c2975afcbfcd928e1780fc2ba6009c36dcbd983df5a651061c16d814596",
+      "bom-ref": "crypto/certificate/dispatch-cert.pem@sha256:ccd37c2975afcbfcd928e1780fc2ba6009c36dcbd983df5a651061c16d814596",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/dispatch-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "urn:uuid:6d83c841-13c9-431f-9c5e-851c9c81c448"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:39:51Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026 with cdxgen. The data was captured during the build lifecycle phase. There are 3 components."
+    }
+  ]
+}

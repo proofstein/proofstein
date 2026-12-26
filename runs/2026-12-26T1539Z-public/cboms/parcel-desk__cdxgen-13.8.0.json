@@ -1,0 +1,737 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:de29ce47-09ba-4eee-a92a-c15f40c3ebbc",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-26T15:42:29Z",
+    "tools": {
+      "components": [
+        {
+          "name": "trustinspector",
+          "version": "4.3.1",
+          "description": "cdxgen trust-material inspection helper for repository keys, certificate stores, macOS code-signing, notarization, and Windows trust policy inventory.",
+          "purl": "pkg:generic/github.com/cdxgen/cdxgen-plugins-bin/trustinspector-cdxgen@4.3.1",
+          "bom-ref": "pkg:generic/github.com/cdxgen/cdxgen-plugins-bin/trustinspector-cdxgen@4.3.1",
+          "type": "application",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "714dad5fdd6b2be8f52cec750b812187a55e5a9ee7707ea9764b969fd732b8d5"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/cdxgen/cdxgen-plugins-bin/tree/main/thirdparty/trustinspector"
+            },
+            {
+              "type": "issue-tracker",
+              "url": "https://github.com/cdxgen/cdxgen/issues"
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:plugin:manifest:name",
+              "value": "trustinspector"
+            },
+            {
+              "name": "internal:binary_path",
+              "value": "plugins/trustinspector/trustinspector-cdxgen-linux-amd64"
+            }
+          ],
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ]
+        },
+        {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.8.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.8.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.8.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "component": {
+      "group": "proofstein",
+      "name": "parcel-desk",
+      "type": "application",
+      "description": "Parcel desk: sealed parcel records, signed handover slips, courier manifests",
+      "purl": "pkg:composer/proofstein/parcel-desk",
+      "bom-ref": "pkg:composer/proofstein/parcel-desk",
+      "properties": [
+        {
+          "name": "cdx:composer:platform:ext-openssl",
+          "value": "*"
+        },
+        {
+          "name": "cdx:composer:platform:ext-sodium",
+          "value": "*"
+        },
+        {
+          "name": "cdx:composer:platform:php",
+          "value": ">=8.4"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "cdx:bom:componentNamespaces",
+        "value": "paragonie\\nphpseclib"
+      },
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../keys/courier-key.pem\\n../keys/slip-key.pem\\n../src/composer.lock\\n../src/keys/courier-cert.pem"
+      },
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "composer"
+      }
+    ]
+  },
+  "components": [
+    {
+      "authors": [
+        {
+          "name": "Paragon Initiative Enterprises",
+          "email": "security@paragonie.com"
+        },
+        {
+          "name": "Steve 'Sc00bz' Thomas",
+          "email": "steve@tobtu.com"
+        }
+      ],
+      "group": "paragonie",
+      "name": "constant_time_encoding",
+      "version": "v3.1.5",
+      "description": "Constant-time Implementations of RFC 4648 Encoding (Base-64, Base-32, Base-16)",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:composer/paragonie/constant_time_encoding@v3.1.5",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://api.github.com/repos/paragonie/constant_time_encoding/zipball/ceed38ba49d98b85808edfc4f04750ff61eb9739"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/paragonie/constant_time_encoding.git"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:composer/paragonie/constant_time_encoding@v3.1.5",
+      "tags": [
+        "base16",
+        "base32",
+        "base32_decode",
+        "base32_encode",
+        "base64",
+        "base64_decode",
+        "base64_encode",
+        "bin2hex",
+        "encoding",
+        "hex",
+        "hex2bin",
+        "rfc4648"
+      ],
+      "properties": [
+        {
+          "name": "cdx:composer:require:php",
+          "value": "^8"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "internal:Namespaces",
+          "value": "ParagonIE\\ConstantTime\\"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/composer.lock"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/composer.lock"
+              }
+            ],
+            "concludedValue": "../src/composer.lock"
+          }
+        ]
+      }
+    },
+    {
+      "authors": [
+        {
+          "name": "Paragon Initiative Enterprises",
+          "email": "security@paragonie.com"
+        }
+      ],
+      "group": "paragonie",
+      "name": "random_compat",
+      "version": "v9.99.100",
+      "description": "PHP 5.x polyfill for random_bytes() and random_int() from PHP 7",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:composer/paragonie/random_compat@v9.99.100",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://api.github.com/repos/paragonie/random_compat/zipball/996434e5492cb4c3edcb9168db6fbb1359ef965a"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/paragonie/random_compat.git"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:composer/paragonie/random_compat@v9.99.100",
+      "tags": [
+        "csprng",
+        "polyfill",
+        "pseudorandom",
+        "random"
+      ],
+      "properties": [
+        {
+          "name": "cdx:composer:require:php",
+          "value": ">= 7"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/composer.lock"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/composer.lock"
+              }
+            ],
+            "concludedValue": "../src/composer.lock"
+          }
+        ]
+      }
+    },
+    {
+      "authors": [
+        {
+          "name": "Jim Wigginton",
+          "email": "terrafrost@php.net"
+        },
+        {
+          "name": "Patrick Monnerat",
+          "email": "pm@datasphere.ch"
+        },
+        {
+          "name": "Andreas Fischer",
+          "email": "bantu@phpbb.com"
+        },
+        {
+          "name": "Hans-Jürgen Petrich",
+          "email": "petrich@tronic-media.com"
+        },
+        {
+          "name": "Graham Campbell",
+          "email": "graham@alt-three.com"
+        }
+      ],
+      "group": "phpseclib",
+      "name": "phpseclib",
+      "version": "3.0.60",
+      "description": "PHP Secure Communications Library - Pure-PHP implementations of RSA, AES, SSH2, SFTP, X.509 etc.",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:composer/phpseclib/phpseclib@3.0.60",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/569e9eb99acf2dc7240bfbabdae237ea8e60d5b5"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/phpseclib/phpseclib.git"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:composer/phpseclib/phpseclib@3.0.60",
+      "tags": [
+        "BigInteger",
+        "aes",
+        "asn.1",
+        "asn1",
+        "blowfish",
+        "crypto",
+        "cryptography",
+        "encryption",
+        "rsa",
+        "security",
+        "sftp",
+        "signature",
+        "signing",
+        "ssh",
+        "twofish",
+        "x.509",
+        "x509"
+      ],
+      "properties": [
+        {
+          "name": "cdx:composer:require:php",
+          "value": ">=5.6.1"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "internal:Namespaces",
+          "value": "phpseclib3\\"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/composer.lock"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/composer.lock"
+              }
+            ],
+            "concludedValue": "../src/composer.lock"
+          }
+        ]
+      }
+    },
+    {
+      "name": "courier-key.pem",
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fkeys%2Fcourier-key.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/keys/courier-key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../keys/courier-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "slip-key.pem",
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fkeys%2Fslip-key.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/keys/slip-key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../keys/slip-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/algorithm/RSA@1.2.840.113549.1.1.1",
+      "name": "RSA",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/algorithm/SHA256-RSA@1.2.840.113549.1.1.11",
+      "name": "SHA256-RSA",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/certificate/parcels.internal@sha256:d28f04b935353ab43c48a19d17d1b2ba08b4d889a216d51f5e3086e5e9afc2e2",
+      "name": "parcels.internal",
+      "type": "cryptographic-asset",
+      "version": "d28f04b935353ab43c48a19d17d1b2ba08b4d889a216d51f5e3086e5e9afc2e2",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "5b7cb77aaf490a0791d7617292eb133913d484fb"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f2f676d58fc53a4dea45d910b08fa594b0f0e4326409a7a3dd206c52fb7f387b"
+        }
+      ],
+      "description": "CN=parcels.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        },
+        "certificateProperties": {
+          "subjectName": "CN=parcels.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "issuerName": "CN=parcels.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "notValidBefore": "2026-12-26T00:10:26Z",
+          "notValidAfter": "2036-12-23T00:10:26Z",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem",
+          "subjectPublicKeyRef": "crypto/public-key/RSA-2048@spki-sha256:8b7a676f41a1905183531cd0c02a8118b6659a2c09f44163c68b900ca2d2dc6c",
+          "signatureAlgorithmRef": "crypto/algorithm/SHA256-RSA@1.2.840.113549.1.1.11"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/src/keys/courier-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "cdx:crypto:authorityKeyId",
+          "value": "c8e1d23588f6f2fe46487cfc12c5bcd2b0a4dc8e"
+        },
+        {
+          "name": "cdx:crypto:certRole",
+          "value": "root"
+        },
+        {
+          "name": "cdx:crypto:fingerprint",
+          "value": "d28f04b935353ab43c48a19d17d1b2ba08b4d889a216d51f5e3086e5e9afc2e2"
+        },
+        {
+          "name": "cdx:crypto:isCA",
+          "value": "true"
+        },
+        {
+          "name": "cdx:crypto:keyStrength",
+          "value": "2048"
+        },
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.1"
+        },
+        {
+          "name": "cdx:crypto:selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "cdx:crypto:signatureAlgorithm",
+          "value": "SHA256-RSA"
+        },
+        {
+          "name": "cdx:crypto:signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256",
+          "value": "8b7a676f41a1905183531cd0c02a8118b6659a2c09f44163c68b900ca2d2dc6c"
+        },
+        {
+          "name": "cdx:crypto:subjectKeyId",
+          "value": "c8e1d23588f6f2fe46487cfc12c5bcd2b0a4dc8e"
+        },
+        {
+          "name": "cdx:crypto:trustDomain",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/keys/courier-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/public-key/RSA-2048@spki-sha256:8b7a676f41a1905183531cd0c02a8118b6659a2c09f44163c68b900ca2d2dc6c",
+      "name": "RSA-2048",
+      "type": "cryptographic-asset",
+      "version": "8b7a676f41a1905183531cd0c02a8118b6659a2c09f44163c68b900ca2d2dc6c",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 2048,
+          "format": "SPKI",
+          "id": "c8e1d23588f6f2fe46487cfc12c5bcd2b0a4dc8e",
+          "algorithmRef": "crypto/algorithm/RSA@1.2.840.113549.1.1.1"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/src/keys/courier-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.1"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "certificate"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256",
+          "value": "8b7a676f41a1905183531cd0c02a8118b6659a2c09f44163c68b900ca2d2dc6c"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256Base64",
+          "value": "i3pnb0GhkFGDUxzQwCqBGLZlmiwJ9EFjxouQDKLS3Gw="
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [
+    {
+      "ref": "pkg:composer/proofstein/parcel-desk",
+      "dependsOn": [
+        "pkg:composer/phpseclib/phpseclib@3.0.60"
+      ]
+    },
+    {
+      "ref": "pkg:composer/paragonie/constant_time_encoding@v3.1.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:composer/paragonie/random_compat@v9.99.100",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:composer/phpseclib/phpseclib@3.0.60",
+      "dependsOn": [
+        "pkg:composer/paragonie/constant_time_encoding@v3.1.5",
+        "pkg:composer/paragonie/random_compat@v9.99.100"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "pkg:composer/proofstein/parcel-desk"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.8.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.8.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.8.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:42:29Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026. The xBOM tools used are: trustinspector and cdxgen. The data was captured during the build lifecycle phase. The document describes an application named 'parcel-desk'. There are 6 cryptographic assets listed under components in this CBOM. There are 9 components. The package type in this CBOM is composer with 2 purl namespaces described under components. The components were identified from 4 source files."
+    }
+  ]
+}

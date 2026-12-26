@@ -1,0 +1,1711 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:430cbea3-33e1-417c-b7e3-c979f998bd40",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:42:54Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "bom-ref": "tool-pqprobe",
+          "name": "pqprobe",
+          "version": "5.4.4"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pqprobe:filesScanned",
+        "value": "29"
+      },
+      {
+        "name": "pqprobe:findings",
+        "value": "37"
+      },
+      {
+        "name": "pqprobe:unmapped:doc_claim",
+        "value": "1"
+      },
+      {
+        "name": "pqprobe:skipped:minified-copy",
+        "value": "1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "algorithm-88f00787e81568ec",
+      "name": "tweetnacl",
+      "version": "1.0.3",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "Curve25519, XSalsa20, Poly1305, Ed25519"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "tweetnacl",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 138,
+            "additionalContext": "The project depends on tweetnacl 1.0.3, which provides Curve25519, XSalsa20, Poly1305 and Ed25519."
+          },
+          {
+            "location": "package.json",
+            "line": 16,
+            "additionalContext": "The project depends on tweetnacl 1.0.3, which provides Curve25519, XSalsa20, Poly1305 and Ed25519."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-a70b4b0102d87e8a",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ],
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.42"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "AES-256-GCM",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/turnstile.yaml",
+            "line": 12,
+            "symbol": "journal_cipher",
+            "additionalContext": "journal_cipher selects AES-256-GCM."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-54c1c793dcfb6a0d",
+      "name": "AES-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "string"
+        },
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call site does not reveal the AES key size"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "AES-GCM",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/lane.js",
+            "line": 33,
+            "symbol": "newSealer",
+            "additionalContext": "calls newSealer in src/sealing.js"
+          },
+          {
+            "location": "src/lane.js",
+            "line": 34,
+            "symbol": "newSealer",
+            "additionalContext": "calls newSealer in src/sealing.js"
+          },
+          {
+            "location": "src/sealing.js",
+            "line": 14,
+            "additionalContext": "AES-GCM authenticated encryption is in use."
+          },
+          {
+            "location": "src/sealing.js",
+            "line": 19,
+            "additionalContext": "AES-GCM authenticated encryption is in use."
+          },
+          {
+            "location": "src/sealing.js",
+            "line": 25,
+            "additionalContext": "AES-GCM authenticated encryption is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-8e92c8521484128e",
+      "name": "AES-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call names a mode without a key size"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "AES-GCM",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/lane.js",
+            "line": 33,
+            "symbol": "newSealer",
+            "additionalContext": "calls newSealer in src/sealing.js"
+          },
+          {
+            "location": "src/lane.js",
+            "line": 34,
+            "symbol": "newSealer",
+            "additionalContext": "calls newSealer in src/sealing.js"
+          },
+          {
+            "location": "src/sealing.js",
+            "line": 14,
+            "additionalContext": "This code uses AES-GCM encryption, whose effective key size Grover's algorithm on a quantum computer would halve. Use AES-256 instead."
+          },
+          {
+            "location": "src/sealing.js",
+            "line": 19,
+            "additionalContext": "This code uses AES-GCM encryption, whose effective key size Grover's algorithm on a quantum computer would halve. Use AES-256 instead."
+          },
+          {
+            "location": "src/sealing.js",
+            "line": 25,
+            "additionalContext": "This code uses AES-GCM encryption, whose effective key size Grover's algorithm on a quantum computer would halve. Use AES-256 instead."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-5a8d2184988e9c63",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "string"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ChaCha20-Poly1305",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/index.js",
+            "line": 46,
+            "symbol": "reference.sealExport",
+            "additionalContext": "calls sealExport in src/reference.js"
+          },
+          {
+            "location": "src/reference.js",
+            "line": 22,
+            "additionalContext": "ChaCha20-Poly1305 authenticated encryption is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-14de25535b8e424f",
+      "name": "EC (unspecified curve)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "EC (unspecified curve)",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/index.js",
+            "line": 26,
+            "symbol": "keys.generate",
+            "additionalContext": "calls generate in src/keys.js"
+          },
+          {
+            "location": "src/keys.js",
+            "line": 17,
+            "additionalContext": "NIST elliptic curve parameter is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-0457e2f441ea30ce",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:composition",
+          "value": "implied"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.6,
+            "concludedValue": "ECDSA",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.6,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/office-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=north.turnstile.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-384 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-82b090d93bf226a4",
+      "name": "ECDSA-P-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "P-384",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA-P-384",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/index.js",
+            "line": 26,
+            "symbol": "keys.generate",
+            "additionalContext": "calls generate in src/keys.js"
+          },
+          {
+            "location": "src/keys.js",
+            "line": 17,
+            "additionalContext": "ECDSA P-384 usage via Web Crypto API is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-51252194b1cc2f96",
+      "name": "ECDSA-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA-SHA256",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/office-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=north.turnstile.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-384 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-733b8576e83567de",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "Ed25519",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/turnstile.yaml",
+            "line": 13,
+            "symbol": "ticket_signature",
+            "additionalContext": "ticket_signature selects Ed25519."
+          },
+          {
+            "location": "src/index.js",
+            "line": 26,
+            "symbol": "keys.generate",
+            "additionalContext": "calls generate in src/keys.js"
+          },
+          {
+            "location": "src/index.js",
+            "line": 36,
+            "symbol": "keys.signTicket",
+            "additionalContext": "calls signTicket in src/keys.js"
+          },
+          {
+            "location": "src/keys.js",
+            "line": 16,
+            "symbol": "Ed25519",
+            "additionalContext": "Ed25519 digital signature is not quantum-safe."
+          },
+          {
+            "location": "src/keys.js",
+            "line": 28,
+            "symbol": "Ed25519",
+            "additionalContext": "Ed25519 digital signature is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-dde2ebb2a92eb26a",
+      "name": "HMAC-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "HMAC-SHA256",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "scripts/check.js",
+            "line": 27,
+            "symbol": "source.stampStub",
+            "additionalContext": "calls stampStub in src/stub.js"
+          },
+          {
+            "location": "src/index.js",
+            "line": 38,
+            "symbol": "stampStub",
+            "additionalContext": "calls stampStub in src/stub.js"
+          },
+          {
+            "location": "src/stub.js",
+            "line": 18,
+            "symbol": "createHmac",
+            "additionalContext": "HMAC-SHA256 message authentication code is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-1dac6d43c3a53767",
+      "name": "ML-DSA-65",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "65",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.3.18"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ML-DSA-65",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/turnstile.yaml",
+            "line": 14,
+            "symbol": "attendance_signature",
+            "additionalContext": "attendance_signature selects ML-DSA-65."
+          },
+          {
+            "location": "src/attest.js",
+            "line": 12,
+            "symbol": "ml",
+            "additionalContext": "This code uses ML-DSA-65, a post-quantum algorithm."
+          },
+          {
+            "location": "src/index.js",
+            "line": 37,
+            "symbol": "attest.newAttendanceKey",
+            "additionalContext": "calls newAttendanceKey in src/attest.js"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-345633c0bc4cda3d",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.4.2"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ML-KEM-768",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/turnstile.yaml",
+            "line": 15,
+            "symbol": "league_key_agreement",
+            "additionalContext": "league_key_agreement selects ML-KEM-768."
+          },
+          {
+            "location": "src/index.js",
+            "line": 27,
+            "symbol": "uplink.open",
+            "additionalContext": "calls open in src/uplink.js"
+          },
+          {
+            "location": "src/uplink.js",
+            "line": 14,
+            "symbol": "ML",
+            "additionalContext": "This code uses ML-KEM-768, a post-quantum algorithm."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-358dbf5d4aa067df",
+      "name": "Math.random()",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "cryptoFunctions": [
+            "generate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "no-crypto-context"
+        },
+        {
+          "name": "pqprobe:cryptographicallySecure",
+          "value": "false"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "insecure_random"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "low"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "Math.random()",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "insecure_random"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/code.js",
+            "line": 9,
+            "additionalContext": "Math.random() is not a cryptographically secure random number generator. Use crypto.getRandomValues() instead."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-ffb931ce01575704",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "rsa"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "rsa"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/index.js",
+            "line": 26,
+            "symbol": "keys.generate",
+            "additionalContext": "calls generate in src/keys.js"
+          },
+          {
+            "location": "src/keys.js",
+            "line": 19,
+            "additionalContext": "This code names RSA-3072, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-e5fda3cf8c259831",
+      "name": "SHA-2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "string"
+        },
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call site names the SHA-2 family without a determinable digest length"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "SHA-2",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "scripts/check.js",
+            "line": 27,
+            "symbol": "source.stampStub",
+            "additionalContext": "calls stampStub in src/stub.js"
+          },
+          {
+            "location": "src/index.js",
+            "line": 26,
+            "symbol": "keys.generate",
+            "additionalContext": "calls generate in src/keys.js"
+          },
+          {
+            "location": "src/index.js",
+            "line": 33,
+            "symbol": "reference.of",
+            "additionalContext": "calls of in src/reference.js"
+          },
+          {
+            "location": "src/index.js",
+            "line": 38,
+            "symbol": "stampStub",
+            "additionalContext": "calls stampStub in src/stub.js"
+          },
+          {
+            "location": "src/keys.js",
+            "line": 19,
+            "additionalContext": "SHA-2 hash is in use."
+          },
+          {
+            "location": "src/reference.js",
+            "line": 16,
+            "additionalContext": "SHA-2 hash is in use."
+          },
+          {
+            "location": "src/stub.js",
+            "line": 18,
+            "additionalContext": "SHA-2 hash is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-67b02b3deb9f92c9",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:composition",
+          "value": "implied"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.6,
+            "concludedValue": "SHA-256",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.6,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "scripts/check.js",
+            "line": 27,
+            "symbol": "source.stampStub",
+            "additionalContext": "calls stampStub in src/stub.js"
+          },
+          {
+            "location": "src/index.js",
+            "line": 38,
+            "symbol": "stampStub",
+            "additionalContext": "calls stampStub in src/stub.js"
+          },
+          {
+            "location": "src/stub.js",
+            "line": 18,
+            "symbol": "createHmac",
+            "additionalContext": "HMAC-SHA256 message authentication code is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-27c101b84fe38e7e",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "classicalSecurityLevel": 512
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "SHA-512",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/turnstile.yaml",
+            "line": 20,
+            "symbol": "reference_hash",
+            "additionalContext": "reference_hash selects SHA-512."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-93d759bac5ef19a1",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "curve": "Curve25519",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.110"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X25519",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 23,
+            "symbol": "X25519MLKEM768:X25519",
+            "additionalContext": "nginx ssl_ecdh_curve selects X25519."
+          },
+          {
+            "location": "src/index.js",
+            "line": 27,
+            "symbol": "uplink.open",
+            "additionalContext": "calls open in src/uplink.js"
+          },
+          {
+            "location": "src/uplink.js",
+            "line": 15,
+            "additionalContext": "X25519 key exchange is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-d497eba39d9572a9",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X25519MLKEM768",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 23,
+            "symbol": "X25519MLKEM768:X25519",
+            "additionalContext": "nginx ssl_ecdh_curve selects X25519MLKEM768."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-7444ab190058ce3d",
+      "name": "scrypt",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "scrypt",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/turnstile.yaml",
+            "line": 16,
+            "symbol": "steward_pin_hash",
+            "additionalContext": "steward_pin_hash selects scrypt."
+          },
+          {
+            "location": "src/index.js",
+            "line": 50,
+            "symbol": "enrolSteward",
+            "additionalContext": "calls enrolSteward in src/staff.js"
+          },
+          {
+            "location": "src/staff.js",
+            "line": 12,
+            "additionalContext": "scrypt key derivation is in use. Check that N is at least 32768, r at least 8 and p at least 1."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate-84fbf7d47d6df680",
+      "name": "X.509 certificate: CN=north.turnstile.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=north.turnstile.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "issuerName": "CN=north.turnstile.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "notValidBefore": "2026-12-26T00:08:38Z",
+          "notValidAfter": "2036-12-23T00:08:38Z",
+          "signatureAlgorithmRef": "algorithm-51252194b1cc2f96",
+          "subjectPublicKeyRef": "key-692268f15fc9e3d0",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:certificateEncoding",
+          "value": "PEM"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:serialNumber",
+          "value": "42352944843372854219456185583410501649283190908"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X.509 certificate: CN=north.turnstile.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/office-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=north.turnstile.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-384 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-a9c9281650e4b29e",
+      "name": "TLS 1.3 (deploy/nginx.conf)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "TLS 1.3 (deploy/nginx.conf)",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 22,
+            "symbol": "TLSv1.3",
+            "additionalContext": "nginx ssl_protocols selects protocol TLSv1.3."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-ee40501af21d26cb",
+      "name": "EC private key (PKCS#8)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-14de25535b8e424f",
+          "size": 384
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "EC private key (PKCS#8)",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/office-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds an ECDSA P-384 private key in PKCS#8 format, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-692268f15fc9e3d0",
+      "name": "ECDSA public key (P-384) of CN=north.turnstile.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "algorithm-0457e2f441ea30ce",
+          "size": 384
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA public key (P-384) of CN=north.turnstile.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/office-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=north.turnstile.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-384 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-0ae25665354d01cc",
+      "name": "Ed25519 private key (PKCS#8)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-733b8576e83567de",
+          "size": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "Ed25519 private key (PKCS#8)",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/ticket-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds an Ed25519 private key in PKCS#8 format, which is not quantum-safe."
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "algorithm-0457e2f441ea30ce"
+    },
+    {
+      "ref": "algorithm-14de25535b8e424f"
+    },
+    {
+      "ref": "algorithm-1dac6d43c3a53767"
+    },
+    {
+      "ref": "algorithm-27c101b84fe38e7e"
+    },
+    {
+      "ref": "algorithm-345633c0bc4cda3d"
+    },
+    {
+      "ref": "algorithm-358dbf5d4aa067df"
+    },
+    {
+      "ref": "algorithm-51252194b1cc2f96",
+      "dependsOn": [
+        "algorithm-67b02b3deb9f92c9"
+      ]
+    },
+    {
+      "ref": "algorithm-54c1c793dcfb6a0d"
+    },
+    {
+      "ref": "algorithm-5a8d2184988e9c63"
+    },
+    {
+      "ref": "algorithm-67b02b3deb9f92c9"
+    },
+    {
+      "ref": "algorithm-733b8576e83567de"
+    },
+    {
+      "ref": "algorithm-7444ab190058ce3d"
+    },
+    {
+      "ref": "algorithm-82b090d93bf226a4"
+    },
+    {
+      "ref": "algorithm-88f00787e81568ec"
+    },
+    {
+      "ref": "algorithm-8e92c8521484128e"
+    },
+    {
+      "ref": "algorithm-93d759bac5ef19a1"
+    },
+    {
+      "ref": "algorithm-a70b4b0102d87e8a"
+    },
+    {
+      "ref": "algorithm-d497eba39d9572a9",
+      "dependsOn": [
+        "algorithm-345633c0bc4cda3d",
+        "algorithm-93d759bac5ef19a1"
+      ]
+    },
+    {
+      "ref": "algorithm-dde2ebb2a92eb26a",
+      "dependsOn": [
+        "algorithm-67b02b3deb9f92c9"
+      ]
+    },
+    {
+      "ref": "algorithm-e5fda3cf8c259831"
+    },
+    {
+      "ref": "algorithm-ffb931ce01575704"
+    },
+    {
+      "ref": "certificate-84fbf7d47d6df680",
+      "dependsOn": [
+        "algorithm-51252194b1cc2f96",
+        "key-692268f15fc9e3d0"
+      ]
+    },
+    {
+      "ref": "key-0ae25665354d01cc",
+      "dependsOn": [
+        "algorithm-733b8576e83567de"
+      ]
+    },
+    {
+      "ref": "key-692268f15fc9e3d0",
+      "dependsOn": [
+        "algorithm-0457e2f441ea30ce"
+      ]
+    },
+    {
+      "ref": "key-ee40501af21d26cb",
+      "dependsOn": [
+        "algorithm-14de25535b8e424f"
+      ]
+    },
+    {
+      "ref": "protocol-a9c9281650e4b29e"
+    }
+  ]
+}

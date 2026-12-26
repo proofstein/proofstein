@@ -1,0 +1,139 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:d4230a3f-ae8f-4e88-8c30-84d341a4454c",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-26T15:39:56Z",
+    "tools": {
+      "components": [
+        {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "properties": [
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../src/keys/archive-client-cert.pem\\n../src/keys/archive-client-key.pem\\n../src/keys/segment-signing-key.pem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "segment-signing-key.pem",
+      "type": "cryptographic-asset",
+      "version": "fc52c143e5b42728a89d0fa9fd8110555b035a70613e3b726c0b7a5ee5947fa8",
+      "bom-ref": "crypto/certificate/segment-signing-key.pem@sha256:fc52c143e5b42728a89d0fa9fd8110555b035a70613e3b726c0b7a5ee5947fa8",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/segment-signing-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "archive-client-key.pem",
+      "type": "cryptographic-asset",
+      "version": "35ad53e9e9b4d27415f2741583d2f6bea0dc04a998694ec1fcd47c8949b1c16d",
+      "bom-ref": "crypto/certificate/archive-client-key.pem@sha256:35ad53e9e9b4d27415f2741583d2f6bea0dc04a998694ec1fcd47c8949b1c16d",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/archive-client-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "archive-client-cert.pem",
+      "type": "cryptographic-asset",
+      "version": "0ce78ee04d72dcb9a07f6c5726a4f0053d18b012e1cf8005f599154ab073e075",
+      "bom-ref": "crypto/certificate/archive-client-cert.pem@sha256:0ce78ee04d72dcb9a07f6c5726a4f0053d18b012e1cf8005f599154ab073e075",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/archive-client-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "urn:uuid:d4230a3f-ae8f-4e88-8c30-84d341a4454c"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:39:56Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026 with cdxgen. The data was captured during the build lifecycle phase. There are 3 components."
+    }
+  ]
+}

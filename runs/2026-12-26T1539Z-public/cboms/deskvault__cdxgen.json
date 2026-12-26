@@ -1,0 +1,152 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:6bb45974-e64f-4b4a-8200-f1a39fe32a06",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-26T15:39:42Z",
+    "tools": {
+      "components": [
+        {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "properties": [
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "conan"
+      },
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../src/keys/list-signing-key.pem\\n../src/keys/recovery-key.pem\\n../src/keys/sync-server-cert.pem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "group": "",
+      "name": "mbedtls",
+      "version": "3.6.8",
+      "scope": "required",
+      "purl": "pkg:conan/mbedtls@3.6.8",
+      "type": "library",
+      "bom-ref": "pkg:conan/mbedtls@3.6.8"
+    },
+    {
+      "name": "sync-server-cert.pem",
+      "type": "cryptographic-asset",
+      "version": "3f78570643c22de1d4ac797e2b279608f263cd8d3998e16cf9395b8411c6079e",
+      "bom-ref": "crypto/certificate/sync-server-cert.pem@sha256:3f78570643c22de1d4ac797e2b279608f263cd8d3998e16cf9395b8411c6079e",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/sync-server-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "recovery-key.pem",
+      "type": "cryptographic-asset",
+      "version": "fdffc986f459a44f59ceb2998b04ac6f9b1774bb61fab73fb3f5397f0b4a9a38",
+      "bom-ref": "crypto/certificate/recovery-key.pem@sha256:fdffc986f459a44f59ceb2998b04ac6f9b1774bb61fab73fb3f5397f0b4a9a38",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/recovery-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "list-signing-key.pem",
+      "type": "cryptographic-asset",
+      "version": "b780e1f2ea01ea6f582950ea89c50eb73f8347056ed1c8d8614f96a04b8c69f1",
+      "bom-ref": "crypto/certificate/list-signing-key.pem@sha256:b780e1f2ea01ea6f582950ea89c50eb73f8347056ed1c8d8614f96a04b8c69f1",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/list-signing-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "urn:uuid:6bb45974-e64f-4b4a-8200-f1a39fe32a06"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:39:42Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026 with cdxgen. The data was captured during the build lifecycle phase. There are 4 components."
+    }
+  ]
+}

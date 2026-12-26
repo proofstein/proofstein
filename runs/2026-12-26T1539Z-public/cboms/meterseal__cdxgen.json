@@ -1,0 +1,161 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:6c66fc60-c592-4bfe-b283-242ff20129bf",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-26T15:40:35Z",
+    "tools": {
+      "components": [
+        {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "properties": [
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "conan"
+      },
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../src/keys/commissioning-cert.pem\\n../src/keys/commissioning-key.pem\\n../src/keys/totals-key.pem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "group": "",
+      "name": "mbedtls",
+      "version": "3.6.8",
+      "scope": "required",
+      "purl": "pkg:conan/mbedtls@3.6.8",
+      "type": "library",
+      "bom-ref": "pkg:conan/mbedtls@3.6.8"
+    },
+    {
+      "group": "",
+      "name": "wolfssl",
+      "version": "5.9.4",
+      "scope": "required",
+      "purl": "pkg:conan/wolfssl@5.9.4",
+      "type": "library",
+      "bom-ref": "pkg:conan/wolfssl@5.9.4"
+    },
+    {
+      "name": "totals-key.pem",
+      "type": "cryptographic-asset",
+      "version": "c5e86bbdcc2f62beba2b0e3b03a0e150335e3c9b2467e492f242118492af1f2c",
+      "bom-ref": "crypto/certificate/totals-key.pem@sha256:c5e86bbdcc2f62beba2b0e3b03a0e150335e3c9b2467e492f242118492af1f2c",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/totals-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "commissioning-key.pem",
+      "type": "cryptographic-asset",
+      "version": "9f40094186e1f5fef9ec759e81b84f3d722cc794bb3456523cbb16bf6e7f29be",
+      "bom-ref": "crypto/certificate/commissioning-key.pem@sha256:9f40094186e1f5fef9ec759e81b84f3d722cc794bb3456523cbb16bf6e7f29be",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/commissioning-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "commissioning-cert.pem",
+      "type": "cryptographic-asset",
+      "version": "c3c0cc11b2352a59bef2ee17ba24845589917ed8064ba9cc342b9dc10f0eadc0",
+      "bom-ref": "crypto/certificate/commissioning-cert.pem@sha256:c3c0cc11b2352a59bef2ee17ba24845589917ed8064ba9cc342b9dc10f0eadc0",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/keys/commissioning-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "urn:uuid:6c66fc60-c592-4bfe-b283-242ff20129bf"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:40:35Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026 with cdxgen. The data was captured during the build lifecycle phase. There are 5 components."
+    }
+  ]
+}

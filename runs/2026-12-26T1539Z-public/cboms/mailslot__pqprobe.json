@@ -1,0 +1,1346 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:f8620612-0c26-4464-befa-23917d05961f",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:42:53Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "bom-ref": "tool-pqprobe",
+          "name": "pqprobe",
+          "version": "5.4.4"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pqprobe:filesScanned",
+        "value": "27"
+      },
+      {
+        "name": "pqprobe:findings",
+        "value": "31"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "algorithm-54c8b07f5929c85c",
+      "name": "PyNaCl",
+      "version": "==1.6.2",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "X25519, Ed25519, XSalsa20, Poly1305"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "PyNaCl",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "pyproject.toml",
+            "line": 12,
+            "additionalContext": "The project depends on PyNaCl ==1.6.2, which provides X25519, Ed25519, XSalsa20 and Poly1305."
+          },
+          {
+            "location": "requirements.txt",
+            "line": 2,
+            "additionalContext": "The project depends on PyNaCl ==1.6.2, which provides X25519, Ed25519, XSalsa20 and Poly1305."
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "algorithm-d93ea8cd6713a410",
+      "name": "cryptography",
+      "version": "==49.0.0",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "RSA, ECDSA, Ed25519, AES, ChaCha20, X25519"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "cryptography",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "pyproject.toml",
+            "line": 14,
+            "additionalContext": "The project depends on cryptography ==49.0.0, which provides RSA, ECDSA, Ed25519, AES, ChaCha20 and X25519."
+          },
+          {
+            "location": "requirements.txt",
+            "line": 3,
+            "additionalContext": "The project depends on cryptography ==49.0.0, which provides RSA, ECDSA, Ed25519, AES, ChaCha20 and X25519."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-8f19bb339b72797d",
+      "name": "BLAKE2b",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "BLAKE2b",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/mailslot/daemon.py",
+            "line": 48,
+            "symbol": "ledger.shelf_mark",
+            "additionalContext": "calls shelf_mark in src/mailslot/ledger.py"
+          },
+          {
+            "location": "src/mailslot/ledger.py",
+            "line": 26,
+            "symbol": "nacl.hash.blake2b",
+            "additionalContext": "BLAKE2b hash is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-14de25535b8e424f",
+      "name": "EC (unspecified curve)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:composition",
+          "value": "implied"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.6,
+            "concludedValue": "EC (unspecified curve)",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.6,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "secrets/intake-listener-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds an ECDSA P-256 private key in PKCS#8 format, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-0457e2f441ea30ce",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:composition",
+          "value": "implied"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.6,
+            "concludedValue": "ECDSA",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.6,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "secrets/intake-listener-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=intake.mailslot.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-256 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-51252194b1cc2f96",
+      "name": "ECDSA-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA-SHA256",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "secrets/intake-listener-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=intake.mailslot.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-256 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-733b8576e83567de",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "Ed25519",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "Ed25519",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/mailslot.yaml",
+            "line": 16,
+            "symbol": "receipt_signature",
+            "additionalContext": "receipt_signature selects Ed25519."
+          },
+          {
+            "location": "src/mailslot/identity.py",
+            "line": 20,
+            "symbol": "nacl.signing.SigningKey.generate",
+            "additionalContext": "Ed25519 key generation is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-e5fda3cf8c259831",
+      "name": "SHA-2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call site names the SHA-2 family without a determinable digest length"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "SHA-2",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-67b02b3deb9f92c9",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "SHA-256",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/mailslot.yaml",
+            "line": 22,
+            "symbol": "entry_hash",
+            "additionalContext": "entry_hash selects SHA-256."
+          },
+          {
+            "location": "src/mailslot/daemon.py",
+            "line": 27,
+            "symbol": "ledger.name_of",
+            "additionalContext": "calls name_of in src/mailslot/ledger.py"
+          },
+          {
+            "location": "src/mailslot/ledger.py",
+            "line": 16,
+            "symbol": "entry_name",
+            "additionalContext": "SHA-256 hash is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-27c101b84fe38e7e",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 512
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "SHA-512",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/mailslot/daemon.py",
+            "line": 49,
+            "symbol": "ledger.page_checksum",
+            "additionalContext": "calls page_checksum in src/mailslot/ledger.py"
+          },
+          {
+            "location": "src/mailslot/ledger.py",
+            "line": 21,
+            "symbol": "nacl.hash.sha512",
+            "additionalContext": "SHA-512 hash is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-93d759bac5ef19a1",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "curve": "Curve25519",
+          "cryptoFunctions": [
+            "keyderive",
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.110"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X25519",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/mailslot.yaml",
+            "line": 17,
+            "symbol": "editor_key_agreement",
+            "additionalContext": "editor_key_agreement selects X25519."
+          },
+          {
+            "location": "src/mailslot/courier.py",
+            "line": 16,
+            "symbol": "nacl.public.SealedBox",
+            "additionalContext": "X25519 key agreement is not quantum-safe."
+          },
+          {
+            "location": "src/mailslot/daemon.py",
+            "line": 32,
+            "symbol": "courier.forward",
+            "additionalContext": "calls forward in src/mailslot/courier.py"
+          },
+          {
+            "location": "src/mailslot/identity.py",
+            "line": 21,
+            "symbol": "nacl.public.PrivateKey.generate",
+            "additionalContext": "X25519 key generation is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-af8e161eac2dcd0c",
+      "name": "XChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "XChaCha20-Poly1305",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/mailslot.yaml",
+            "line": 15,
+            "symbol": "slip_cipher",
+            "additionalContext": "slip_cipher selects XChaCha20-Poly1305."
+          },
+          {
+            "location": "deploy/values.yaml",
+            "line": 17,
+            "symbol": "slipCipher",
+            "additionalContext": "slipCipher selects XChaCha20-Poly1305."
+          },
+          {
+            "location": "src/mailslot/envelope.py",
+            "line": 13,
+            "symbol": "nacl.secret.Aead",
+            "additionalContext": "XChaCha20-Poly1305 authenticated encryption is in use."
+          },
+          {
+            "location": "src/mailslot/envelope.py",
+            "line": 14,
+            "symbol": "aead.encrypt",
+            "additionalContext": "XChaCha20-Poly1305 authenticated encryption is in use."
+          },
+          {
+            "location": "src/mailslot/envelope.py",
+            "line": 19,
+            "symbol": "nacl.secret.Aead",
+            "additionalContext": "XChaCha20-Poly1305 authenticated encryption is in use."
+          },
+          {
+            "location": "src/mailslot/trays.py",
+            "line": 22,
+            "symbol": "envelope.seal",
+            "additionalContext": "calls seal in src/mailslot/envelope.py"
+          },
+          {
+            "location": "src/mailslot/trays.py",
+            "line": 27,
+            "symbol": "envelope.open_slip",
+            "additionalContext": "calls open_slip in src/mailslot/envelope.py"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-cf3e108ee1d1dadd",
+      "name": "XSalsa20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "XSalsa20-Poly1305",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/mailslot/courier.py",
+            "line": 16,
+            "symbol": "nacl.public.SealedBox",
+            "additionalContext": "XSalsa20-Poly1305 authenticated encryption is in use."
+          },
+          {
+            "location": "src/mailslot/courier.py",
+            "line": 21,
+            "symbol": "strongbox.SecretBox",
+            "additionalContext": "XSalsa20-Poly1305 authenticated encryption is in use."
+          },
+          {
+            "location": "src/mailslot/daemon.py",
+            "line": 32,
+            "symbol": "courier.forward",
+            "additionalContext": "calls forward in src/mailslot/courier.py"
+          },
+          {
+            "location": "src/mailslot/daemon.py",
+            "line": 33,
+            "symbol": "courier.offline_sheet",
+            "additionalContext": "calls offline_sheet in src/mailslot/courier.py"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-25027d845b61cc8e",
+      "name": "argon2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "CycloneDX 1.6 has no password-hash primitive; kdf is the closest"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "argon2",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/mailslot/daemon.py",
+            "line": 35,
+            "symbol": "passphrase.enrol",
+            "additionalContext": "calls enrol in src/mailslot/passphrase.py"
+          },
+          {
+            "location": "src/mailslot/daemon.py",
+            "line": 36,
+            "symbol": "passphrase.check",
+            "additionalContext": "calls check in src/mailslot/passphrase.py"
+          },
+          {
+            "location": "src/mailslot/passphrase.py",
+            "line": 15,
+            "symbol": "pwhash.verify",
+            "additionalContext": "argon2 key derivation function is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-a8b3a38c053595e6",
+      "name": "argon2id",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "argon2id",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/mailslot.yaml",
+            "line": 18,
+            "symbol": "passphrase_hash",
+            "additionalContext": "passphrase_hash selects argon2id."
+          },
+          {
+            "location": "deploy/values.yaml",
+            "line": 18,
+            "symbol": "passphraseHash",
+            "additionalContext": "passphraseHash selects argon2id."
+          },
+          {
+            "location": "src/mailslot/daemon.py",
+            "line": 35,
+            "symbol": "passphrase.enrol",
+            "additionalContext": "calls enrol in src/mailslot/passphrase.py"
+          },
+          {
+            "location": "src/mailslot/passphrase.py",
+            "line": 10,
+            "symbol": "pwhash.argon2id.str",
+            "additionalContext": "argon2id key derivation function is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-15bb9f37a68f292d",
+      "name": "random (Python stdlib)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "cryptoFunctions": [
+            "generate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "no-crypto-context"
+        },
+        {
+          "name": "pqprobe:cryptographicallySecure",
+          "value": "false"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "insecure_random"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "low"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "random (Python stdlib)",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "insecure_random"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/mailslot/tickets.py",
+            "line": 14,
+            "additionalContext": "Python's random module is not a cryptographically secure random number generator. Use secrets or os.urandom instead."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate-5dce527d77880f20",
+      "name": "X.509 certificate: CN=intake.mailslot.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=intake.mailslot.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "issuerName": "CN=intake.mailslot.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "notValidBefore": "2026-12-26T00:09:54Z",
+          "notValidAfter": "2036-12-23T00:09:54Z",
+          "signatureAlgorithmRef": "algorithm-51252194b1cc2f96",
+          "subjectPublicKeyRef": "key-b3f7e0f449577050",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:certificateEncoding",
+          "value": "PEM"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:serialNumber",
+          "value": "637110303252106185144167045087004912717254782948"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X.509 certificate: CN=intake.mailslot.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "secrets/intake-listener-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=intake.mailslot.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-256 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-7260909833a475cd",
+      "name": "TLS 1.3 (deploy/values.yaml)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "TLS 1.3 (deploy/values.yaml)",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "deploy/values.yaml",
+            "line": 19,
+            "symbol": "tlsMinVersion",
+            "additionalContext": "tlsMinVersion selects protocol TLSv1.3."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-ee40501af21d26cb",
+      "name": "EC private key (PKCS#8)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-14de25535b8e424f",
+          "size": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "EC private key (PKCS#8)",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "secrets/intake-listener-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds an ECDSA P-256 private key in PKCS#8 format, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-b3f7e0f449577050",
+      "name": "ECDSA public key (P-256) of CN=intake.mailslot.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "algorithm-0457e2f441ea30ce",
+          "size": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA public key (P-256) of CN=intake.mailslot.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "secrets/intake-listener-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=intake.mailslot.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has an ECDSA P-256 key and an ECDSA-SHA256 signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-0ae25665354d01cc",
+      "name": "Ed25519 private key (PKCS#8)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-733b8576e83567de",
+          "size": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "Ed25519 private key (PKCS#8)",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "secrets/receipt-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds an Ed25519 private key in PKCS#8 format, which is not quantum-safe."
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "algorithm-0457e2f441ea30ce"
+    },
+    {
+      "ref": "algorithm-14de25535b8e424f"
+    },
+    {
+      "ref": "algorithm-15bb9f37a68f292d"
+    },
+    {
+      "ref": "algorithm-25027d845b61cc8e"
+    },
+    {
+      "ref": "algorithm-27c101b84fe38e7e"
+    },
+    {
+      "ref": "algorithm-51252194b1cc2f96",
+      "dependsOn": [
+        "algorithm-67b02b3deb9f92c9"
+      ]
+    },
+    {
+      "ref": "algorithm-54c8b07f5929c85c"
+    },
+    {
+      "ref": "algorithm-67b02b3deb9f92c9"
+    },
+    {
+      "ref": "algorithm-733b8576e83567de"
+    },
+    {
+      "ref": "algorithm-8f19bb339b72797d"
+    },
+    {
+      "ref": "algorithm-93d759bac5ef19a1"
+    },
+    {
+      "ref": "algorithm-a8b3a38c053595e6"
+    },
+    {
+      "ref": "algorithm-af8e161eac2dcd0c"
+    },
+    {
+      "ref": "algorithm-cf3e108ee1d1dadd"
+    },
+    {
+      "ref": "algorithm-d93ea8cd6713a410"
+    },
+    {
+      "ref": "algorithm-e5fda3cf8c259831"
+    },
+    {
+      "ref": "certificate-5dce527d77880f20",
+      "dependsOn": [
+        "algorithm-51252194b1cc2f96",
+        "key-b3f7e0f449577050"
+      ]
+    },
+    {
+      "ref": "key-0ae25665354d01cc",
+      "dependsOn": [
+        "algorithm-733b8576e83567de"
+      ]
+    },
+    {
+      "ref": "key-b3f7e0f449577050",
+      "dependsOn": [
+        "algorithm-0457e2f441ea30ce"
+      ]
+    },
+    {
+      "ref": "key-ee40501af21d26cb",
+      "dependsOn": [
+        "algorithm-14de25535b8e424f"
+      ]
+    },
+    {
+      "ref": "protocol-7260909833a475cd"
+    }
+  ]
+}

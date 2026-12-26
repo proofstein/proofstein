@@ -1,0 +1,1443 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:18388a9c-2e2c-4116-8de5-0e2923690b55",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-26T15:41:56Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "gradle"
+        },
+        {
+          "name": "trustinspector",
+          "version": "4.3.1",
+          "description": "cdxgen trust-material inspection helper for repository keys, certificate stores, macOS code-signing, notarization, and Windows trust policy inventory.",
+          "purl": "pkg:generic/github.com/cdxgen/cdxgen-plugins-bin/trustinspector-cdxgen@4.3.1",
+          "bom-ref": "pkg:generic/github.com/cdxgen/cdxgen-plugins-bin/trustinspector-cdxgen@4.3.1",
+          "type": "application",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "714dad5fdd6b2be8f52cec750b812187a55e5a9ee7707ea9764b969fd732b8d5"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/cdxgen/cdxgen-plugins-bin/tree/main/thirdparty/trustinspector"
+            },
+            {
+              "type": "issue-tracker",
+              "url": "https://github.com/cdxgen/cdxgen/issues"
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:plugin:manifest:name",
+              "value": "trustinspector"
+            },
+            {
+              "name": "internal:binary_path",
+              "value": "plugins/trustinspector/trustinspector-cdxgen-linux-amd64"
+            }
+          ],
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ]
+        },
+        {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.8.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.8.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.8.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "component": {
+      "group": "",
+      "name": "fieldpass",
+      "version": "latest",
+      "type": "application",
+      "bom-ref": "application:fieldpass:latest"
+    },
+    "properties": [
+      {
+        "name": "cdx:bom:componentNamespaces",
+        "value": "androidx.security\\norg.bouncycastle\\norg.conscrypt\\norg.jetbrains\\norg.jetbrains.kotlin\\norg.jetbrains.kotlinx\\norg.robolectric"
+      },
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../keys/dispatch-key.pem\\n../keys/pass-signing-key.pem\\n../src/gradle.lockfile\\n../src/keys/dispatch-cert.pem"
+      },
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "maven"
+      }
+    ]
+  },
+  "components": [
+    {
+      "group": "androidx.security",
+      "name": "security-crypto",
+      "version": "1.1.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/androidx.security/security-crypto@1.1.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/androidx.security/security-crypto@1.1.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.bouncycastle",
+      "name": "bcprov-jdk18on",
+      "version": "1.87",
+      "scope": "required",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.87?type=jar",
+      "type": "framework",
+      "bom-ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.87?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      },
+      "tags": [
+        "framework"
+      ]
+    },
+    {
+      "group": "org.conscrypt",
+      "name": "conscrypt-android",
+      "version": "2.5.3",
+      "scope": "required",
+      "purl": "pkg:maven/org.conscrypt/conscrypt-android@2.5.3?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.conscrypt/conscrypt-android@2.5.3?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-build-tools-api",
+      "version": "2.4.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-api@2.4.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-api@2.4.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-build-tools-api",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-api@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-api@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-build-tools-compat",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-compat@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-compat@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-build-tools-cri-impl",
+      "version": "2.4.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-cri-impl@2.4.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-cri-impl@2.4.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-build-tools-cri-impl",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-cri-impl@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-cri-impl@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-build-tools-impl",
+      "version": "2.4.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-impl@2.4.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-impl@2.4.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-build-tools-impl",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-impl@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-impl@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-compiler-embeddable",
+      "version": "2.4.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-compiler-embeddable@2.4.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-compiler-embeddable@2.4.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-compiler-embeddable",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-compiler-embeddable@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-compiler-embeddable@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-compiler-runner",
+      "version": "2.4.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-compiler-runner@2.4.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-compiler-runner@2.4.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-compiler-runner",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-compiler-runner@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-compiler-runner@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-daemon-client",
+      "version": "2.4.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-daemon-client@2.4.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-daemon-client@2.4.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-daemon-client",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-daemon-client@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-daemon-client@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-daemon-embeddable",
+      "version": "2.4.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-daemon-embeddable@2.4.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-daemon-embeddable@2.4.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-daemon-embeddable",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-daemon-embeddable@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-daemon-embeddable@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-klib-commonizer-embeddable",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-klib-commonizer-embeddable@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-klib-commonizer-embeddable@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-reflect",
+      "version": "1.6.10",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-reflect@1.6.10?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-reflect@1.6.10?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-script-runtime",
+      "version": "2.4.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-script-runtime@2.4.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-script-runtime@2.4.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-script-runtime",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-script-runtime@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-script-runtime@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-scripting-common",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-scripting-common@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-scripting-common@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-scripting-compiler-embeddable",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-scripting-compiler-embeddable@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-scripting-compiler-embeddable@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-scripting-compiler-impl-embeddable",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-scripting-compiler-impl-embeddable@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-scripting-compiler-impl-embeddable@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-scripting-jvm",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-scripting-jvm@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-scripting-jvm@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-stdlib",
+      "version": "2.4.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.4.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.4.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-stdlib",
+      "version": "2.5.0",
+      "scope": "required",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-tooling-core",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-tooling-core@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-tooling-core@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "name": "typescript-export-standalone-embeddable",
+      "version": "2.5.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlin/typescript-export-standalone-embeddable@2.5.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/typescript-export-standalone-embeddable@2.5.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains.kotlinx",
+      "name": "kotlinx-coroutines-core-jvm",
+      "version": "1.8.0",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.8.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.8.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.jetbrains",
+      "name": "annotations",
+      "version": "13.0",
+      "scope": "required",
+      "purl": "pkg:maven/org.jetbrains/annotations@13.0?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.jetbrains/annotations@13.0?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "org.robolectric",
+      "name": "android-all",
+      "version": "17-robolectric-16653203",
+      "scope": "excluded",
+      "purl": "pkg:maven/org.robolectric/android-all@17-robolectric-16653203?type=jar",
+      "type": "library",
+      "bom-ref": "pkg:maven/org.robolectric/android-all@17-robolectric-16653203?type=jar",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/gradle.lockfile"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "../src/gradle.lockfile",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "../src/gradle.lockfile"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "dispatch-key.pem",
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fkeys%2Fdispatch-key.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/keys/dispatch-key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../keys/dispatch-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "pass-signing-key.pem",
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fkeys%2Fpass-signing-key.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/keys/pass-signing-key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../keys/pass-signing-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/algorithm/RSA@1.2.840.113549.1.1.1",
+      "name": "RSA",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/algorithm/SHA256-RSA@1.2.840.113549.1.1.11",
+      "name": "SHA256-RSA",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/certificate/crew17.fieldpass.internal@sha256:c2c9e90c90e3651d7502bcdb53eff28b326691dc27b5f6b6e8d843ebc7528c64",
+      "name": "crew17.fieldpass.internal",
+      "type": "cryptographic-asset",
+      "version": "c2c9e90c90e3651d7502bcdb53eff28b326691dc27b5f6b6e8d843ebc7528c64",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "78a722550cc11e5eb662c73b207203aa7da84c0d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ccd37c2975afcbfcd928e1780fc2ba6009c36dcbd983df5a651061c16d814596"
+        }
+      ],
+      "description": "CN=crew17.fieldpass.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        },
+        "certificateProperties": {
+          "subjectName": "CN=crew17.fieldpass.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "issuerName": "CN=crew17.fieldpass.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "notValidBefore": "2026-12-26T00:09:01Z",
+          "notValidAfter": "2036-12-23T00:09:01Z",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem",
+          "subjectPublicKeyRef": "crypto/public-key/RSA-3072@spki-sha256:fc31a66c3dfa8cc3b0260703be85e0a110f256aec8bf37ae37619d237ed86f1e",
+          "signatureAlgorithmRef": "crypto/algorithm/SHA256-RSA@1.2.840.113549.1.1.11"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/src/keys/dispatch-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "cdx:crypto:authorityKeyId",
+          "value": "51ff792b07276889fb1eb20971a875e57b87e6c7"
+        },
+        {
+          "name": "cdx:crypto:certRole",
+          "value": "root"
+        },
+        {
+          "name": "cdx:crypto:fingerprint",
+          "value": "c2c9e90c90e3651d7502bcdb53eff28b326691dc27b5f6b6e8d843ebc7528c64"
+        },
+        {
+          "name": "cdx:crypto:isCA",
+          "value": "true"
+        },
+        {
+          "name": "cdx:crypto:keyStrength",
+          "value": "3072"
+        },
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.1"
+        },
+        {
+          "name": "cdx:crypto:selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "cdx:crypto:signatureAlgorithm",
+          "value": "SHA256-RSA"
+        },
+        {
+          "name": "cdx:crypto:signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "generic"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256",
+          "value": "fc31a66c3dfa8cc3b0260703be85e0a110f256aec8bf37ae37619d237ed86f1e"
+        },
+        {
+          "name": "cdx:crypto:subjectKeyId",
+          "value": "51ff792b07276889fb1eb20971a875e57b87e6c7"
+        },
+        {
+          "name": "cdx:crypto:trustDomain",
+          "value": "generic"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "../src/keys/dispatch-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/public-key/public-key@spki-sha256:ec722969cb64200ab6638f68ac538e40abab5b19a6485661042a1061c4612776",
+      "name": "public-key",
+      "type": "cryptographic-asset",
+      "version": "ec722969cb64200ab6638f68ac538e40abab5b19a6485661042a1061c4612776",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "format": "SPKI"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/src/src/main/res/xml/network_security_config.xml"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "pin"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256",
+          "value": "ec722969cb64200ab6638f68ac538e40abab5b19a6485661042a1061c4612776"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "bom-ref": "crypto/public-key/RSA-3072@spki-sha256:fc31a66c3dfa8cc3b0260703be85e0a110f256aec8bf37ae37619d237ed86f1e",
+      "name": "RSA-3072",
+      "type": "cryptographic-asset",
+      "version": "fc31a66c3dfa8cc3b0260703be85e0a110f256aec8bf37ae37619d237ed86f1e",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 3072,
+          "format": "SPKI",
+          "id": "51ff792b07276889fb1eb20971a875e57b87e6c7",
+          "algorithmRef": "crypto/algorithm/RSA@1.2.840.113549.1.1.1"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/src/keys/dispatch-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.1"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "certificate"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256",
+          "value": "fc31a66c3dfa8cc3b0260703be85e0a110f256aec8bf37ae37619d237ed86f1e"
+        },
+        {
+          "name": "cdx:crypto:spkiSha256Base64",
+          "value": "/DGmbD36jMOwJgcDvoXgoRDyVq7IvzeuN2GdI37Ybx4="
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [
+    {
+      "ref": "application:fieldpass:latest",
+      "dependsOn": []
+    }
+  ],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "application:fieldpass:latest"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.8.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.8.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.8.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:41:56Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026. The xBOM tools used are: gradle, trustinspector, and cdxgen. The data was captured during the build lifecycle phase. The document describes an application named 'fieldpass'. There are 7 cryptographic assets listed under components in this CBOM. There are 40 components. The package type in this CBOM is maven with 7 purl namespaces described under components. The components were identified from 4 source files."
+    }
+  ]
+}

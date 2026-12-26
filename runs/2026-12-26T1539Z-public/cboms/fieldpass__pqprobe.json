@@ -1,0 +1,1721 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:48d87358-3c66-4c98-9d9f-d36a1f024aa5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T15:42:52Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "bom-ref": "tool-pqprobe",
+          "name": "pqprobe",
+          "version": "5.4.4"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pqprobe:filesScanned",
+        "value": "29"
+      },
+      {
+        "name": "pqprobe:findings",
+        "value": "56"
+      },
+      {
+        "name": "pqprobe:unmapped:doc_claim",
+        "value": "1"
+      },
+      {
+        "name": "pqprobe:unrecognised:config-value",
+        "value": "3"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "algorithm-d8f06dc76935ee10",
+      "name": "org.bouncycastle:bcprov-jdk18on",
+      "version": "1.87",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "java"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:pqcReady",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "RSA, ECDSA, AES, ML-KEM, ML-DSA, SPHINCS+"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "org.bouncycastle:bcprov-jdk18on",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "build.gradle.kts",
+            "line": 52,
+            "additionalContext": "The project depends on org.bouncycastle:bcprov-jdk18on 1.87, which provides RSA, ECDSA, AES, ML-KEM, ML-DSA and SPHINCS+."
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "algorithm-168cc5f3f954526d",
+      "name": "org.conscrypt:conscrypt-android",
+      "version": "2.5.3",
+      "properties": [
+        {
+          "name": "pqprobe:ecosystem",
+          "value": "java"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "dependency"
+        },
+        {
+          "name": "pqprobe:providesAlgorithms",
+          "value": "RSA, ECDSA, ECDH, X25519, AES-GCM, ChaCha20-Poly1305, HMAC, SHA-2"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "org.conscrypt:conscrypt-android",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "dependency"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "build.gradle.kts",
+            "line": 61,
+            "additionalContext": "The project depends on org.conscrypt:conscrypt-android 2.5.3, which provides RSA, ECDSA, ECDH, X25519, AES-GCM, ChaCha20-Poly1305, HMAC and SHA-2."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-e000c4f356338af4",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt",
+            "keygen"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call names AES without a key size or mode"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "AES",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+            "line": 18,
+            "symbol": "SecretKeySpec",
+            "additionalContext": "AES block cipher is in use."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+            "line": 26,
+            "symbol": "SecretKeySpec",
+            "additionalContext": "AES block cipher is in use."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceKeys.kt",
+            "line": 22,
+            "symbol": "KeyGenerator.getInstance",
+            "additionalContext": "AES block cipher is in use."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/store/PassStore.kt",
+            "line": 22,
+            "symbol": "Envelope.seal",
+            "additionalContext": "calls Envelope.seal in src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/store/PassStore.kt",
+            "line": 26,
+            "symbol": "Envelope.open",
+            "additionalContext": "calls Envelope.open in src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-a70b4b0102d87e8a",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt",
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.42"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "AES-256-GCM",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/fieldpass.properties",
+            "line": 8,
+            "symbol": "crypto.pass_cipher",
+            "additionalContext": "crypto.pass_cipher selects AES-256-GCM."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceFiles.kt",
+            "line": 14,
+            "symbol": "KeyScheme.AES256_GCM",
+            "additionalContext": "AES-256-GCM authenticated encryption is in use."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceFiles.kt",
+            "line": 21,
+            "symbol": "FileEncryptionScheme.AES256_GCM_HKDF_4KB",
+            "additionalContext": "AES-256-GCM authenticated encryption is in use."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceKeys.kt",
+            "line": 26,
+            "symbol": "KeyGenParameterSpec.Builder",
+            "additionalContext": "AES-256-GCM authenticated encryption is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-54c1c793dcfb6a0d",
+      "name": "AES-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call site does not reveal the AES key size"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "AES-GCM",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/store/PassStore.kt",
+            "line": 22,
+            "symbol": "Envelope.seal",
+            "additionalContext": "calls Envelope.seal in src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/store/PassStore.kt",
+            "line": 26,
+            "symbol": "Envelope.open",
+            "additionalContext": "calls Envelope.open in src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-8e92c8521484128e",
+      "name": "AES-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call names a mode without a key size"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "AES-GCM",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+            "line": 17,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "AES-GCM authenticated encryption is in use."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+            "line": 25,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "AES-GCM authenticated encryption is in use."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/store/PassStore.kt",
+            "line": 22,
+            "symbol": "Envelope.seal",
+            "additionalContext": "calls Envelope.seal in src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/store/PassStore.kt",
+            "line": 26,
+            "symbol": "Envelope.open",
+            "additionalContext": "calls Envelope.open in src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-5a8d2184988e9c63",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ChaCha20-Poly1305",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/fieldpass.properties",
+            "line": 11,
+            "symbol": "crypto.beacon_cipher",
+            "additionalContext": "crypto.beacon_cipher selects ChaCha20-Poly1305."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Beacon.kt",
+            "line": 3,
+            "additionalContext": "ChaCha20-Poly1305 authenticated encryption is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-14de25535b8e424f",
+      "name": "EC (unspecified curve)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "EC (unspecified curve)",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceKeys.kt",
+            "line": 36,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "This code uses an unnamed elliptic curve, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-5afeb6e3820d1798",
+      "name": "ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "P-256",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ECDSA-P-256",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/fieldpass.properties",
+            "line": 9,
+            "symbol": "crypto.pass_signature",
+            "additionalContext": "crypto.pass_signature selects ECDSA-P256."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceKeys.kt",
+            "line": 39,
+            "symbol": "KeyGenParameterSpec.Builder",
+            "additionalContext": "ECDSA-P256 key generation is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-3bb9b2acb86add61",
+      "name": "HKDF",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "HKDF",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceFiles.kt",
+            "line": 21,
+            "symbol": "FileEncryptionScheme.AES256_GCM_HKDF_4KB",
+            "additionalContext": "HKDF key derivation function is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-1dac6d43c3a53767",
+      "name": "ML-DSA-65",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "65",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.3.18"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "pqc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ML-DSA-65",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "pqc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceKeys.kt",
+            "line": 48,
+            "symbol": "KeyProperties.KEY_ALGORITHM_ML_DSA_65",
+            "additionalContext": "This code uses ML-DSA-65, a post-quantum algorithm."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-bcc2e57f38017a69",
+      "name": "ML-KEM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": [
+            "decapsulate",
+            "encapsulate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:degraded",
+          "value": "the parameter set is not named, so no OID or NIST security category is asserted"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "pqc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "ML-KEM",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "pqc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/App.kt",
+            "line": 35,
+            "symbol": "GateLink.generate",
+            "additionalContext": "calls GateLink.generate in src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/App.kt",
+            "line": 36,
+            "symbol": "GateLink.initiate",
+            "additionalContext": "calls GateLink.initiate in src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 3,
+            "symbol": "org.bouncycastle.crypto.generators.MLKEMKeyPairGenerator",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 4,
+            "symbol": "org.bouncycastle.crypto.kems.MLKEMExtractor",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 5,
+            "symbol": "org.bouncycastle.crypto.kems.MLKEMGenerator",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 6,
+            "symbol": "org.bouncycastle.crypto.params.MLKEMKeyGenerationParameters",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 7,
+            "symbol": "org.bouncycastle.crypto.params.MLKEMParameters",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 8,
+            "symbol": "org.bouncycastle.crypto.params.MLKEMPrivateKeyParameters",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 9,
+            "symbol": "org.bouncycastle.crypto.params.MLKEMPublicKeyParameters",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 20,
+            "symbol": "MLKEMPublicKeyParameters",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 21,
+            "symbol": "MLKEMPrivateKeyParameters",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 26,
+            "symbol": "MLKEMExtractor",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 32,
+            "symbol": "MLKEMKeyPairGenerator",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 33,
+            "symbol": "MLKEMKeyGenerationParameters",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 35,
+            "symbol": "MLKEMPublicKeyParameters",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 40,
+            "symbol": "MLKEMGenerator",
+            "additionalContext": "This code uses ML-KEM, a post-quantum algorithm."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-345633c0bc4cda3d",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.4.2"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "ML-KEM-768",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/fieldpass.properties",
+            "line": 10,
+            "symbol": "crypto.gate_key_agreement",
+            "additionalContext": "crypto.gate_key_agreement selects ML-KEM-768."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/GateLink.kt",
+            "line": 29,
+            "symbol": "MLKEMParameters.ml_kem_768",
+            "additionalContext": "This code uses ML-KEM-768, a post-quantum algorithm."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-0347b4d5303925a9",
+      "name": "PBKDF2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        },
+        "oid": "1.2.840.113549.1.5.12"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "PBKDF2",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/App.kt",
+            "line": 44,
+            "symbol": "Pin.stretch",
+            "additionalContext": "calls Pin.stretch in src/main/kotlin/io/proofstein/fieldpass/crypto/Pin.kt"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Pin.kt",
+            "line": 12,
+            "additionalContext": "PBKDF2 key derivation is in use. Check that the iteration count is at least 600000, as OWASP recommended in 2023."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Pin.kt",
+            "line": 13,
+            "additionalContext": "PBKDF2 key derivation is in use. Check that the iteration count is at least 600000, as OWASP recommended in 2023."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-ffb931ce01575704",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "rsa"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "rsa"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/App.kt",
+            "line": 43,
+            "symbol": "DispatchKey.generate",
+            "additionalContext": "calls DispatchKey.generate in src/main/kotlin/io/proofstein/fieldpass/crypto/DispatchKey.kt"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/DispatchKey.kt",
+            "line": 20,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "RSA key generation is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-c7dcee39510ae5ad",
+      "name": "RSASSA-PKCS1-v1_5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "rsa"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSASSA-PKCS1-v1_5",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "rsa"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/DispatchKey.kt",
+            "line": 10,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "This code uses RSASSA-PKCS1-v1_5, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-e5fda3cf8c259831",
+      "name": "SHA-2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "string"
+        },
+        {
+          "name": "pqprobe:degraded",
+          "value": "the call site names the SHA-2 family without a determinable digest length"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.5,
+            "concludedValue": "SHA-2",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.5,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/App.kt",
+            "line": 28,
+            "symbol": "Fingerprint.of",
+            "additionalContext": "calls Fingerprint.of in src/main/kotlin/io/proofstein/fieldpass/crypto/Fingerprint.kt"
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Fingerprint.kt",
+            "line": 8,
+            "additionalContext": "SHA-2 hash is in use."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-67b02b3deb9f92c9",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "symmetric"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "SHA-256",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              },
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "symmetric"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/DispatchKey.kt",
+            "line": 10,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "SHA-256 hash is in use."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/device/DeviceKeys.kt",
+            "line": 40,
+            "symbol": "KeyGenParameterSpec.Builder",
+            "additionalContext": "SHA-256 hash is in use."
+          },
+          {
+            "location": "src/main/res/xml/network_security_config.xml",
+            "line": 8,
+            "symbol": "pin digest",
+            "additionalContext": "pin digest selects SHA-256."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-27c101b84fe38e7e",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "classicalSecurityLevel": 512
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "config_algorithm"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "SHA-512",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.9,
+                "value": "config_algorithm"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "config/fieldpass.properties",
+            "line": 13,
+            "symbol": "references.hash",
+            "additionalContext": "references.hash selects SHA-512."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-b7cec2bcbb2d002d",
+      "name": "SHA256-RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "SHA256-RSA",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/dispatch-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=crew17.fieldpass.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has a 3072-bit RSA key and a SHA256-RSA signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm-c6dda5941faeafe3",
+      "name": "kotlin.random.Random",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "cryptoFunctions": [
+            "generate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:context",
+          "value": "no-crypto-context"
+        },
+        {
+          "name": "pqprobe:cryptographicallySecure",
+          "value": "false"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "insecure_random"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "low"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "kotlin.random.Random",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "insecure_random"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/store/GateCodes.kt",
+            "line": 12,
+            "additionalContext": "kotlin.random.Random is not a cryptographically secure random number generator. Use java.security.SecureRandom instead."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate-88ff8fd66fa17b28",
+      "name": "X.509 certificate: CN=crew17.fieldpass.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=crew17.fieldpass.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "issuerName": "CN=crew17.fieldpass.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+          "notValidBefore": "2026-12-26T00:09:01Z",
+          "notValidAfter": "2036-12-23T00:09:01Z",
+          "signatureAlgorithmRef": "algorithm-b7cec2bcbb2d002d",
+          "subjectPublicKeyRef": "key-f18d4716887076a6",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:certificateEncoding",
+          "value": "PEM"
+        },
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:serialNumber",
+          "value": "671195196284022403255341189848444777381730969135"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "X.509 certificate: CN=crew17.fieldpass.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/dispatch-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=crew17.fieldpass.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has a 3072-bit RSA key and a SHA256-RSA signature, which are not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-ee40501af21d26cb",
+      "name": "EC private key (PKCS#8)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-14de25535b8e424f",
+          "size": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "ecc"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "EC private key (PKCS#8)",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "ecc"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/pass-signing-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds an ECDSA P-256 private key in PKCS#8 format, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-ab3b6f6091f25539",
+      "name": "Hardcoded GCM nonce",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "nonce"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "hardcoded_iv"
+        },
+        {
+          "name": "pqprobe:hardcoded",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "critical"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "Hardcoded GCM nonce",
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.9,
+                "value": "hardcoded_iv"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+            "line": 18,
+            "additionalContext": "Hardcoded nonce in GCMParameterSpec, use SecureRandom for nonce generation."
+          },
+          {
+            "location": "src/main/kotlin/io/proofstein/fieldpass/crypto/Envelope.kt",
+            "line": 26,
+            "additionalContext": "Hardcoded nonce in GCMParameterSpec, use SecureRandom for nonce generation."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-df6d2455ed8d11c7",
+      "name": "RSA private key (PKCS#8)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "algorithm-ffb931ce01575704",
+          "size": 3072
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "rsa"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA private key (PKCS#8)",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "rsa"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/dispatch-key.pem",
+            "line": 1,
+            "additionalContext": "This file holds a 3072-bit RSA private key in PKCS#8 format, which is not quantum-safe."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-f18d4716887076a6",
+      "name": "RSA public key (3072-bit) of CN=crew17.fieldpass.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "algorithm-ffb931ce01575704",
+          "size": 3072
+        }
+      },
+      "properties": [
+        {
+          "name": "pqprobe:findingType",
+          "value": "certificate"
+        },
+        {
+          "name": "pqprobe:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "pqprobe:severity",
+          "value": "info"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "concludedValue": "RSA public key (3072-bit) of CN=crew17.fieldpass.internal,OU=NOT A REAL KEY,O=Proofstein Corpus",
+            "methods": [
+              {
+                "technique": "filename",
+                "confidence": 0.9,
+                "value": "certificate"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "keys/dispatch-cert.pem",
+            "line": 1,
+            "additionalContext": "The X.509 certificate for \"CN=crew17.fieldpass.internal,OU=NOT A REAL KEY,O=Proofstein Corpus\" has a 3072-bit RSA key and a SHA256-RSA signature, which are not quantum-safe."
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "algorithm-0347b4d5303925a9"
+    },
+    {
+      "ref": "algorithm-14de25535b8e424f"
+    },
+    {
+      "ref": "algorithm-168cc5f3f954526d"
+    },
+    {
+      "ref": "algorithm-1dac6d43c3a53767"
+    },
+    {
+      "ref": "algorithm-27c101b84fe38e7e"
+    },
+    {
+      "ref": "algorithm-345633c0bc4cda3d"
+    },
+    {
+      "ref": "algorithm-3bb9b2acb86add61"
+    },
+    {
+      "ref": "algorithm-54c1c793dcfb6a0d"
+    },
+    {
+      "ref": "algorithm-5a8d2184988e9c63"
+    },
+    {
+      "ref": "algorithm-5afeb6e3820d1798"
+    },
+    {
+      "ref": "algorithm-67b02b3deb9f92c9"
+    },
+    {
+      "ref": "algorithm-8e92c8521484128e"
+    },
+    {
+      "ref": "algorithm-a70b4b0102d87e8a"
+    },
+    {
+      "ref": "algorithm-b7cec2bcbb2d002d",
+      "dependsOn": [
+        "algorithm-67b02b3deb9f92c9"
+      ]
+    },
+    {
+      "ref": "algorithm-bcc2e57f38017a69"
+    },
+    {
+      "ref": "algorithm-c6dda5941faeafe3"
+    },
+    {
+      "ref": "algorithm-c7dcee39510ae5ad"
+    },
+    {
+      "ref": "algorithm-d8f06dc76935ee10"
+    },
+    {
+      "ref": "algorithm-e000c4f356338af4"
+    },
+    {
+      "ref": "algorithm-e5fda3cf8c259831"
+    },
+    {
+      "ref": "algorithm-ffb931ce01575704"
+    },
+    {
+      "ref": "certificate-88ff8fd66fa17b28",
+      "dependsOn": [
+        "algorithm-b7cec2bcbb2d002d",
+        "key-f18d4716887076a6"
+      ]
+    },
+    {
+      "ref": "key-ab3b6f6091f25539"
+    },
+    {
+      "ref": "key-df6d2455ed8d11c7",
+      "dependsOn": [
+        "algorithm-ffb931ce01575704"
+      ]
+    },
+    {
+      "ref": "key-ee40501af21d26cb",
+      "dependsOn": [
+        "algorithm-14de25535b8e424f"
+      ]
+    },
+    {
+      "ref": "key-f18d4716887076a6",
+      "dependsOn": [
+        "algorithm-ffb931ce01575704"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:a59f3004-5274-4ec5-9697-c485ffa3b974",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-26T15:39:59Z",
+    "tools": {
+      "components": [
+        {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "component": {
+      "name": "github.com/proofstein/gatehouse",
+      "type": "application",
+      "purl": "pkg:golang/github.com/proofstein/gatehouse",
+      "bom-ref": "pkg:golang/github.com/proofstein/gatehouse"
+    },
+    "properties": [
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "golang"
+      },
+      {
+        "name": "cdx:bom:componentNamespaces",
+        "value": "github.com/cloudflare\\ngolang.org/x"
+      },
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "../src/go.mod\\n../src/testdata/sheet-key.pem\\n../src/testdata/site-cert.pem\\n../src/testdata/site-key.pem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "group": "",
+      "name": "github.com/cloudflare/circl",
+      "version": "v1.6.1",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b9d740cec3e0a9d30061ab6a27496c8d7d681027102c8951a73661de926ba1fb"
+        }
+      ],
+      "purl": "pkg:golang/github.com/cloudflare/circl@v1.6.1",
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/cloudflare/circl@v1.6.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/go.mod"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.7,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.7,
+                "value": "../src/go.mod"
+              }
+            ],
+            "concludedValue": "../src/go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "golang.org/x/crypto",
+      "version": "v0.45.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5d31abae4189bdeec260aec9f0f130c38698ee0337a8c08495c250f27f09757e"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/crypto@v0.45.0",
+      "type": "library",
+      "bom-ref": "pkg:golang/golang.org/x/crypto@v0.45.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/go.mod"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.7,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.7,
+                "value": "../src/go.mod"
+              }
+            ],
+            "concludedValue": "../src/go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "golang.org/x/sys",
+      "version": "v0.38.0",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3a0907a2d9c6883226a1c45cb810016011177fc03d6bcedefee5e3a7d5d3de4b"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/sys@v0.38.0",
+      "type": "library",
+      "bom-ref": "pkg:golang/golang.org/x/sys@v0.38.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/go.mod"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 0.5,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 0.5,
+                "value": "../src/go.mod"
+              }
+            ],
+            "concludedValue": "../src/go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "name": "site-key.pem",
+      "type": "cryptographic-asset",
+      "version": "7e5f50f9e1b1d551a0fab6b24760359ba99a2221b7aa357f4f105e127d732234",
+      "bom-ref": "crypto/certificate/site-key.pem@sha256:7e5f50f9e1b1d551a0fab6b24760359ba99a2221b7aa357f4f105e127d732234",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/testdata/site-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "site-cert.pem",
+      "type": "cryptographic-asset",
+      "version": "e32a718502667801d10324b7a0a8ff751510e4c4f45d1a035ac40524240c69ba",
+      "bom-ref": "crypto/certificate/site-cert.pem@sha256:e32a718502667801d10324b7a0a8ff751510e4c4f45d1a035ac40524240c69ba",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/testdata/site-cert.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "name": "sheet-key.pem",
+      "type": "cryptographic-asset",
+      "version": "1709182b3c14d42339e56501537fba6857ae0b3bc144d9878a6a2c9edcc91131",
+      "bom-ref": "crypto/certificate/sheet-key.pem@sha256:1709182b3c14d42339e56501537fba6857ae0b3bc144d9878a6a2c9edcc91131",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "../src/testdata/sheet-key.pem"
+        }
+      ],
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [
+    {
+      "ref": "pkg:golang/github.com/cloudflare/circl@v1.6.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/proofstein/gatehouse",
+      "dependsOn": [
+        "pkg:golang/github.com/cloudflare/circl@v1.6.1",
+        "pkg:golang/golang.org/x/crypto@v0.45.0"
+      ]
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/crypto@v0.45.0",
+      "dependsOn": [
+        "pkg:golang/golang.org/x/sys@v0.38.0"
+      ]
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/sys@v0.38.0",
+      "dependsOn": []
+    }
+  ],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "pkg:golang/github.com/proofstein/gatehouse"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "12.8.2",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.8.2",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.8.2",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-26T15:39:59Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, December 26, 2026 with cdxgen. The data was captured during the build lifecycle phase. The document describes an application named 'github.com/proofstein/gatehouse'. There are 3 cryptographic assets listed under components in this CBOM. There are 6 components. The package type in this CBOM is golang with 2 purl namespaces described under components. The components were identified from 4 source files."
+    }
+  ]
+}

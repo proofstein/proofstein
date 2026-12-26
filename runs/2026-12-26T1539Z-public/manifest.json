@@ -1,0 +1,2912 @@
+{
+  "run": {
+    "started_utc": "2026-12-26T15:39:13Z",
+    "scan_tree": "git archive HEAD",
+    "ground_truth": "ground-truth",
+    "holdout": false,
+    "corpus_commit": "681118cde3491c74e4c1e024a618042753b5e7ff",
+    "corpus_commit_short": "681118c",
+    "corpus_tree_dirty": false,
+    "uncommitted_paths": [],
+    "host_platform": "linux",
+    "python": "3.12.3",
+    "finished_utc": "2026-12-26T15:45:56Z",
+    "succeeded": 127,
+    "attempted": 136,
+    "build_image": {
+      "image": "proofstein-build:681118c",
+      "image_id": "sha256:eeb368d3c59443c3d820a0cbcf268eb2a8d65742c2913b942bc8095b3cb7ce5e",
+      "dockerfile": "tools/build.Dockerfile at 681118c",
+      "base": "debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2",
+      "jdk": "Temurin 25.0.5.1+2, sha256 760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+    },
+    "build_verification": {
+      "command": "tools/build-all.sh and tools/build-all.sh ground-truth-holdout, in the build image",
+      "public": "17 of 17 projects built and ran",
+      "holdout": "17 of 17 projects built and ran"
+    }
+  },
+  "judgement_tables": {
+    "oid_algorithms": {
+      "entries": 27,
+      "sha256_16": "f6fd6fa101db7a4d"
+    },
+    "location_property_names": {
+      "entries": 8,
+      "sha256_16": "0b8c15cc33ce242a"
+    },
+    "line_property_names": {
+      "entries": 5,
+      "sha256_16": "ed438ed351a5b930"
+    },
+    "token_aliases": {
+      "entries": 34,
+      "sha256_16": "e0dc56603bf469e2"
+    },
+    "family_markers": {
+      "entries": 48,
+      "sha256_16": "5a693385d2c7aff5"
+    },
+    "jose_names": {
+      "entries": 10,
+      "sha256_16": "08d16fb9eb9aecef"
+    },
+    "hybrid_groups": {
+      "entries": 4,
+      "sha256_16": "ebb21ecb7cbea298"
+    },
+    "whole_token_only": {
+      "entries": 8,
+      "sha256_16": "b9a4a30aab68fec0"
+    },
+    "known_unplanted": {
+      "entries": 15,
+      "sha256_16": "3a7fca80174e0cdd"
+    }
+  },
+  "judgement_table_changes": {
+    "since_run": "2026-11-24T1156Z-public",
+    "changes": [
+      {
+        "table": "family_markers",
+        "before": {
+          "entries": 47,
+          "sha256_16": "9db8169c695be2c5"
+        },
+        "after": {
+          "entries": 48,
+          "sha256_16": "5a693385d2c7aff5"
+        }
+      },
+      {
+        "table": "token_aliases",
+        "before": {
+          "entries": 33,
+          "sha256_16": "c13677feee250d8b"
+        },
+        "after": {
+          "entries": 34,
+          "sha256_16": "e0dc56603bf469e2"
+        }
+      }
+    ],
+    "prompted_by": [
+      "pqprobe"
+    ]
+  },
+  "tools": {
+    "cdxgen": {
+      "version": "cdxgen 12.8.2",
+      "binary": "tools/cdxgen-docker.sh",
+      "binary_sha256": "b8467bc649481eff58f508713be809b7a76ac86ebe7bf3df012357ca775cef81",
+      "package_version": "@cyclonedx/cdxgen@12.8.2",
+      "accept_exit": [
+        0
+      ],
+      "notes": "Held at 12.8.2 in every run, pinned by digest. Records source files in properties[].SrcFile without line numbers.",
+      "image": "ghcr.io/cyclonedx/cdxgen@sha256:d2a9f784c6d3d71a9d143dd69e6ca43fdb340282b1e43d1b99ad07e9321a4783",
+      "image_digest": "sha256:d2a9f784c6d3d71a9d143dd69e6ca43fdb340282b1e43d1b99ad07e9321a4783",
+      "image_id": "sha256:d2a9f784c6d3d71a9d143dd69e6ca43fdb340282b1e43d1b99ad07e9321a4783"
+    },
+    "cdxgen-13.8.0": {
+      "version": "cdxgen 13.8.0",
+      "binary": "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+      "binary_sha256": "4c8957efff9c6bf4fae66553d3cbcf205aea05c3f56699387855744d15f9eeed",
+      "package_version": "@cdxgen/cdxgen@13.8.0",
+      "accept_exit": [
+        0
+      ],
+      "notes": "--spec-version=1.6; otherwise the arguments of cdxgen 12.8.2. Each project gets its own output directory (harness/cdxgen-own-dir.sh).",
+      "image": "ghcr.io/cdxgen/cdxgen@sha256:2bbfeffaa64801cac126e60441acaf8ceedd8eb939b32c3dad15519dce3ef5c6",
+      "image_digest": "sha256:2bbfeffaa64801cac126e60441acaf8ceedd8eb939b32c3dad15519dce3ef5c6",
+      "image_id": "sha256:2bbfeffaa64801cac126e60441acaf8ceedd8eb939b32c3dad15519dce3ef5c6"
+    },
+    "pqprobe": {
+      "version": "pqprobe 5.4.4",
+      "binary": "<external>/pqprobe",
+      "binary_sha256": "f4694f0f67f8834653d7a8393823692191bbd5d2dcd914770c9fa9d205c7fb45",
+      "package_version": "pqprobe 5.4.4",
+      "accept_exit": [
+        0,
+        1
+      ],
+      "image": "proofstein-build:681118c",
+      "image_digest": "sha256:eeb368d3c59443c3d820a0cbcf268eb2a8d65742c2913b942bc8095b3cb7ce5e",
+      "image_id": "sha256:eeb368d3c59443c3d820a0cbcf268eb2a8d65742c2913b942bc8095b3cb7ce5e"
+    },
+    "cryptoscan": {
+      "version": "cryptoscan 1.5.0",
+      "binary": "<external>/cryptoscan",
+      "binary_sha256": "3d96b0631ac07869096478424d5010ac14302f7d5570249598848f9998684b60",
+      "package_version": "cryptoscan 1.5.0 (release tarball cryptoscan_1.5.0_linux_amd64.tar.gz, sha256 a9e05cf3a78cdb3a2a5cb7fb55fcc2e8d53a6d35519e1b15444432065716a0cc, checksum verified)",
+      "accept_exit": [
+        0,
+        1
+      ],
+      "notes": "Defaults. Withholds findings it classes as quantum-safe (AES, SHA-2).",
+      "image": "proofstein-build:681118c",
+      "image_digest": "sha256:eeb368d3c59443c3d820a0cbcf268eb2a8d65742c2913b942bc8095b3cb7ce5e",
+      "image_id": "sha256:eeb368d3c59443c3d820a0cbcf268eb2a8d65742c2913b942bc8095b3cb7ce5e"
+    },
+    "cryptoscan-quantum-safe": {
+      "version": "cryptoscan 1.5.0",
+      "binary": "<external>/cryptoscan",
+      "binary_sha256": "3d96b0631ac07869096478424d5010ac14302f7d5570249598848f9998684b60",
+      "package_version": "cryptoscan 1.5.0 (release tarball cryptoscan_1.5.0_linux_amd64.tar.gz, sha256 a9e05cf3a78cdb3a2a5cb7fb55fcc2e8d53a6d35519e1b15444432065716a0cc, checksum verified)",
+      "accept_exit": [
+        0,
+        1
+      ],
+      "notes": "--include-quantum-safe: also reports AES and SHA-2.",
+      "image": "proofstein-build:681118c",
+      "image_digest": "sha256:eeb368d3c59443c3d820a0cbcf268eb2a8d65742c2913b942bc8095b3cb7ce5e",
+      "image_id": "sha256:eeb368d3c59443c3d820a0cbcf268eb2a8d65742c2913b942bc8095b3cb7ce5e"
+    },
+    "cbomkit-theia": {
+      "version": "cbomkit-theia 1.1.2",
+      "binary": "<external>/cbomkit-theia-v1.1.2",
+      "binary_sha256": "77a28db2c7478976561885bc424fb5800a2034d8c5a47b71147043c8ea232096",
+      "package_version": "cbomkit-theia v1.1.2 (dcd95ac), built from source of github.com/cbomkit/cbomkit-theia inside the pinned build image",
+      "accept_exit": [
+        0
+      ],
+      "notes": "Default plugins. Reads certificates, keys, java.security and OpenSSL configuration; no source code.",
+      "image": "proofstein-build:681118c",
+      "image_digest": "sha256:eeb368d3c59443c3d820a0cbcf268eb2a8d65742c2913b942bc8095b3cb7ce5e",
+      "image_id": "sha256:eeb368d3c59443c3d820a0cbcf268eb2a8d65742c2913b942bc8095b3cb7ce5e"
+    },
+    "opengrep": {
+      "version": "Opengrep 2.0.0",
+      "binary": "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh",
+      "binary_sha256": "4ae324b9da5e1a09b121b4f305a1885303330b8becba1760256ed7724dc87986",
+      "package_version": "opengrep 2.0.0 (opengrep_linux_x86, sha256 37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0, cosign signature verified) with the 115 cryptography rules (harness/select_rules.py, by CWE) of opengrep-rules at f1d2b562, the archived head, rule content of 0f5a85ce (2024-12-13); rule set sha256/16 24c584c1244f8dc0 by harness/ruleset-digest.sh",
+      "accept_exit": [
+        0
+      ],
+      "notes": "Each result is a component named by its rule id, at the reported file and line. Rule-set digest recipe: sha256 over sha256sum's lines (\"<sha256>  <path>\") for every selected rule file, paths relative to the rule directory and sorted bytewise, first 16 hex digits (harness/ruleset-digest.sh).",
+      "image": "proofstein-build:681118c",
+      "image_digest": "sha256:eeb368d3c59443c3d820a0cbcf268eb2a8d65742c2913b942bc8095b3cb7ce5e",
+      "image_id": "sha256:eeb368d3c59443c3d820a0cbcf268eb2a8d65742c2913b942bc8095b3cb7ce5e"
+    },
+    "codeql": {
+      "version": "CodeQL 2.27.5",
+      "binary": "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh",
+      "binary_sha256": "3ccdd6854a3228ab59e069ece7572ba188cb85ccc29032ea87a8f64bf6883b2d",
+      "package_version": "CodeQL bundle 2.27.5 (codeql-bundle-linux64.tar.gz, sha256 a5f205466b976ea9b345957fc133eeea9021e71aeffc99243ec7b9e99b1d6ed5, checksum verified), inventory queries only",
+      "accept_exit": [
+        0
+      ],
+      "notes": "Inventory queries for C/C++, Python and Java, every one of those languages present in a project, build-mode none, inside the pinned build image; a project with none of them gets no document.",
+      "image": "proofstein-build:681118c",
+      "image_digest": "sha256:eeb368d3c59443c3d820a0cbcf268eb2a8d65742c2913b942bc8095b3cb7ce5e",
+      "image_id": "sha256:eeb368d3c59443c3d820a0cbcf268eb2a8d65742c2913b942bc8095b3cb7ce5e"
+    }
+  },
+  "projects": {
+    "badge-press": {
+      "language": "ruby",
+      "assets": 26
+    },
+    "beacon-relay": {
+      "language": "go",
+      "assets": 19
+    },
+    "claims-desk": {
+      "language": "csharp",
+      "assets": 25
+    },
+    "courierd": {
+      "language": "cpp",
+      "assets": 23
+    },
+    "deskvault": {
+      "language": "c",
+      "assets": 23
+    },
+    "fieldpass": {
+      "language": "kotlin",
+      "assets": 23
+    },
+    "flintlog": {
+      "language": "zig",
+      "assets": 22
+    },
+    "gatehouse": {
+      "language": "go",
+      "assets": 25
+    },
+    "ledger-svc": {
+      "language": "java",
+      "assets": 25
+    },
+    "mailslot": {
+      "language": "python",
+      "assets": 24
+    },
+    "meterseal": {
+      "language": "c",
+      "assets": 21
+    },
+    "parcel-desk": {
+      "language": "php",
+      "assets": 25
+    },
+    "sealbox": {
+      "language": "rust",
+      "assets": 18
+    },
+    "session-broker": {
+      "language": "javascript",
+      "assets": 23
+    },
+    "tinyattest": {
+      "language": "c",
+      "assets": 23
+    },
+    "turnstile": {
+      "language": "javascript",
+      "assets": 25
+    },
+    "vaultkeeper": {
+      "language": "python",
+      "assets": 23
+    }
+  },
+  "invocations": [
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/badge-press"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 3.9,
+      "bytes": 18430,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "badge-press__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "badge-press",
+      "language": "ruby"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/beacon-relay"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 8.15,
+      "bytes": 6995,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "beacon-relay__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "beacon-relay",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/claims-desk"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 6.39,
+      "bytes": 21283,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "claims-desk__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "claims-desk",
+      "language": "csharp"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/courierd"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 4.18,
+      "bytes": 4715,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "courierd__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "courierd",
+      "language": "cpp"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/deskvault"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 3.78,
+      "bytes": 4314,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "deskvault__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "deskvault",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/fieldpass"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 8.94,
+      "bytes": 3999,
+      "stderr_tail": "  > Run with --stacktrace option to get the stack trace. |   > Run with --info or --debug option to get more log output. |   > Run with --scan to get full insights from a Build Scan (powered by Develocity). |   > Get more help at https://help.gradle.org. |    |   BUILD FAILED in 2s",
+      "status": "ok",
+      "written": "fieldpass__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "fieldpass",
+      "language": "kotlin"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/flintlog"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 4.13,
+      "bytes": 4059,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "flintlog__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "flintlog",
+      "language": "zig"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/gatehouse"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 3.8,
+      "bytes": 8038,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "gatehouse__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "gatehouse",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/ledger-svc"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 20.61,
+      "bytes": 7835,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "ledger-svc__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "ledger-svc",
+      "language": "java"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/mailslot"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 10.37,
+      "bytes": 6289,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "mailslot__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "mailslot",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/meterseal"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 4.43,
+      "bytes": 4537,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "meterseal__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "meterseal",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/parcel-desk"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 4.02,
+      "bytes": 13478,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "parcel-desk__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "parcel-desk",
+      "language": "php"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/sealbox"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 4.0,
+      "bytes": 92996,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "sealbox__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "sealbox",
+      "language": "rust"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/session-broker"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 5.03,
+      "bytes": 18861,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "session-broker__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "session-broker",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/tinyattest"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 4.71,
+      "bytes": 4570,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "tinyattest__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "tinyattest",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/turnstile"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 5.31,
+      "bytes": 37505,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "turnstile__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "turnstile",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "tools/cdxgen-docker.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/vaultkeeper"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 9.52,
+      "bytes": 7040,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "vaultkeeper__cdxgen.json",
+      "tool": "cdxgen",
+      "project": "vaultkeeper",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/badge-press"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 7.88,
+      "bytes": 31820,
+      "stderr_tail": "\u2714 Post-processing BOM  0.0s | Creating reachables slice for /src. Please wait ... | Creating usages slice for /src. Please wait ... | Callsites attribution: 27 records; 0 by purl, 0 by the ecosystem rule, 20 to the runtime, 7 unattributed. | <external>/bom.json created successfully. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "badge-press__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "badge-press",
+      "language": "ruby"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/beacon-relay"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 10.41,
+      "bytes": 13111,
+      "stderr_tail": "\u2714 Post-processing BOM  0.0s | Creating reachables slice for /src. Please wait ... | Creating usages slice for /src. Please wait ... | Callsites attribution: 18 records; 0 by purl, 0 by the ecosystem rule, 0 to the runtime, 18 unattributed. | <external>/bom.json created successfully. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "beacon-relay__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "beacon-relay",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/claims-desk"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 5.21,
+      "bytes": 27548,
+      "stderr_tail": "\u2714 Scanning 1 path  16 components  2.1s | \u2714 Generating BOM  16 components  2.1s | \u2714 Post-processing BOM  0.0s | Creating usages slice for /src using dosai. Please wait ... | Unable to identify component evidence for the input SBOM based on the slices from atom. The slices are either empty or lack appropriate tags. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "claims-desk__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "claims-desk",
+      "language": "csharp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/courierd"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 11.52,
+      "bytes": 11304,
+      "stderr_tail": "\u2714 Post-processing BOM  0.0s | Creating reachables slice for /src. Please wait ... | Creating usages slice for /src. Please wait ... | Callsites attribution: 27 records; 0 by purl, 0 by the ecosystem rule, 0 to the runtime, 27 unattributed. | Unable to identify component evidence for the input SBOM based on the slices from atom. The slices are either empty or lack appropriate tags. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "courierd__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "courierd",
+      "language": "cpp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/deskvault"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 6.17,
+      "bytes": 10797,
+      "stderr_tail": "\u2714 Post-processing BOM  0.0s | Creating reachables slice for /src. Please wait ... | Creating usages slice for /src. Please wait ... | Callsites attribution: 79 records; 0 by purl, 0 by the ecosystem rule, 0 to the runtime, 79 unattributed. | Unable to identify component evidence for the input SBOM based on the slices from atom. The slices are either empty or lack appropriate tags. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "deskvault__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "deskvault",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/fieldpass"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 7.34,
+      "bytes": 41606,
+      "stderr_tail": "<external>/src. Please wait ... | Unable to identify component evidence for the input SBOM based on the slices from atom. The slices are either empty or lack appropriate tags. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "fieldpass__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "fieldpass",
+      "language": "kotlin"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/flintlog"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.73,
+      "bytes": 10571,
+      "stderr_tail": "  6 cryptographic-asset in /src | \u2714 Scanning 1 path  6 components  0.2s | \u2714 Generating BOM  6 components  0.2s | \u2714 Post-processing BOM  0.0s | Skipping the evidence analysis since the BOM lists no package in a language it supports. Pass -t to choose the language. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "flintlog__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "flintlog",
+      "language": "zig"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/gatehouse"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 1.36,
+      "bytes": 15523,
+      "stderr_tail": "  6 cryptographic-asset, 3 golang in /src | \u2714 Scanning 1 path  9 components  0.7s | \u2714 Generating BOM  9 components  0.7s | \u2714 Post-processing BOM  0.0s | <external>/bom.json created successfully. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "gatehouse__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "gatehouse",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/ledger-svc"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 15.08,
+      "bytes": 11357,
+      "stderr_tail": "Executing '<external>/mvn in /src | Creating reachables slice for /src. Please wait ... | Creating usages slice for /src. Please wait ... | Callsites attribution: 209 records; 0 by purl, 10 by the ecosystem rule, 0 to the runtime, 199 unattributed. | <external>/bom.json created successfully. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "ledger-svc__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "ledger-svc",
+      "language": "java"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/mailslot"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 6.91,
+      "bytes": 13041,
+      "stderr_tail": "\u2714 Post-processing BOM  0.0s | Creating reachables slice for /src. Please wait ... | Creating usages slice for /src. Please wait ... | Callsites attribution: 37 records; 0 by purl, 0 by the ecosystem rule, 0 to the runtime, 37 unattributed. | Unable to identify component evidence for the input SBOM based on the slices from atom. The slices are either empty or lack appropriate tags. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "mailslot__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "mailslot",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/meterseal"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 4.07,
+      "bytes": 11144,
+      "stderr_tail": "\u2714 Post-processing BOM  0.0s | Creating reachables slice for /src. Please wait ... | Creating usages slice for /src. Please wait ... | Callsites attribution: 72 records; 0 by purl, 0 by the ecosystem rule, 0 to the runtime, 72 unattributed. | Unable to identify component evidence for the input SBOM based on the slices from atom. The slices are either empty or lack appropriate tags. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "meterseal__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "meterseal",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/parcel-desk"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 4.08,
+      "bytes": 20667,
+      "stderr_tail": "\u2714 Post-processing BOM  0.0s | Creating reachables slice for /src. Please wait ... | Creating usages slice for /src. Please wait ... | Callsites attribution: 61 records; 0 by purl, 0 by the ecosystem rule, 0 to the runtime, 61 unattributed. | Unable to identify component evidence for the input SBOM based on the slices from atom. The slices are either empty or lack appropriate tags. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "parcel-desk__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "parcel-desk",
+      "language": "php"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/sealbox"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 1.72,
+      "bytes": 156452,
+      "stderr_tail": "  84 cargo, 6 cryptographic-asset in /src | \u2714 Scanning 1 path  90 components  0.2s | \u2714 Generating BOM  90 components  0.2s | \u2714 Post-processing BOM  0.0s | <external>/bom.json created successfully. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "sealbox__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "sealbox",
+      "language": "rust"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/session-broker"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 4.52,
+      "bytes": 26698,
+      "stderr_tail": "\u2714 Post-processing BOM  0.0s | Creating reachables slice for /src. Please wait ... | Creating usages slice for /src. Please wait ... | Callsites attribution: 34 records; 0 by purl, 5 by the ecosystem rule, 0 to the runtime, 29 unattributed. | <external>/bom.json created successfully. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "session-broker__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "session-broker",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/tinyattest"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 4.45,
+      "bytes": 11097,
+      "stderr_tail": "\u2714 Post-processing BOM  0.0s | Creating reachables slice for /src. Please wait ... | Creating usages slice for /src. Please wait ... | Callsites attribution: 190 records; 0 by purl, 0 by the ecosystem rule, 0 to the runtime, 190 unattributed. | Unable to identify component evidence for the input SBOM based on the slices from atom. The slices are either empty or lack appropriate tags. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "tinyattest__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "tinyattest",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/turnstile"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 4.56,
+      "bytes": 44310,
+      "stderr_tail": "\u2714 Post-processing BOM  0.0s | Creating reachables slice for /src. Please wait ... | Creating usages slice for /src. Please wait ... | Callsites attribution: 35 records; 0 by purl, 0 by the ecosystem rule, 0 to the runtime, 35 unattributed. | Unable to identify component evidence for the input SBOM based on the slices from atom. The slices are either empty or lack appropriate tags. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "turnstile__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "turnstile",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/cdxgen-own-dir.sh",
+        "--json-pretty",
+        "--include-crypto",
+        "--spec-version=1.6",
+        "-o",
+        "runs/2026-12-26T1539Z-public/.work/bom.json",
+        "runs/2026-12-26T1539Z-public/.work/scan/vaultkeeper"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 6.98,
+      "bytes": 15695,
+      "stderr_tail": "\u2714 Post-processing BOM  0.0s | Creating reachables slice for /src. Please wait ... | Creating usages slice for /src. Please wait ... | Callsites attribution: 39 records; 0 by purl, 0 by the ecosystem rule, 0 to the runtime, 39 unattributed. | <external>/bom.json created successfully. | \u2714 Validating BOM  valid (js)  0.0s",
+      "status": "ok",
+      "written": "vaultkeeper__cdxgen-13.8.0.json",
+      "tool": "cdxgen-13.8.0",
+      "project": "vaultkeeper",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.15,
+      "bytes": 43042,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "badge-press__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "badge-press",
+      "language": "ruby"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 39300,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "beacon-relay__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "beacon-relay",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.15,
+      "bytes": 38187,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "claims-desk__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "claims-desk",
+      "language": "csharp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.17,
+      "bytes": 47020,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "courierd__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "courierd",
+      "language": "cpp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.2,
+      "bytes": 44056,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "deskvault__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "deskvault",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.17,
+      "bytes": 49301,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "fieldpass__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "fieldpass",
+      "language": "kotlin"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.16,
+      "bytes": 38265,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "flintlog__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "flintlog",
+      "language": "zig"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.16,
+      "bytes": 46041,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "gatehouse__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "gatehouse",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.17,
+      "bytes": 51988,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "ledger-svc__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "ledger-svc",
+      "language": "java"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.16,
+      "bytes": 36368,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "mailslot__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "mailslot",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.18,
+      "bytes": 44914,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "meterseal__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "meterseal",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.15,
+      "bytes": 37352,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "parcel-desk__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "parcel-desk",
+      "language": "php"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.16,
+      "bytes": 40405,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "sealbox__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "sealbox",
+      "language": "rust"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.15,
+      "bytes": 35396,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "session-broker__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "session-broker",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.17,
+      "bytes": 50918,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "tinyattest__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "tinyattest",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.15,
+      "bytes": 45308,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "turnstile__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "turnstile",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/pqprobe",
+        "static",
+        "--output",
+        "cbom",
+        "scan",
+        "."
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.16,
+      "bytes": 42735,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "vaultkeeper__pqprobe.json",
+      "tool": "pqprobe",
+      "project": "vaultkeeper",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 11131,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "badge-press__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "badge-press",
+      "language": "ruby"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 8027,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "beacon-relay__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "beacon-relay",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 11563,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "claims-desk__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "claims-desk",
+      "language": "csharp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 9822,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "courierd__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "courierd",
+      "language": "cpp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 7713,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "deskvault__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "deskvault",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 11109,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "fieldpass__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "fieldpass",
+      "language": "kotlin"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.12,
+      "bytes": 14414,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "flintlog__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "flintlog",
+      "language": "zig"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 10333,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "gatehouse__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "gatehouse",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 15975,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "ledger-svc__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "ledger-svc",
+      "language": "java"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 11088,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "mailslot__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "mailslot",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 6481,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "meterseal__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "meterseal",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 7965,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "parcel-desk__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "parcel-desk",
+      "language": "php"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 6444,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "sealbox__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "sealbox",
+      "language": "rust"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 10345,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "session-broker__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "session-broker",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 9539,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "tinyattest__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "tinyattest",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 11472,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "turnstile__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "turnstile",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 9973,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "vaultkeeper__cryptoscan.json",
+      "tool": "cryptoscan",
+      "project": "vaultkeeper",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 12043,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "badge-press__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "badge-press",
+      "language": "ruby"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 9304,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "beacon-relay__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "beacon-relay",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 12982,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "claims-desk__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "claims-desk",
+      "language": "csharp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.15,
+      "bytes": 10578,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "courierd__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "courierd",
+      "language": "cpp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.15,
+      "bytes": 8476,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "deskvault__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "deskvault",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 12389,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "fieldpass__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "fieldpass",
+      "language": "kotlin"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 15169,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "flintlog__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "flintlog",
+      "language": "zig"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 11954,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "gatehouse__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "gatehouse",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 17365,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "ledger-svc__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "ledger-svc",
+      "language": "java"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 12576,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "mailslot__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "mailslot",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.17,
+      "bytes": 7820,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "meterseal__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "meterseal",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.16,
+      "bytes": 8965,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "parcel-desk__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "parcel-desk",
+      "language": "php"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.12,
+      "bytes": 7691,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "sealbox__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "sealbox",
+      "language": "rust"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 11586,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "session-broker__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "session-broker",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.15,
+      "bytes": 10289,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "tinyattest__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "tinyattest",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 12470,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "turnstile__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "turnstile",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cryptoscan",
+        "scan",
+        ".",
+        "--format",
+        "cbom",
+        "--no-color",
+        "--include-quantum-safe"
+      ],
+      "exit_code": 1,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 11423,
+      "stderr_tail": "",
+      "status": "ok",
+      "written": "vaultkeeper__cryptoscan-quantum-safe.json",
+      "tool": "cryptoscan-quantum-safe",
+      "project": "vaultkeeper",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.17,
+      "bytes": 6387,
+      "stderr_tail": "time=\"2026-12-26T15:42:59Z\" level=info msg=\"Secret detected\" file=keys/ticketing-key.pem type=private-key | time=\"2026-12-26T15:42:59Z\" level=info msg=\"Found 1 private key(s) in keys/ticketing-key.pem\" | time=\"2026-12-26T15:42:59Z\" level=info msg=\"=> Running OpenSSL Config Plugin\" | time=\"2026-12-26T15:42:59Z\" level=info msg=\"No OpenSSL configuration files found.\" | time=\"2026-12-26T15:42:59Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:42:59Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "badge-press__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "badge-press",
+      "language": "ruby"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 7197,
+      "stderr_tail": "time=\"2026-12-26T15:42:59Z\" level=info msg=\"Secret detected\" file=testdata/relay-key.pem type=private-key | time=\"2026-12-26T15:42:59Z\" level=info msg=\"Found 1 private key(s) in testdata/relay-key.pem\" | time=\"2026-12-26T15:42:59Z\" level=info msg=\"=> Running OpenSSL Config Plugin\" | time=\"2026-12-26T15:42:59Z\" level=info msg=\"No OpenSSL configuration files found.\" | time=\"2026-12-26T15:42:59Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:42:59Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "beacon-relay__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "beacon-relay",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.17,
+      "bytes": 6803,
+      "stderr_tail": "time=\"2026-12-26T15:43:00Z\" level=info msg=\"=> Running Certificate File Plugin\" | time=\"2026-12-26T15:43:00Z\" level=warning msg=\"failed to parse file that was assumed to be a valid configuration: (Certificate File Plugin) x509: malformed certificate\" | time=\"2026-12-26T15:43:00Z\" level=warning msg=\"failed to parse file that was assumed to be a valid configuration: (Certificate File Plugin) x509: malformed certificate\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Certificate searching done\" numberOfDetectedCertificates=1 | time=\"2026-12-26T15:43:00Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "claims-desk__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "claims-desk",
+      "language": "csharp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.19,
+      "bytes": 5945,
+      "stderr_tail": "time=\"2026-12-26T15:43:00Z\" level=info msg=\"Secret detected\" file=keys/handheld-key.pem type=private-key | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Found 1 private key(s) in keys/handheld-key.pem\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Secret detected\" file=keys/proof-key.pem type=private-key | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Found 1 private key(s) in keys/proof-key.pem\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "courierd__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "courierd",
+      "language": "cpp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 5398,
+      "stderr_tail": "time=\"2026-12-26T15:43:00Z\" level=info msg=\"=> Running Certificate File Plugin\" | time=\"2026-12-26T15:43:00Z\" level=warning msg=\"failed to parse file that was assumed to be a valid configuration: (Certificate File Plugin) x509: malformed certificate\" | time=\"2026-12-26T15:43:00Z\" level=warning msg=\"failed to parse file that was assumed to be a valid configuration: (Certificate File Plugin) x509: malformed certificate\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Certificate searching done\" numberOfDetectedCertificates=1 | time=\"2026-12-26T15:43:00Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "deskvault__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "deskvault",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 6574,
+      "stderr_tail": "time=\"2026-12-26T15:43:00Z\" level=info msg=\"Secret detected\" file=keys/pass-signing-key.pem type=private-key | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Found 1 private key(s) in keys/pass-signing-key.pem\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"=> Running OpenSSL Config Plugin\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"No OpenSSL configuration files found.\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "fieldpass__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "fieldpass",
+      "language": "kotlin"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 6002,
+      "stderr_tail": "time=\"2026-12-26T15:43:00Z\" level=info msg=\"Secret detected\" file=keys/segment-signing-key.pem type=private-key | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Found 1 private key(s) in keys/segment-signing-key.pem\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"=> Running OpenSSL Config Plugin\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"No OpenSSL configuration files found.\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "flintlog__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "flintlog",
+      "language": "zig"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 6814,
+      "stderr_tail": "time=\"2026-12-26T15:43:00Z\" level=info msg=\"=> Running Certificate File Plugin\" | time=\"2026-12-26T15:43:00Z\" level=warning msg=\"failed to parse file that was assumed to be a valid configuration: (Certificate File Plugin) x509: malformed certificate\" | time=\"2026-12-26T15:43:00Z\" level=warning msg=\"failed to parse file that was assumed to be a valid configuration: (Certificate File Plugin) x509: malformed certificate\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Certificate searching done\" numberOfDetectedCertificates=1 | time=\"2026-12-26T15:43:00Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:00Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "gatehouse__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "gatehouse",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.15,
+      "bytes": 1947,
+      "stderr_tail": "time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running Secret Detection Plugin\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Secret detected\" file=keys/block-signing-key.pem type=private-key | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Found 1 private key(s) in keys/block-signing-key.pem\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Secret detected\" file=keys/ledger-node.p12 type=pkcs12-file | time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "ledger-svc__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "ledger-svc",
+      "language": "java"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 6022,
+      "stderr_tail": "time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running Certificate File Plugin\" | time=\"2026-12-26T15:43:01Z\" level=warning msg=\"failed to parse file that was assumed to be a valid configuration: (Certificate File Plugin) x509: malformed certificate\" | time=\"2026-12-26T15:43:01Z\" level=warning msg=\"failed to parse file that was assumed to be a valid configuration: (Certificate File Plugin) x509: malformed certificate\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Certificate searching done\" numberOfDetectedCertificates=1 | time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "mailslot__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "mailslot",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 7232,
+      "stderr_tail": "time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running Certificate File Plugin\" | time=\"2026-12-26T15:43:01Z\" level=warning msg=\"failed to parse file that was assumed to be a valid configuration: (Certificate File Plugin) x509: malformed certificate\" | time=\"2026-12-26T15:43:01Z\" level=warning msg=\"failed to parse file that was assumed to be a valid configuration: (Certificate File Plugin) x509: malformed certificate\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Certificate searching done\" numberOfDetectedCertificates=1 | time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "meterseal__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "meterseal",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 6349,
+      "stderr_tail": "time=\"2026-12-26T15:43:01Z\" level=info msg=\"Secret detected\" file=keys/slip-key.pem type=private-key | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Found 1 private key(s) in keys/slip-key.pem\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running OpenSSL Config Plugin\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"No OpenSSL configuration files found.\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "parcel-desk__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "parcel-desk",
+      "language": "php"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.15,
+      "bytes": 6408,
+      "stderr_tail": "time=\"2026-12-26T15:43:01Z\" level=info msg=\"Secret detected\" file=keys/manifest-signing-key.pem type=private-key | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Found 1 private key(s) in keys/manifest-signing-key.pem\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running OpenSSL Config Plugin\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"No OpenSSL configuration files found.\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "sealbox__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "sealbox",
+      "language": "rust"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 6374,
+      "stderr_tail": "time=\"2026-12-26T15:43:01Z\" level=info msg=\"Secret detected\" file=keys/token-signing-key.pem type=private-key | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Found 1 private key(s) in keys/token-signing-key.pem\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running OpenSSL Config Plugin\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"No OpenSSL configuration files found.\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "session-broker__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "session-broker",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 6376,
+      "stderr_tail": "time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running Certificate File Plugin\" | time=\"2026-12-26T15:43:01Z\" level=warning msg=\"failed to parse file that was assumed to be a valid configuration: (Certificate File Plugin) x509: malformed certificate\" | time=\"2026-12-26T15:43:01Z\" level=warning msg=\"failed to parse file that was assumed to be a valid configuration: (Certificate File Plugin) x509: malformed certificate\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Certificate searching done\" numberOfDetectedCertificates=1 | time=\"2026-12-26T15:43:01Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:01Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "tinyattest__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "tinyattest",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 5970,
+      "stderr_tail": "time=\"2026-12-26T15:43:02Z\" level=info msg=\"Secret detected\" file=keys/ticket-key.pem type=private-key | time=\"2026-12-26T15:43:02Z\" level=info msg=\"Found 1 private key(s) in keys/ticket-key.pem\" | time=\"2026-12-26T15:43:02Z\" level=info msg=\"=> Running OpenSSL Config Plugin\" | time=\"2026-12-26T15:43:02Z\" level=info msg=\"No OpenSSL configuration files found.\" | time=\"2026-12-26T15:43:02Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:02Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "turnstile__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "turnstile",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "<external>/cbomkit-theia-v1.1.2",
+        "dir",
+        "."
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 6492,
+      "stderr_tail": "time=\"2026-12-26T15:43:02Z\" level=info msg=\"Found 1 private key(s) in secrets/peer-mesh-key.pem\" | time=\"2026-12-26T15:43:02Z\" level=info msg=\"Secret detected\" file=src/vaultkeeper/kem.py type=generic-api-key | time=\"2026-12-26T15:43:02Z\" level=info msg=\"=> Running OpenSSL Config Plugin\" | time=\"2026-12-26T15:43:02Z\" level=info msg=\"No OpenSSL configuration files found.\" | time=\"2026-12-26T15:43:02Z\" level=info msg=\"=> Running Problematic CA Detection Plugin\" | time=\"2026-12-26T15:43:02Z\" level=info msg=\"Problematic CA detection completed\" checked=0 flagged=0",
+      "status": "ok",
+      "written": "vaultkeeper__cbomkit-theia.json",
+      "tool": "cbomkit-theia",
+      "project": "vaultkeeper",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.39,
+      "bytes": 236,
+      "stderr_tail": "[00.06][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "badge-press__opengrep.json",
+      "tool": "opengrep",
+      "project": "badge-press",
+      "language": "ruby"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.39,
+      "bytes": 236,
+      "stderr_tail": "[00.06][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "beacon-relay__opengrep.json",
+      "tool": "opengrep",
+      "project": "beacon-relay",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.39,
+      "bytes": 236,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "claims-desk__opengrep.json",
+      "tool": "opengrep",
+      "project": "claims-desk",
+      "language": "csharp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.28,
+      "bytes": 236,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "courierd__opengrep.json",
+      "tool": "opengrep",
+      "project": "courierd",
+      "language": "cpp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.28,
+      "bytes": 236,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "deskvault__opengrep.json",
+      "tool": "opengrep",
+      "project": "deskvault",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.41,
+      "bytes": 902,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "fieldpass__opengrep.json",
+      "tool": "opengrep",
+      "project": "fieldpass",
+      "language": "kotlin"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.37,
+      "bytes": 236,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "flintlog__opengrep.json",
+      "tool": "opengrep",
+      "project": "flintlog",
+      "language": "zig"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.39,
+      "bytes": 533,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "gatehouse__opengrep.json",
+      "tool": "opengrep",
+      "project": "gatehouse",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.39,
+      "bytes": 890,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "ledger-svc__opengrep.json",
+      "tool": "opengrep",
+      "project": "ledger-svc",
+      "language": "java"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.24,
+      "bytes": 236,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "mailslot__opengrep.json",
+      "tool": "opengrep",
+      "project": "mailslot",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.29,
+      "bytes": 236,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "meterseal__opengrep.json",
+      "tool": "opengrep",
+      "project": "meterseal",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.44,
+      "bytes": 236,
+      "stderr_tail": "[00.06][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "parcel-desk__opengrep.json",
+      "tool": "opengrep",
+      "project": "parcel-desk",
+      "language": "php"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.25,
+      "bytes": 236,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "sealbox__opengrep.json",
+      "tool": "opengrep",
+      "project": "sealbox",
+      "language": "rust"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.38,
+      "bytes": 236,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "session-broker__opengrep.json",
+      "tool": "opengrep",
+      "project": "session-broker",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.4,
+      "bytes": 236,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "tinyattest__opengrep.json",
+      "tool": "opengrep",
+      "project": "tinyattest",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.39,
+      "bytes": 236,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "turnstile__opengrep.json",
+      "tool": "opengrep",
+      "project": "turnstile",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/opengrep-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.39,
+      "bytes": 236,
+      "stderr_tail": "[00.05][WARNING]: -c is given; ignoring $OPENGREP_RULES",
+      "status": "ok",
+      "written": "vaultkeeper__opengrep.json",
+      "tool": "opengrep",
+      "project": "vaultkeeper",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 0,
+      "stderr_tail": "codeql: no inventory query for this project's languages",
+      "status": "empty",
+      "error": "generator produced no document",
+      "tool": "codeql",
+      "project": "badge-press",
+      "language": "ruby"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 6.39,
+      "bytes": 235,
+      "stderr_tail": "[2026-12-26 15:43:09] [build-stdout] [WARN] [16] Failed to find dynload path | [2026-12-26 15:43:09] [build-stdout] [WARN] [7] Failed to find dynload path | [2026-12-26 15:43:09] [build-stdout] [WARN] [15] Failed to find dynload path | [2026-12-26 15:43:10] [build-stderr] Scanning for files in runs/2026-12-26T1539Z-public/.work/scan/beacon-relay... | [2026-12-26 15:43:10] [build-stderr] <external>/db: Indexing files in in runs/2026-12-26T1539Z-public/.work/scan/beacon-relay... | [2026-12-26 15:43:10] [build-stderr] Running command in runs/2026-12-26T1539Z-public/.work/scan/beacon-relay: [<external>/index-files.sh, <external>/files-to-index5791121473183847210.list]",
+      "status": "ok",
+      "written": "beacon-relay__codeql.json",
+      "tool": "codeql",
+      "project": "beacon-relay",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 0,
+      "stderr_tail": "codeql: no inventory query for this project's languages",
+      "status": "empty",
+      "error": "generator produced no document",
+      "tool": "codeql",
+      "project": "claims-desk",
+      "language": "csharp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 21.03,
+      "bytes": 587,
+      "stderr_tail": "  - C/C++ was extracted with build-mode set to 'none' (1 result): |     * C/C++ was extracted with build-mode set to 'none'. This means that all C/C++ source in the working directory will be scanned. |      |     If you would prefer to analyse using a build command, see the manual[1]. |      |     [1]: https://docs.github.com/en/enterprise-server/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-the-codeql-workflow-for-compiled-languages#adding-build-steps-for-a-compiled-language",
+      "status": "ok",
+      "written": "courierd__codeql.json",
+      "tool": "codeql",
+      "project": "courierd",
+      "language": "cpp"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 9.56,
+      "bytes": 235,
+      "stderr_tail": "  - C/C++ was extracted with build-mode set to 'none' (1 result): |     * C/C++ was extracted with build-mode set to 'none'. This means that all C/C++ source in the working directory will be scanned. |      |     If you would prefer to analyse using a build command, see the manual[1]. |      |     [1]: https://docs.github.com/en/enterprise-server/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-the-codeql-workflow-for-compiled-languages#adding-build-steps-for-a-compiled-language",
+      "status": "ok",
+      "written": "deskvault__codeql.json",
+      "tool": "codeql",
+      "project": "deskvault",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 0,
+      "stderr_tail": "codeql: no inventory query for this project's languages",
+      "status": "empty",
+      "error": "generator produced no document",
+      "tool": "codeql",
+      "project": "fieldpass",
+      "language": "kotlin"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.12,
+      "bytes": 0,
+      "stderr_tail": "codeql: no inventory query for this project's languages",
+      "status": "empty",
+      "error": "generator produced no document",
+      "tool": "codeql",
+      "project": "flintlog",
+      "language": "zig"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 0,
+      "stderr_tail": "codeql: no inventory query for this project's languages",
+      "status": "empty",
+      "error": "generator produced no document",
+      "tool": "codeql",
+      "project": "gatehouse",
+      "language": "go"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 68.39,
+      "bytes": 3551,
+      "stderr_tail": "[2026-12-26 15:43:56] [build-stdout] [2026-12-26 15:43:56] [build-stdout] [2026-12-26 15:43:56] [XMLExtractor] Processed 1 files in 39 ms; produced 0 bytes of compressed TRAP | [2026-12-26 15:43:56] [build-stdout] [2026-12-26 15:43:56] [build-stdout] 15:43:56.114 [main] INFO com.semmle.cli.SimpleExtractor.Stats -- Processed 1 files in 39 ms; produced 0 bytes of compressed TRAP | [2026-12-26 15:43:56] [build-stderr] Scanning for files in runs/2026-12-26T1539Z-public/.work/scan/ledger-svc... | [2026-12-26 15:43:56] [build-stderr] <external>/db: Indexing files in in runs/2026-12-26T1539Z-public/.work/scan/ledger-svc... | [2026-12-26 15:43:56] [build-stderr] Running command in runs/2026-12-26T1539Z-public/.work/scan/ledger-svc: [<external>/index-files.sh, <external>/files-to-index9620163802083070685.list] | [2026-12-26 15:43:56] [build-stdout] [2026-12-26 15:43:56] [build-stdout] [2026-12-26 15:43:56] [PropertiesExtractor] Processed 1 files in 28 ms; produced 0 bytes of compressed TRAP",
+      "status": "ok",
+      "written": "ledger-svc__codeql.json",
+      "tool": "codeql",
+      "project": "ledger-svc",
+      "language": "java"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 6.9,
+      "bytes": 235,
+      "stderr_tail": "[2026-12-26 15:44:55] [build-stdout] [WARN] [14] Failed to find dynload path | [2026-12-26 15:44:55] [build-stdout] [WARN] [15] Failed to find dynload path | [2026-12-26 15:44:55] [build-stdout] [WARN] [16] Failed to find dynload path | [2026-12-26 15:44:56] [build-stderr] Scanning for files in runs/2026-12-26T1539Z-public/.work/scan/mailslot... | [2026-12-26 15:44:56] [build-stderr] <external>/db: Indexing files in in runs/2026-12-26T1539Z-public/.work/scan/mailslot... | [2026-12-26 15:44:56] [build-stderr] Running command in runs/2026-12-26T1539Z-public/.work/scan/mailslot: [<external>/index-files.sh, <external>/files-to-index1547974092789212169.list]",
+      "status": "ok",
+      "written": "mailslot__codeql.json",
+      "tool": "codeql",
+      "project": "mailslot",
+      "language": "python"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 8.97,
+      "bytes": 235,
+      "stderr_tail": "  - C/C++ was extracted with build-mode set to 'none' (1 result): |     * C/C++ was extracted with build-mode set to 'none'. This means that all C/C++ source in the working directory will be scanned. |      |     If you would prefer to analyse using a build command, see the manual[1]. |      |     [1]: https://docs.github.com/en/enterprise-server/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-the-codeql-workflow-for-compiled-languages#adding-build-steps-for-a-compiled-language",
+      "status": "ok",
+      "written": "meterseal__codeql.json",
+      "tool": "codeql",
+      "project": "meterseal",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.14,
+      "bytes": 0,
+      "stderr_tail": "codeql: no inventory query for this project's languages",
+      "status": "empty",
+      "error": "generator produced no document",
+      "tool": "codeql",
+      "project": "parcel-desk",
+      "language": "php"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.12,
+      "bytes": 0,
+      "stderr_tail": "codeql: no inventory query for this project's languages",
+      "status": "empty",
+      "error": "generator produced no document",
+      "tool": "codeql",
+      "project": "sealbox",
+      "language": "rust"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.13,
+      "bytes": 0,
+      "stderr_tail": "codeql: no inventory query for this project's languages",
+      "status": "empty",
+      "error": "generator produced no document",
+      "tool": "codeql",
+      "project": "session-broker",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 26.53,
+      "bytes": 2549,
+      "stderr_tail": "  - C/C++ was extracted with build-mode set to 'none' (1 result): |     * C/C++ was extracted with build-mode set to 'none'. This means that all C/C++ source in the working directory will be scanned. |      |     If you would prefer to analyse using a build command, see the manual[1]. |      |     [1]: https://docs.github.com/en/enterprise-server/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-the-codeql-workflow-for-compiled-languages#adding-build-steps-for-a-compiled-language",
+      "status": "ok",
+      "written": "tinyattest__codeql.json",
+      "tool": "codeql",
+      "project": "tinyattest",
+      "language": "c"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 0.71,
+      "bytes": 0,
+      "stderr_tail": "codeql: no inventory query for this project's languages",
+      "status": "empty",
+      "error": "generator produced no document",
+      "tool": "codeql",
+      "project": "turnstile",
+      "language": "javascript"
+    },
+    {
+      "argv": [
+        "runs/2026-12-26T1539Z-public/harness/in-image.sh",
+        "runs/2026-12-26T1539Z-public/harness/codeql-cbom.sh"
+      ],
+      "exit_code": 0,
+      "exit_accepted": true,
+      "duration_sec": 18.09,
+      "bytes": 2300,
+      "stderr_tail": "[2026-12-26 15:45:41] [build-stdout] [WARN] [14] Failed to find dynload path | [2026-12-26 15:45:41] [build-stdout] [WARN] [10] Failed to find dynload path | [2026-12-26 15:45:41] [build-stdout] [WARN] [12] Failed to find dynload path | [2026-12-26 15:45:43] [build-stderr] Scanning for files in runs/2026-12-26T1539Z-public/.work/scan/vaultkeeper... | [2026-12-26 15:45:43] [build-stderr] <external>/db: Indexing files in in runs/2026-12-26T1539Z-public/.work/scan/vaultkeeper... | [2026-12-26 15:45:43] [build-stderr] Running command in runs/2026-12-26T1539Z-public/.work/scan/vaultkeeper: [<external>/index-files.sh, <external>/files-to-index9952684012826121248.list]",
+      "status": "ok",
+      "written": "vaultkeeper__codeql.json",
+      "tool": "codeql",
+      "project": "vaultkeeper",
+      "language": "python"
+    }
+  ]
+}
