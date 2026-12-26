@@ -1,0 +1,71 @@
+{
+  "description": "Courier dispatch daemon: seals delivery manifests, signs proofs of delivery, agrees a post-quantum key with each depot.",
+  "build": [
+    "make",
+    "make check"
+  ],
+  "toolchain": {
+    "cxx": "any C++20 compiler",
+    "openssl": ">=3.5",
+    "botan": ">=3.6",
+    "notes": "The X25519MLKEM768 group needs OpenSSL 3.5 or newer; ML-KEM and ML-DSA under their final names need Botan 3.6 or newer."
+  },
+  "file_assets": [
+    {
+      "id": "cpp-l6-proof-key",
+      "path": "keys/proof-key.pem",
+      "algorithm": "ML-DSA-65",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 ML-DSA-65 proof of delivery signing key, throwaway test material"
+    },
+    {
+      "id": "cpp-l6-handheld-key",
+      "path": "keys/handheld-key.pem",
+      "algorithm": "RSA-3072",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 RSA private key for the handheld listener, throwaway test material"
+    },
+    {
+      "id": "cpp-l6-handheld-cert",
+      "path": "keys/handheld-cert.pem",
+      "algorithm": "RSA-3072",
+      "layer": 6,
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the handheld listener, throwaway test material"
+    }
+  ],
+  "holdout": {
+    "variant_name": "dispatchd",
+    "seed": 29,
+    "rename_symbols": {
+      "seal_manifest": "wrap_waybill",
+      "outboxes": "hatch_table",
+      "Sealer": "Wrapper",
+      "post": "hand_out",
+      "van-direct": "bike-direct",
+      "ManifestKey": "WaybillKey",
+      "manifest_md": "waybill_md",
+      "sign_proof": "sign_receipt",
+      "agree_depot_key": "agree_hub_key",
+      "handover_code": "pickup_code",
+      "new_handheld_token": "fresh_scanner_token",
+      "seal_archive": "close_ledger"
+    },
+    "rename_files": {
+      "src/seal.cpp": "src/wrap.cpp",
+      "src/driver.cpp": "src/rider.cpp"
+    },
+    "substitutions": [
+      {
+        "from": "ML-KEM-768",
+        "to": "ML-KEM-1024"
+      },
+      {
+        "from": "ML_KEM_768",
+        "to": "ML_KEM_1024"
+      }
+    ]
+  }
+}

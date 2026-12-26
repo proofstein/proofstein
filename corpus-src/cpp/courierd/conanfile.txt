@@ -1,0 +1,11 @@
+[requires]
+openssl/3.5.10
+botan/3.13.0
+# Pulled in for the route planner prototype. Nothing on main links against it.
+cryptopp/8.9.0 #@PS cpp-dep-cryptopp|cryptopp|5|algorithm|declared crypto dependency (provides AES, RSA, elliptic curves); nothing on main links against it
+
+[generators]
+PkgConfigDeps
+
+[options]
+openssl/*:shared=True

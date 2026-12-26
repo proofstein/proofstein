@@ -1,0 +1,275 @@
+{
+  "project": "courierd",
+  "language": "cpp",
+  "corpus_path": "corpus/cpp/courierd",
+  "build": [
+    "make",
+    "make check"
+  ],
+  "description": "Courier dispatch daemon: seals delivery manifests, signs proofs of delivery, agrees a post-quantum key with each depot.",
+  "toolchain": {
+    "cxx": "any C++20 compiler",
+    "openssl": ">=3.5",
+    "botan": ">=3.6",
+    "notes": "The X25519MLKEM768 group needs OpenSSL 3.5 or newer; ML-KEM and ML-DSA under their final names need Botan 3.6 or newer."
+  },
+  "layer_counts": {
+    "1": 10,
+    "2": 2,
+    "3": 1,
+    "4": 6,
+    "5": 1,
+    "6": 3
+  },
+  "asset_count": 23,
+  "assets": [
+    {
+      "id": "cpp-dep-cryptopp",
+      "file": "conanfile.txt",
+      "line": 5,
+      "algorithm": "cryptopp",
+      "layer": 5,
+      "layer_name": "declared dependency, not called",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "declared crypto dependency (provides AES, RSA, elliptic curves); nothing on main links against it"
+    },
+    {
+      "id": "cpp-l4-conf-cipher",
+      "file": "etc/courierd.conf",
+      "line": 9,
+      "algorithm": "AES-256-GCM",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "manifest AEAD selected by config"
+    },
+    {
+      "id": "cpp-l4-conf-sig",
+      "file": "etc/courierd.conf",
+      "line": 10,
+      "algorithm": "Ed25519",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "manifest signature selected by config"
+    },
+    {
+      "id": "cpp-l4-conf-proof",
+      "file": "etc/courierd.conf",
+      "line": 11,
+      "algorithm": "ML-DSA-65",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "proof of delivery signature selected by config"
+    },
+    {
+      "id": "cpp-l4-conf-kem",
+      "file": "etc/courierd.conf",
+      "line": 12,
+      "algorithm": "ML-KEM-768",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "depot key agreement selected by config"
+    },
+    {
+      "id": "cpp-l4-conf-digest",
+      "file": "etc/courierd.conf",
+      "line": 13,
+      "algorithm": "SHA-256",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "manifest fingerprint hash selected by config"
+    },
+    {
+      "id": "cpp-l4-conf-seal",
+      "file": "etc/courierd.conf",
+      "line": 14,
+      "algorithm": "XMSS",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "archive seal parameter set selected by config"
+    },
+    {
+      "id": "cpp-l6-handheld-cert",
+      "file": "keys/handheld-cert.pem",
+      "line": 1,
+      "algorithm": "RSA-3072",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the handheld listener, throwaway test material"
+    },
+    {
+      "id": "cpp-l6-handheld-key",
+      "file": "keys/handheld-key.pem",
+      "line": 1,
+      "algorithm": "RSA-3072",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 RSA private key for the handheld listener, throwaway test material"
+    },
+    {
+      "id": "cpp-l6-proof-key",
+      "file": "keys/proof-key.pem",
+      "line": 1,
+      "algorithm": "ML-DSA-65",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 ML-DSA-65 proof of delivery signing key, throwaway test material"
+    },
+    {
+      "id": "cpp-l1-xmss",
+      "file": "src/archive.cpp",
+      "line": 17,
+      "algorithm": "XMSS",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "Botan XMSS_PrivateKey with parameter set XMSS-SHA2_10_256; stateful hash-based signature"
+    },
+    {
+      "id": "cpp-l1-mlkem",
+      "file": "src/depot.cpp",
+      "line": 15,
+      "algorithm": "ML-KEM-768",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "depot key agreement"
+    },
+    {
+      "id": "cpp-l1-argon2",
+      "file": "src/driver.cpp",
+      "line": 15,
+      "algorithm": "Argon2id",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "driver PIN hash"
+    },
+    {
+      "id": "cpp-l1-mt19937",
+      "file": "src/driver.cpp",
+      "line": 25,
+      "algorithm": "MT19937 PRNG",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "hand-over code drawn from std::mt19937 seeded with the time, a predictable generator"
+    },
+    {
+      "id": "cpp-l2-sha256",
+      "file": "src/fingerprint.cpp",
+      "line": 21,
+      "algorithm": "SHA-256",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/fingerprint.cpp",
+          "line": 15
+        }
+      ],
+      "note": "aliased API: EVP_sha256 reached through the name manifest_md"
+    },
+    {
+      "id": "cpp-l1-rsa",
+      "file": "src/identity.cpp",
+      "line": 20,
+      "algorithm": "RSA-3072",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "partner carrier hand-over key"
+    },
+    {
+      "id": "cpp-l1-ecdsa",
+      "file": "src/identity.cpp",
+      "line": 21,
+      "algorithm": "ECDSA-P256",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "dispatcher key the handhelds authenticate"
+    },
+    {
+      "id": "cpp-l3-wrapper",
+      "file": "src/outbox.cpp",
+      "line": 31,
+      "algorithm": "AES-256-GCM",
+      "layer": 3,
+      "layer_name": "wrapper function",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/outbox.cpp",
+          "line": 19
+        }
+      ],
+      "note": "AEAD reached only through the outbox table; its helper is in src/seal.cpp"
+    },
+    {
+      "id": "cpp-l1-mldsa",
+      "file": "src/proof.cpp",
+      "line": 20,
+      "algorithm": "ML-DSA-65",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "proof of delivery signing key"
+    },
+    {
+      "id": "cpp-l2-ed25519",
+      "file": "src/proof.cpp",
+      "line": 27,
+      "algorithm": "Ed25519",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/proof.cpp",
+          "line": 16
+        }
+      ],
+      "note": "aliased type: Botan::Ed25519_PrivateKey named ManifestKey"
+    },
+    {
+      "id": "cpp-l1-aesgcm",
+      "file": "src/seal.cpp",
+      "line": 38,
+      "algorithm": "AES-256-GCM",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "delivery manifest AEAD"
+    },
+    {
+      "id": "cpp-l1-chacha",
+      "file": "src/spool.cpp",
+      "line": 13,
+      "algorithm": "ChaCha20-Poly1305",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "offline spool AEAD"
+    },
+    {
+      "id": "cpp-l1-tls-groups",
+      "file": "src/tls.cpp",
+      "line": 18,
+      "algorithm": "X25519MLKEM768",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "handheld listener key exchange groups, hybrid first"
+    }
+  ]
+}
