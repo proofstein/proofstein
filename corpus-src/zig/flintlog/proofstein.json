@@ -1,0 +1,69 @@
+{
+  "description": "Weather station log: seals records, signs segments classically and post-quantum, agrees a hybrid key with the archive.",
+  "build": [
+    "zig build",
+    "zig build run -- config/flintlog.conf"
+  ],
+  "toolchain": {
+    "zig": "0.17.1",
+    "notes": "Every call site is in std.crypto. The one declared package is lazy and is not fetched by the build."
+  },
+  "file_assets": [
+    {
+      "id": "zig-l6-segment-key",
+      "path": "keys/segment-signing-key.pem",
+      "algorithm": "Ed25519",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 Ed25519 segment signing key, throwaway test material"
+    },
+    {
+      "id": "zig-l6-archive-key",
+      "path": "keys/archive-client-key.pem",
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "P-256 private key for the archive upload, throwaway test material"
+    },
+    {
+      "id": "zig-l6-archive-cert",
+      "path": "keys/archive-client-cert.pem",
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the archive upload, throwaway test material"
+    }
+  ],
+  "holdout": {
+    "variant_name": "galepost",
+    "seed": 29,
+    "rename_symbols": {
+      "sealRecord": "wrapEntry",
+      "SealFn": "WrapFn",
+      "sealFn": "wrapFn",
+      "writers": "sinkTable",
+      "sealed-segment": "wrapped-segment",
+      "RecordHash": "EntryDigest",
+      "recordName": "entryName",
+      "Box": "Crate",
+      "serviceCode": "visitCode",
+      "pairingKey": "tabletKey",
+      "Station": "Outpost",
+      "Session": "Handover"
+    },
+    "substitutions": [
+      {
+        "from": "ML-DSA-65",
+        "to": "ML-DSA-87",
+        "from_algorithm": "ML-DSA-65",
+        "to_algorithm": "ML-DSA-87"
+      },
+      {
+        "from": "MLDSA65",
+        "to": "MLDSA87",
+        "from_algorithm": "ML-DSA-65",
+        "to_algorithm": "ML-DSA-87"
+      }
+    ]
+  }
+}

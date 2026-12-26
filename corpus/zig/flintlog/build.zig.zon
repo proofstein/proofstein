@@ -1,0 +1,16 @@
+.{
+    .name = .flintlog,
+    .version = "2.3.0",
+    .fingerprint = 0xa26a41665c64c44c,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        // Kept for the card reader tool on the `reader` branch. It is lazy, and
+        // no step of this build asks for it.
+        .libsodium = .{
+            .url = "https://github.com/jedisct1/libsodium/archive/refs/tags/1.0.20-RELEASE.tar.gz",
+            .hash = "N-V-__8AACEtgQDSZdxnMWf_5KPO_ihAiT0pEM_Xc8-xiT_3",
+            .lazy = true,
+        },
+    },
+    .paths = .{ "build.zig", "build.zig.zon", "src", "config", "README.md" },
+}
