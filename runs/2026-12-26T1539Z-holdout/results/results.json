@@ -854,13 +854,13 @@
         },
         {
           "id": "js2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
           "located": false,
           "file_only": false,
-          "name_only": false
+          "name_only": true
         }
       ]
     },
@@ -1166,13 +1166,13 @@
         },
         {
           "id": "js2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
           "located": false,
           "file_only": false,
-          "name_only": false
+          "name_only": true
         }
       ]
     },
@@ -1478,7 +1478,7 @@
         },
         {
           "id": "js2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -1790,7 +1790,7 @@
         },
         {
           "id": "js2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -2102,7 +2102,7 @@
         },
         {
           "id": "js2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -2414,7 +2414,7 @@
         },
         {
           "id": "js2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -2726,7 +2726,7 @@
         },
         {
           "id": "js2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": true,
@@ -5174,7 +5174,7 @@
         },
         {
           "id": "php-l4-ini-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -5264,7 +5264,7 @@
         },
         {
           "id": "php-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -5486,7 +5486,7 @@
         },
         {
           "id": "php-l4-ini-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -5576,7 +5576,7 @@
         },
         {
           "id": "php-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -5798,7 +5798,7 @@
         },
         {
           "id": "php-l4-ini-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -5888,7 +5888,7 @@
         },
         {
           "id": "php-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -6110,7 +6110,7 @@
         },
         {
           "id": "php-l4-ini-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -6200,7 +6200,7 @@
         },
         {
           "id": "php-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -6422,7 +6422,7 @@
         },
         {
           "id": "php-l4-ini-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -6512,7 +6512,7 @@
         },
         {
           "id": "php-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -6734,7 +6734,7 @@
         },
         {
           "id": "php-l4-ini-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -6824,7 +6824,7 @@
         },
         {
           "id": "php-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -7046,7 +7046,7 @@
         },
         {
           "id": "php-l4-ini-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": true,
@@ -7136,7 +7136,7 @@
         },
         {
           "id": "php-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": true,
@@ -11898,13 +11898,13 @@
         },
         {
           "id": "zig-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
           "located": false,
           "file_only": false,
-          "name_only": false
+          "name_only": true
         },
         {
           "id": "zig-l3-wrapper",
@@ -12180,13 +12180,13 @@
         },
         {
           "id": "zig-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
           "located": false,
           "file_only": false,
-          "name_only": false
+          "name_only": true
         },
         {
           "id": "zig-l3-wrapper",
@@ -12462,7 +12462,7 @@
         },
         {
           "id": "zig-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -12744,7 +12744,7 @@
         },
         {
           "id": "zig-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -13026,7 +13026,7 @@
         },
         {
           "id": "zig-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -13308,7 +13308,7 @@
         },
         {
           "id": "zig-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -13590,7 +13590,7 @@
         },
         {
           "id": "zig-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": true,
@@ -13722,13 +13722,13 @@
         },
         {
           "id": "c2-l4-conf-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
           "located": false,
           "file_only": false,
-          "name_only": false
+          "name_only": true
         },
         {
           "id": "c2-l4-conf-cipher",
@@ -13994,7 +13994,7 @@
         },
         {
           "id": "c2-l4-conf-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -14266,7 +14266,7 @@
         },
         {
           "id": "c2-l4-conf-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -14538,7 +14538,7 @@
         },
         {
           "id": "c2-l4-conf-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -14810,7 +14810,7 @@
         },
         {
           "id": "c2-l4-conf-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -15082,7 +15082,7 @@
         },
         {
           "id": "c2-l4-conf-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -15354,7 +15354,7 @@
         },
         {
           "id": "c2-l4-conf-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -15626,7 +15626,7 @@
         },
         {
           "id": "c2-l4-conf-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": true,
@@ -27454,13 +27454,13 @@
       "assets": [
         {
           "id": "py2-l4-yaml-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
           "located": false,
           "file_only": false,
-          "name_only": false
+          "name_only": true
         },
         {
           "id": "py2-l4-yaml-cipher",
@@ -27614,13 +27614,13 @@
         },
         {
           "id": "py2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
           "located": false,
           "file_only": false,
-          "name_only": false
+          "name_only": true
         },
         {
           "id": "py2-l2-entryhash",
@@ -27756,13 +27756,13 @@
       "assets": [
         {
           "id": "py2-l4-yaml-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
           "located": false,
           "file_only": false,
-          "name_only": false
+          "name_only": true
         },
         {
           "id": "py2-l4-yaml-cipher",
@@ -27916,13 +27916,13 @@
         },
         {
           "id": "py2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
           "located": false,
           "file_only": false,
-          "name_only": false
+          "name_only": true
         },
         {
           "id": "py2-l2-entryhash",
@@ -28058,7 +28058,7 @@
       "assets": [
         {
           "id": "py2-l4-yaml-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -28218,7 +28218,7 @@
         },
         {
           "id": "py2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -28360,7 +28360,7 @@
       "assets": [
         {
           "id": "py2-l4-yaml-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -28520,7 +28520,7 @@
         },
         {
           "id": "py2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -28662,7 +28662,7 @@
       "assets": [
         {
           "id": "py2-l4-yaml-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -28822,7 +28822,7 @@
         },
         {
           "id": "py2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -28964,7 +28964,7 @@
       "assets": [
         {
           "id": "py2-l4-yaml-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -29124,7 +29124,7 @@
         },
         {
           "id": "py2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -29266,7 +29266,7 @@
       "assets": [
         {
           "id": "py2-l4-yaml-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -29426,7 +29426,7 @@
         },
         {
           "id": "py2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -29568,7 +29568,7 @@
       "assets": [
         {
           "id": "py2-l4-yaml-kex",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 4,
           "cyclonedx_asset_type": "algorithm",
           "detected": true,
@@ -29728,7 +29728,7 @@
         },
         {
           "id": "py2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": true,
@@ -35834,13 +35834,13 @@
         },
         {
           "id": "go2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
           "located": false,
           "file_only": false,
-          "name_only": false
+          "name_only": true
         },
         {
           "id": "go2-l6-sheet-key",
@@ -36146,13 +36146,13 @@
         },
         {
           "id": "go2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
           "located": false,
           "file_only": false,
-          "name_only": false
+          "name_only": true
         },
         {
           "id": "go2-l6-sheet-key",
@@ -36458,7 +36458,7 @@
         },
         {
           "id": "go2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -36770,7 +36770,7 @@
         },
         {
           "id": "go2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -37082,7 +37082,7 @@
         },
         {
           "id": "go2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -37394,7 +37394,7 @@
         },
         {
           "id": "go2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": false,
@@ -37706,7 +37706,7 @@
         },
         {
           "id": "go2-l1-x25519",
-          "algorithm": "X25519",
+          "algorithm": "ECDH-X25519",
           "layer": 1,
           "cyclonedx_asset_type": "algorithm",
           "detected": true,

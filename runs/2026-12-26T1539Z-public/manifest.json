@@ -91,6 +91,13 @@
       }
     ]
   },
+  "schemas": {
+    "cryptography-defs.schema.json": {
+      "source": "https://github.com/CycloneDX/specification/blob/1.7.2/schema/cryptography-defs.schema.json",
+      "version": "1.7.2",
+      "sha256": "027b059a729a06d591bac79a584ef04f83fc32d91a826fdba6ad3c98a10e5b44"
+    }
+  },
   "tools": {
     "cdxgen": {
       "version": "cdxgen 12.8.2",
