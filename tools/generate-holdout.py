@@ -70,9 +70,9 @@ HEADER_COMMENT = {
 
 def comment_prefix(path: Path) -> str | None:
     suffix = path.suffix.lower()
-    if suffix in {".go", ".java", ".js", ".ts", ".rs", ".c", ".h"}:
+    if suffix in {".go", ".java", ".js", ".ts", ".rs", ".c", ".h", ".cpp", ".hpp", ".cs", ".kt", ".kts", ".php", ".zig"}:
         return "//"
-    if suffix in {".py", ".yaml", ".yml", ".conf", ".toml", ".properties", ".cfg", ".options"}:
+    if suffix in {".py", ".rb", ".yaml", ".yml", ".conf", ".toml", ".properties", ".cfg", ".options"}:
         return "#"
     return None
 
@@ -98,7 +98,7 @@ def apply_shift(text: str, path: Path, enabled: bool) -> str:
     lines = text.split("\n")
     # Keep a shebang, package declaration or license header first.
     insert_at = 0
-    if lines and lines[0].startswith("#!"):
+    if lines and lines[0].startswith(("#!", "<?php")):
         insert_at = 1
     header = HEADER_COMMENT[prefix]
     return "\n".join(lines[:insert_at] + header + lines[insert_at:])

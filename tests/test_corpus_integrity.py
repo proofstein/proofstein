@@ -31,14 +31,16 @@ API_HINTS = {
     "AES": ("aes", "aead", "aesgcm", "gcm", "cipher"),
     "RSA": ("rsa",),
     "ECDSA": ("ecdsa", "ec", "secp", "prime256", "p256", "elliptic", "sec1"),
-    "ED25519": ("ed25519", "eddsa"),
+    "ED25519": ("ed25519", "eddsa", "nacl.signing", "rbnacl::signingkey", "sodium_crypto_sign"),
     "SHA256": ("sha256", "sha_256", "sha-256", "digest", "sum256", "messagedigest"),
     "MLKEM": ("mlkem", "ml_kem", "ml-kem", "kyber", "fips203", "encaps", "decaps"),
     "TLS": ("tls", "ssl"),
-    "X25519": ("x25519", "curve25519"),
-    "CHACHA20": ("chacha", "poly1305"),
+    "X25519": ("x25519", "curve25519", "nacl.public"),
+    "CHACHA20": ("chacha", "poly1305", "nacl.secret.aead"),
     "SALSA20": ("salsa", "nacl", "sodium"),
     "MGF1": ("mgf1",),
+    "ARGON2": ("argon2", "sodium_crypto_pwhash"),
+    "BCRYPT": ("bcrypt", "crypt_rn"),
 }
 
 

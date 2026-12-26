@@ -46,11 +46,33 @@ _XML = ("<!--", "-->")
 
 # A suffix may permit more than one comment syntax; each is tried in order.
 _COMMENT_STYLES: list[tuple[tuple[str, ...], tuple[tuple[str, str], ...]]] = [
-    ((".c", ".h", ".java", ".rs", ".go", ".js", ".ts", ".mjs", ".cjs"), (_LINE, _BLOCK)),
+    (
+        (
+            ".c",
+            ".h",
+            ".java",
+            ".rs",
+            ".go",
+            ".js",
+            ".ts",
+            ".mjs",
+            ".cjs",
+            ".cpp",
+            ".hpp",
+            ".cs",
+            ".kt",
+            ".kts",
+            ".php",
+            ".zig",
+            ".zon",
+        ),
+        (_LINE, _BLOCK),
+    ),
     ((".mod", ".json"), (_LINE,)),
     (
         (
             ".py",
+            ".rb",
             ".yaml",
             ".yml",
             ".conf",
@@ -66,7 +88,7 @@ _COMMENT_STYLES: list[tuple[tuple[str, ...], tuple[tuple[str, str], ...]]] = [
         ),
         (_HASH,),
     ),
-    ((".xml", ".pom", ".html"), (_XML,)),
+    ((".xml", ".pom", ".html", ".csproj", ".props"), (_XML,)),
 ]
 
 # Files that carry no extension but still need a comment style.

@@ -78,6 +78,23 @@ ensure_wolfssl() {
     ) || { echo "wolfSSL build failed" >&2; return 1; }
 }
 
+# deskvault's operator password hash is Openwall's crypt_blowfish, built from its
+# pinned source release.
+CRYPT_BLOWFISH_VERSION="1.3"
+CRYPT_BLOWFISH_SHA256="83fa01fca6996fe8d882b7f8e9ba0305a5664936100b01481ea3c6a8ce8d72fd"
+CRYPT_BLOWFISH_SRC="${BUILD_ROOT}/crypt_blowfish-${CRYPT_BLOWFISH_VERSION}"
+
+ensure_crypt_blowfish() {
+    [[ -e "${CRYPT_BLOWFISH_SRC}/ow-crypt.h" ]] && return 0
+
+    local tarball="${BUILD_ROOT}/crypt_blowfish-${CRYPT_BLOWFISH_VERSION}.tar.gz"
+    local url="https://www.openwall.com/crypt/crypt_blowfish-${CRYPT_BLOWFISH_VERSION}.tar.gz"
+
+    curl -fsSL "${url}" -o "${tarball}" || { echo "crypt_blowfish download failed: ${url}" >&2; return 1; }
+    echo "${CRYPT_BLOWFISH_SHA256}  ${tarball}" | sha256sum -c - || return 1
+    tar -xzf "${tarball}" -C "${BUILD_ROOT}"
+}
+
 MVN_FLAGS=(-B -q "-Dmaven.repo.local=${BUILD_ROOT}/m2")
 export NPM_CONFIG_CACHE="${BUILD_ROOT}/npm-cache"
 
@@ -93,19 +110,31 @@ fi
 
 build_go() { go build ./... && go vet ./...; }
 build_c() {
-    ensure_wolfssl || return 1
-    export CPPFLAGS="-I${WOLFSSL_PREFIX}/include ${CPPFLAGS:-}"
-    export LDFLAGS="-L${WOLFSSL_PREFIX}/lib ${LDFLAGS:-}"
-    export LD_LIBRARY_PATH="${WOLFSSL_PREFIX}/lib:${LD_LIBRARY_PATH:-}"
+    if grep -q wolfssl Makefile; then
+        ensure_wolfssl || return 1
+        export CPPFLAGS="-I${WOLFSSL_PREFIX}/include ${CPPFLAGS:-}"
+        export LDFLAGS="-L${WOLFSSL_PREFIX}/lib ${LDFLAGS:-}"
+        export LD_LIBRARY_PATH="${WOLFSSL_PREFIX}/lib:${LD_LIBRARY_PATH:-}"
+    fi
+    if grep -q CRYPT_BLOWFISH_SRC Makefile; then
+        ensure_crypt_blowfish || return 1
+        export CRYPT_BLOWFISH_SRC
+    fi
     make clean >/dev/null 2>&1
-    make && make check && make windows-check
+    make && make check || return 1
+    if grep -q '^windows-check:' Makefile; then make windows-check; fi
+}
+build_cpp() {
+    make clean >/dev/null 2>&1
+    make && make check
 }
 build_rust() { cargo build --locked && cargo run --locked --quiet; }
 build_java() { mvn "${MVN_FLAGS[@]}" package && mvn "${MVN_FLAGS[@]}" exec:java; }
 build_javascript() {
+    if grep -q '"node": ">=24' package.json; then export PATH="${NODE24_HOME:-/opt/node24}/bin:${PATH}"; fi
     if [[ -f package-lock.json ]]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi \
         && npm run build \
-        && node dist/index.js --config "$(ls config/*.yaml | head -1)"
+        && node "$(ls dist/index.js src/index.js 2>/dev/null | head -1)" --config "$(ls config/*.yaml | head -1)"
 }
 build_python() {
     local venv="${BUILD_ROOT}/venvs/$(basename "${PWD}")"
@@ -117,6 +146,41 @@ build_python() {
     "${venv}/bin/pip" install -q --disable-pip-version-check -r requirements.txt \
         && "${venv}/bin/pip" install -q --disable-pip-version-check -e . \
         && "${venv}/bin/python" -m "${package}.daemon" --config "$(ls config/*.yaml | head -1)"
+}
+
+# The projects below are built in a copy under the build root, so their build
+# directories never land in the corpus.
+stage() {
+    local copy="${BUILD_ROOT}/stage/$(basename "${GT_DIR}")/$(basename "${PWD}")"
+    rm -rf "${copy}"
+    mkdir -p "${copy}"
+    cp -a . "${copy}/" && cd "${copy}"
+}
+build_kotlin() {
+    export GRADLE_USER_HOME="${BUILD_ROOT}/gradle-home"
+    stage && gradle --no-daemon --console=plain -q build run --args="$(ls config/*.properties | head -1)"
+}
+build_csharp() {
+    export NUGET_PACKAGES="${BUILD_ROOT}/nuget"
+    stage && dotnet restore --locked-mode \
+        && dotnet build --no-restore -c Release -warnaserror \
+        && dotnet run --no-build -c Release -- --config "$(ls config/*.json | head -1)"
+}
+build_ruby() {
+    export BUNDLE_PATH="${BUILD_ROOT}/bundle" BUNDLE_FROZEN=true
+    stage && bundle install --quiet \
+        && bundle exec ruby "$(ls bin/* | head -1)" --config "$(ls config/*.yml | head -1)"
+}
+build_php() {
+    export COMPOSER_HOME="${BUILD_ROOT}/composer"
+    stage && composer validate --strict --no-check-publish --quiet \
+        && composer install --no-interaction --no-progress --quiet \
+        && find bin src -type f -print0 | xargs -0 -n1 php -l >/dev/null \
+        && php "$(ls bin/* | head -1)" --config="$(ls config/*.ini | head -1)"
+}
+build_zig() {
+    export ZIG_GLOBAL_CACHE_DIR="${BUILD_ROOT}/zig-cache"
+    stage && zig build && zig build run -- "$(ls config/*.conf | head -1)"
 }
 
 echo "build root: ${BUILD_ROOT}"

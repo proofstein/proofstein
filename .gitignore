@@ -13,6 +13,9 @@ corpus/**/*.class
 corpus/c/tinyattest/tinyattest
 corpus/c/tinyattest/tinyattest-cng.dll
 corpus/go/beacon-relay/beacon-relay
+corpus/c/meterseal/meterseal
+corpus/c/deskvault/deskvault.exe
+corpus/cpp/courierd/courierd
 
 # Python
 __pycache__/
