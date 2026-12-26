@@ -104,24 +104,24 @@
       "note": "minimum TLS version for the intake listener"
     },
     {
-      "id": "py2-dep-pycryptodome",
+      "id": "py2-dep-cryptography",
       "file": "pyproject.toml",
       "line": 14,
-      "algorithm": "pycryptodome",
+      "algorithm": "cryptography",
       "layer": 5,
       "layer_name": "declared dependency, not called",
       "cyclonedx_asset_type": "algorithm",
-      "note": "declared crypto dependency (provides AES, RSA, DSA); never imported by the daemon"
+      "note": "declared crypto dependency (provides AES, RSA, ECDSA, ChaCha20-Poly1305); never imported by the daemon"
     },
     {
-      "id": "py2-dep-pycryptodome-req",
+      "id": "py2-dep-cryptography-req",
       "file": "requirements.txt",
       "line": 3,
-      "algorithm": "pycryptodome",
+      "algorithm": "cryptography",
       "layer": 5,
       "layer_name": "declared dependency, not called",
       "cyclonedx_asset_type": "algorithm",
-      "note": "declared crypto dependency (provides AES, RSA, DSA); never imported by the daemon"
+      "note": "declared crypto dependency (provides AES, RSA, ECDSA, ChaCha20-Poly1305); never imported by the daemon"
     },
     {
       "id": "py2-l6-intake-cert",
@@ -239,7 +239,7 @@
       "id": "py2-l1-blake2b",
       "file": "src/mailslot/ledger.py",
       "line": 26,
-      "algorithm": "BLAKE2b",
+      "algorithm": "BLAKE2b (BLAKE2)",
       "layer": 1,
       "layer_name": "direct crypto API call site",
       "cyclonedx_asset_type": "algorithm",

@@ -23,4 +23,4 @@ def page_checksum(page: bytes) -> str:
 
 def shelf_mark(slip: bytes, desk: bytes) -> str:
     """Return the short mark that files a slip under one desk."""
-    return nacl.hash.blake2b(slip, digest_size=16, person=desk[:16]).decode()  #@PS py2-l1-blake2b|BLAKE2b|1|algorithm|shelf mark, personalised per desk
+    return nacl.hash.blake2b(slip, digest_size=16, person=desk[:16]).decode()  #@PS py2-l1-blake2b|BLAKE2b (BLAKE2)|1|algorithm|shelf mark, personalised per desk

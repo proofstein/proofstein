@@ -71,7 +71,7 @@ SPELLINGS = [
         (r"pbkdf2", "PBKDF2"),
         (r"HMAC", "HMAC"),
         (r"HKDF", "HKDF"),
-        (r"blake2b", "BLAKE2b"),
+        (r"blake2b", "BLAKE2b (BLAKE2)"),
         (r"ffdhe(\d+)", r"ffdhe\1"),
         (r"TLSv?1[._](2|3)", r"TLSv1.\1"),
         (r"\bDHE", "DHE"),
