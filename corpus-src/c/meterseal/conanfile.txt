@@ -1,0 +1,9 @@
+[requires]
+mbedtls/3.6.8
+# Evaluated for the next radio module, which brings its own TLS stack. Nothing
+# in this tree links against it.
+wolfssl/5.9.4 #@PS c2-dep-wolfssl|wolfssl|5|algorithm|declared crypto dependency (provides TLS, ECC and post-quantum algorithms); nothing in the tree links against it
+
+[generators]
+CMakeDeps
+CMakeToolchain

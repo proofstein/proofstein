@@ -1,0 +1,61 @@
+{
+  "description": "Smart meter sealing layer: seals reading frames, signs the daily total, verifies hash-based firmware signatures.",
+  "build": [
+    "make",
+    "make check"
+  ],
+  "toolchain": {
+    "cc": "any C11 compiler",
+    "mbedtls": ">=3.6,<4",
+    "notes": "Mbed TLS 3.6 with its default configuration. It verifies LMS signatures and offers no ML-KEM or ML-DSA. make check runs one meter cycle on the build host."
+  },
+  "file_assets": [
+    {
+      "id": "c2-l6-totals-key",
+      "path": "keys/totals-key.pem",
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "SEC1 EC private key for daily totals, throwaway test material"
+    },
+    {
+      "id": "c2-l6-commissioning-key",
+      "path": "keys/commissioning-key.pem",
+      "algorithm": "RSA-2048",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "RSA private key for the commissioning tool, throwaway test material"
+    },
+    {
+      "id": "c2-l6-commissioning-cert",
+      "path": "keys/commissioning-cert.pem",
+      "algorithm": "RSA-2048",
+      "layer": 6,
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the commissioning tool, throwaway test material"
+    }
+  ],
+  "holdout": {
+    "variant_name": "gridcell",
+    "seed": 29,
+    "rename_symbols": {
+      "ms_seal_frame": "gc_wrap_packet",
+      "ms_link_send": "gc_route_send",
+      "ms_link": "gc_route",
+      "links": "route_table",
+      "ms_rom_hash": "gc_boot_hash",
+      "ms_image_digest": "gc_image_sum",
+      "ms_bus_tag": "gc_wire_tag",
+      "ms_firmware_check": "gc_release_check",
+      "ms_pairing_pin": "gc_join_pin",
+      "ms_pairing_secret": "gc_join_secret",
+      "radio-mesh": "radio-star",
+      "ms_identity_generate": "gc_identity_make"
+    },
+    "rename_files": {
+      "src/seal.c": "src/packet.c",
+      "src/links.c": "src/routes.c"
+    },
+    "substitutions": []
+  }
+}

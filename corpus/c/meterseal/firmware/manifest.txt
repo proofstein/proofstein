@@ -1,0 +1,4 @@
+image: meter-3.1.0.bin
+board: ms-rev-d
+size: 90112
+rollback: 14

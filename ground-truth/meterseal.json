@@ -1,0 +1,248 @@
+{
+  "project": "meterseal",
+  "language": "c",
+  "corpus_path": "corpus/c/meterseal",
+  "build": [
+    "make",
+    "make check"
+  ],
+  "description": "Smart meter sealing layer: seals reading frames, signs the daily total, verifies hash-based firmware signatures.",
+  "toolchain": {
+    "cc": "any C11 compiler",
+    "mbedtls": ">=3.6,<4",
+    "notes": "Mbed TLS 3.6 with its default configuration. It verifies LMS signatures and offers no ML-KEM or ML-DSA. make check runs one meter cycle on the build host."
+  },
+  "layer_counts": {
+    "1": 9,
+    "2": 1,
+    "3": 1,
+    "4": 6,
+    "5": 1,
+    "6": 3
+  },
+  "asset_count": 21,
+  "assets": [
+    {
+      "id": "c2-dep-wolfssl",
+      "file": "conanfile.txt",
+      "line": 5,
+      "algorithm": "wolfssl",
+      "layer": 5,
+      "layer_name": "declared dependency, not called",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "declared crypto dependency (provides TLS, ECC and post-quantum algorithms); nothing in the tree links against it"
+    },
+    {
+      "id": "c2-l4-conf-cipher",
+      "file": "etc/meterseal.conf",
+      "line": 9,
+      "algorithm": "AES-128-CCM",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "reading frame AEAD selected by config"
+    },
+    {
+      "id": "c2-l4-conf-sig",
+      "file": "etc/meterseal.conf",
+      "line": 10,
+      "algorithm": "ECDSA-P256",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "daily total signature selected by config"
+    },
+    {
+      "id": "c2-l4-conf-kex",
+      "file": "etc/meterseal.conf",
+      "line": 11,
+      "algorithm": "X25519",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "link key agreement selected by config"
+    },
+    {
+      "id": "c2-l4-conf-digest",
+      "file": "etc/meterseal.conf",
+      "line": 12,
+      "algorithm": "SHA-256",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "firmware image digest selected by config"
+    },
+    {
+      "id": "c2-l4-conf-manifest",
+      "file": "etc/meterseal.conf",
+      "line": 13,
+      "algorithm": "LMS",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "firmware manifest signature parameter set selected by config"
+    },
+    {
+      "id": "c2-l4-conf-tls",
+      "file": "etc/meterseal.conf",
+      "line": 14,
+      "algorithm": "TLSv1.3",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "protocol",
+      "note": "cellular backhaul TLS version selected by config"
+    },
+    {
+      "id": "c2-l6-commissioning-cert",
+      "file": "keys/commissioning-cert.pem",
+      "line": 1,
+      "algorithm": "RSA-2048",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the commissioning tool, throwaway test material"
+    },
+    {
+      "id": "c2-l6-commissioning-key",
+      "file": "keys/commissioning-key.pem",
+      "line": 1,
+      "algorithm": "RSA-2048",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "RSA private key for the commissioning tool, throwaway test material"
+    },
+    {
+      "id": "c2-l6-totals-key",
+      "file": "keys/totals-key.pem",
+      "line": 1,
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "SEC1 EC private key for daily totals, throwaway test material"
+    },
+    {
+      "id": "c2-l1-x25519",
+      "file": "src/agree.c",
+      "line": 22,
+      "algorithm": "X25519",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "link key agreement with the concentrator"
+    },
+    {
+      "id": "c2-l1-hkdf",
+      "file": "src/agree.c",
+      "line": 40,
+      "algorithm": "HKDF-SHA-256",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "link key derivation"
+    },
+    {
+      "id": "c2-l1-tls-suite",
+      "file": "src/backhaul.c",
+      "line": 13,
+      "algorithm": "ChaCha20-Poly1305",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "TLS 1.3 cipher suite of the cellular backhaul"
+    },
+    {
+      "id": "c2-l2-sha256",
+      "file": "src/digest.c",
+      "line": 19,
+      "algorithm": "SHA-256",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/digest.c",
+          "line": 12
+        }
+      ],
+      "note": "aliased API: mbedtls_sha256 reached through the ms_rom_hash macro"
+    },
+    {
+      "id": "c2-l1-lms",
+      "file": "src/firmware.c",
+      "line": 24,
+      "algorithm": "LMS",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "firmware manifest signature, LMS_SHA256_M32_H10 through mbedtls_lms_verify"
+    },
+    {
+      "id": "c2-l1-ecdsa",
+      "file": "src/identity.c",
+      "line": 27,
+      "algorithm": "ECDSA-P256",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "daily total signing key"
+    },
+    {
+      "id": "c2-l1-rsa",
+      "file": "src/identity.c",
+      "line": 30,
+      "algorithm": "RSA-2048",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "commissioning tool key"
+    },
+    {
+      "id": "c2-l3-wrapper",
+      "file": "src/links.c",
+      "line": 27,
+      "algorithm": "AES-128-CCM",
+      "layer": 3,
+      "layer_name": "wrapper function",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/links.c",
+          "line": 13
+        }
+      ],
+      "note": "AEAD reached only through the link table; it is built in src/seal.c"
+    },
+    {
+      "id": "c2-l1-rand",
+      "file": "src/pairing.c",
+      "line": 17,
+      "algorithm": "rand PRNG",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "pairing PIN drawn from rand() seeded with the time, a predictable generator"
+    },
+    {
+      "id": "c2-l1-aesccm",
+      "file": "src/seal.c",
+      "line": 30,
+      "algorithm": "AES-128-CCM",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "reading frame AEAD through PSA psa_aead_encrypt"
+    },
+    {
+      "id": "c2-l1-cmac",
+      "file": "src/tag.c",
+      "line": 15,
+      "algorithm": "AES-128-CMAC",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "wired bus frame tag through mbedtls_cipher_cmac"
+    }
+  ]
+}

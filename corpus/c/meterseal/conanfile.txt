@@ -1,0 +1,9 @@
+[requires]
+mbedtls/3.6.8
+# Evaluated for the next radio module, which brings its own TLS stack. Nothing
+# in this tree links against it.
+wolfssl/5.9.4
+
+[generators]
+CMakeDeps
+CMakeToolchain
