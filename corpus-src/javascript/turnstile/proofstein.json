@@ -1,0 +1,67 @@
+{
+  "description": "Turnstile service: seals admission journals, signs tickets and attendance records, agrees a post-quantum key with the league office.",
+  "build": [
+    "npm ci",
+    "npm run build"
+  ],
+  "toolchain": {
+    "node": ">=24.7",
+    "terser": "5.51.4",
+    "notes": "ML-KEM and ML-DSA come from node:crypto and Web Crypto, which have them from Node 24.7. src/stub.min.js is src/stub.js minified by the pinned terser; npm run build checks that both behave the same."
+  },
+  "file_assets": [
+    {
+      "id": "js2-l6-ticket-key",
+      "path": "keys/ticket-key.pem",
+      "algorithm": "Ed25519",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 Ed25519 ticket signing key, throwaway test material"
+    },
+    {
+      "id": "js2-l6-office-key",
+      "path": "keys/office-key.pem",
+      "algorithm": "ECDSA-P384",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 P-384 private key for the club office link, throwaway test material"
+    },
+    {
+      "id": "js2-l6-office-cert",
+      "path": "keys/office-cert.pem",
+      "algorithm": "ECDSA-P384",
+      "layer": 6,
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the club office link, throwaway test material"
+    }
+  ],
+  "holdout": {
+    "variant_name": "boarding-gate",
+    "seed": 41,
+    "rename_symbols": {
+      "SealedJournal": "WrappedLog",
+      "openJournal": "resolveLog",
+      "JOURNALS": "LOG_TABLE",
+      "newSealer": "buildWrapper",
+      "sealed-memory": "wrapped-memory",
+      "digestOf": "nameHash",
+      "openStream": "startWrap",
+      "stampStub": "markCoupon",
+      "verifyStub": "checkCoupon",
+      "stubText": "couponText",
+      "enrolSteward": "enrolAgent",
+      "reentryCode": "returnCode",
+      "laneToken": "deskToken",
+      "signTicket": "signPass"
+    },
+    "rename_files": {},
+    "substitutions": [
+      {
+        "from": "ML-KEM-768",
+        "to": "ML-KEM-1024",
+        "from_algorithm": "ML-KEM-768",
+        "to_algorithm": "ML-KEM-1024"
+      }
+    ]
+  }
+}

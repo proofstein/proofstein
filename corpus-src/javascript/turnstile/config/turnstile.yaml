@@ -1,0 +1,21 @@
+# Settings for one stand's turnstiles.
+#
+# The crypto block decides what the service builds at startup. No algorithm is
+# hard-coded in the entry point.
+
+turnstile:
+  stand: "north"
+  listen: "127.0.0.1:8620"
+  journal: "sealed-memory"
+
+crypto:
+  journal_cipher: "AES-256-GCM" #@PS js2-l4-yaml-cipher|AES-256-GCM|4|algorithm|admission journal AEAD selected by config
+  ticket_signature: "Ed25519" #@PS js2-l4-yaml-sig|Ed25519|4|algorithm|ticket signature selected by config
+  attendance_signature: "ML-DSA-65" #@PS js2-l4-yaml-attendance|ML-DSA-65|4|algorithm|attendance record signature selected by config
+  league_key_agreement: "ML-KEM-768" #@PS js2-l4-yaml-kem|ML-KEM-768|4|algorithm|league office key agreement selected by config
+  steward_pin_hash: "scrypt" #@PS js2-l4-yaml-pin|scrypt|4|algorithm|steward PIN hash selected by config
+  key_file: "keys/ticket-key.pem"
+
+journal:
+  reference_hash: "SHA-512" #@PS js2-l4-yaml-hash|SHA-512|4|algorithm|journal reference hash selected by config
+  retain_days: 90

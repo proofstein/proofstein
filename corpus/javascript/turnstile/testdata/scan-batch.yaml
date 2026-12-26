@@ -1,0 +1,15 @@
+# One batch from the handheld scanners of the previous season.
+#
+# This file carries no ground-truth entry. It is a negative case, and what it
+# tests is stated in METHODOLOGY.md, section 4. The digests are values the
+# scanners wrote; the import copies them as text.
+
+batch: "2025-11-22-north"
+scans:
+  - seat: "C-114"
+    image: "c114.jpg"
+    md5: "9e107d9d372bb6826bd81d3542a419d6"
+  - seat: "C-115"
+    image: "c115.jpg"
+    md5: "e4d909c290d0fb1ca068ffaddf22cbd0"
+layout: "md5:d41d8cd98f00b204e9800998ecf8427e"

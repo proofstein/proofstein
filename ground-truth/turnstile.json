@@ -1,0 +1,300 @@
+{
+  "project": "turnstile",
+  "language": "javascript",
+  "corpus_path": "corpus/javascript/turnstile",
+  "build": [
+    "npm ci",
+    "npm run build"
+  ],
+  "description": "Turnstile service: seals admission journals, signs tickets and attendance records, agrees a post-quantum key with the league office.",
+  "toolchain": {
+    "node": ">=24.7",
+    "terser": "5.51.4",
+    "notes": "ML-KEM and ML-DSA come from node:crypto and Web Crypto, which have them from Node 24.7. src/stub.min.js is src/stub.js minified by the pinned terser; npm run build checks that both behave the same."
+  },
+  "layer_counts": {
+    "1": 10,
+    "2": 2,
+    "3": 1,
+    "4": 8,
+    "5": 1,
+    "6": 3
+  },
+  "asset_count": 25,
+  "assets": [
+    {
+      "id": "js2-l4-yaml-cipher",
+      "file": "config/turnstile.yaml",
+      "line": 12,
+      "algorithm": "AES-256-GCM",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "admission journal AEAD selected by config"
+    },
+    {
+      "id": "js2-l4-yaml-sig",
+      "file": "config/turnstile.yaml",
+      "line": 13,
+      "algorithm": "Ed25519",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "ticket signature selected by config"
+    },
+    {
+      "id": "js2-l4-yaml-attendance",
+      "file": "config/turnstile.yaml",
+      "line": 14,
+      "algorithm": "ML-DSA-65",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "attendance record signature selected by config"
+    },
+    {
+      "id": "js2-l4-yaml-kem",
+      "file": "config/turnstile.yaml",
+      "line": 15,
+      "algorithm": "ML-KEM-768",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "league office key agreement selected by config"
+    },
+    {
+      "id": "js2-l4-yaml-pin",
+      "file": "config/turnstile.yaml",
+      "line": 16,
+      "algorithm": "scrypt",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "steward PIN hash selected by config"
+    },
+    {
+      "id": "js2-l4-yaml-hash",
+      "file": "config/turnstile.yaml",
+      "line": 20,
+      "algorithm": "SHA-512",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "journal reference hash selected by config"
+    },
+    {
+      "id": "js2-l4-nginx-proto",
+      "file": "deploy/nginx.conf",
+      "line": 22,
+      "algorithm": "TLSv1.3",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "protocol",
+      "note": "edge TLS version"
+    },
+    {
+      "id": "js2-l4-nginx-curves",
+      "file": "deploy/nginx.conf",
+      "line": 23,
+      "algorithm": "X25519MLKEM768",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "edge key exchange groups, hybrid first"
+    },
+    {
+      "id": "js2-l6-office-cert",
+      "file": "keys/office-cert.pem",
+      "line": 1,
+      "algorithm": "ECDSA-P384",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the club office link, throwaway test material"
+    },
+    {
+      "id": "js2-l6-office-key",
+      "file": "keys/office-key.pem",
+      "line": 1,
+      "algorithm": "ECDSA-P384",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 P-384 private key for the club office link, throwaway test material"
+    },
+    {
+      "id": "js2-l6-ticket-key",
+      "file": "keys/ticket-key.pem",
+      "line": 1,
+      "algorithm": "Ed25519",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 Ed25519 ticket signing key, throwaway test material"
+    },
+    {
+      "id": "js2-dep-tweetnacl",
+      "file": "package.json",
+      "line": 16,
+      "algorithm": "tweetnacl",
+      "layer": 5,
+      "layer_name": "declared dependency, not called",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "declared crypto dependency (provides XSalsa20-Poly1305, Ed25519); kept for the 1.x lane firmware, never imported"
+    },
+    {
+      "id": "js2-l1-mldsa",
+      "file": "src/attest.js",
+      "line": 12,
+      "algorithm": "ML-DSA-65",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "attendance record signing key, through node:crypto"
+    },
+    {
+      "id": "js2-l1-mathrandom",
+      "file": "src/code.js",
+      "line": 9,
+      "algorithm": "Math.random PRNG",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "re-entry code drawn from Math.random, a predictable generator"
+    },
+    {
+      "id": "js2-l1-ed25519",
+      "file": "src/keys.js",
+      "line": 16,
+      "algorithm": "Ed25519",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "ticket signing key, through Web Crypto"
+    },
+    {
+      "id": "js2-l1-ecdsa",
+      "file": "src/keys.js",
+      "line": 17,
+      "algorithm": "ECDSA-P384",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "club office identity key, through Web Crypto"
+    },
+    {
+      "id": "js2-l1-rsapss",
+      "file": "src/keys.js",
+      "line": 19,
+      "algorithm": "RSA-PSS-3072",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "payment terminal settlement key, through Web Crypto"
+    },
+    {
+      "id": "js2-l3-wrapper",
+      "file": "src/lane.js",
+      "line": 20,
+      "algorithm": "AES-256-GCM",
+      "layer": 3,
+      "layer_name": "wrapper function",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/lane.js",
+          "line": 43
+        }
+      ],
+      "note": "AEAD reached only through the journal table; its helper is in src/sealing.js"
+    },
+    {
+      "id": "js2-l2-sha512",
+      "file": "src/reference.js",
+      "line": 16,
+      "algorithm": "SHA-512",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/reference.js",
+          "line": 10
+        }
+      ],
+      "note": "aliased import: createHash imported as digestOf"
+    },
+    {
+      "id": "js2-l2-chacha",
+      "file": "src/reference.js",
+      "line": 22,
+      "algorithm": "ChaCha20-Poly1305",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/reference.js",
+          "line": 9
+        }
+      ],
+      "note": "aliased import: createCipheriv imported as openStream"
+    },
+    {
+      "id": "js2-l1-aesgcm",
+      "file": "src/sealing.js",
+      "line": 14,
+      "algorithm": "AES-256-GCM",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "admission record AEAD, through Web Crypto"
+    },
+    {
+      "id": "js2-l1-scrypt",
+      "file": "src/staff.js",
+      "line": 12,
+      "algorithm": "scrypt",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "steward PIN hash"
+    },
+    {
+      "id": "js2-l1-hmac",
+      "file": "src/stub.js",
+      "line": 18,
+      "algorithm": "HMAC-SHA-256",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/stub.min.js",
+          "line": 1
+        }
+      ],
+      "note": "ticket stub stamp; src/stub.min.js is the minified copy of this file"
+    },
+    {
+      "id": "js2-l1-mlkem",
+      "file": "src/uplink.js",
+      "line": 14,
+      "algorithm": "ML-KEM-768",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "post-quantum half of the league office link, through Web Crypto"
+    },
+    {
+      "id": "js2-l1-x25519",
+      "file": "src/uplink.js",
+      "line": 15,
+      "algorithm": "X25519",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "classical half of the league office link, through Web Crypto"
+    }
+  ]
+}

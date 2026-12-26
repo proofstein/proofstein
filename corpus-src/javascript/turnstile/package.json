@@ -1,0 +1,23 @@
+{
+  "name": "turnstile",
+  "version": "2.3.0",
+  "description": "Admits ticket holders and keeps a sealed journal per lane",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "minify": "terser src/stub.js --module --compress --mangle --output src/stub.min.js",
+    "build": "node scripts/check.js",
+    "start": "node src/index.js --config config/turnstile.yaml"
+  },
+  "dependencies": {
+    "tweetnacl": "1.0.3" //@PS js2-dep-tweetnacl|tweetnacl|5|algorithm|declared crypto dependency (provides XSalsa20-Poly1305, Ed25519); kept for the 1.x lane firmware, never imported
+  },
+  "devDependencies": {
+    "terser": "5.51.4"
+  },
+  "license": "Apache-2.0",
+  "private": true
+}
