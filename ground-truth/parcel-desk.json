@@ -1,0 +1,294 @@
+{
+  "project": "parcel-desk",
+  "language": "php",
+  "corpus_path": "corpus/php/parcel-desk",
+  "build": [
+    "composer install",
+    "php bin/parcel-desk --config=config/parcel-desk.ini"
+  ],
+  "description": "Parcel desk: seals parcel records, signs handover slips, agrees a key with each courier.",
+  "toolchain": {
+    "php": ">=8.4, with ext-openssl and ext-sodium",
+    "composer": "2",
+    "notes": "Every call site uses the bundled openssl and sodium extensions, which offer no post-quantum algorithm in PHP 8.4."
+  },
+  "layer_counts": {
+    "1": 10,
+    "2": 2,
+    "3": 1,
+    "4": 8,
+    "5": 1,
+    "6": 3
+  },
+  "asset_count": 25,
+  "assets": [
+    {
+      "id": "php-dep-phpseclib",
+      "file": "composer.json",
+      "line": 10,
+      "algorithm": "phpseclib",
+      "layer": 5,
+      "layer_name": "declared dependency, not called",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "declared crypto dependency (provides RSA, SSH and X.509 in PHP); only used by the 1.x label printer script, which is not shipped"
+    },
+    {
+      "id": "php-l4-ini-cipher",
+      "file": "config/parcel-desk.ini",
+      "line": 12,
+      "algorithm": "AES-256-GCM",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "parcel record AEAD selected by config"
+    },
+    {
+      "id": "php-l4-ini-manifest",
+      "file": "config/parcel-desk.ini",
+      "line": 13,
+      "algorithm": "XChaCha20-Poly1305",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "courier manifest AEAD selected by config"
+    },
+    {
+      "id": "php-l4-ini-sig",
+      "file": "config/parcel-desk.ini",
+      "line": 14,
+      "algorithm": "Ed25519",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "handover slip signature selected by config"
+    },
+    {
+      "id": "php-l4-ini-kex",
+      "file": "config/parcel-desk.ini",
+      "line": 15,
+      "algorithm": "X25519",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "courier key agreement selected by config"
+    },
+    {
+      "id": "php-l4-ini-pin",
+      "file": "config/parcel-desk.ini",
+      "line": 16,
+      "algorithm": "Argon2id",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "locker PIN hash selected by config"
+    },
+    {
+      "id": "php-l4-ini-hash",
+      "file": "config/parcel-desk.ini",
+      "line": 20,
+      "algorithm": "SHA-512",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "parcel reference hash selected by config"
+    },
+    {
+      "id": "php-l4-apache-proto",
+      "file": "deploy/apache.conf",
+      "line": 13,
+      "algorithm": "TLSv1.3",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "protocol",
+      "note": "edge TLS version"
+    },
+    {
+      "id": "php-l4-apache-groups",
+      "file": "deploy/apache.conf",
+      "line": 14,
+      "algorithm": "X25519MLKEM768",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "edge key exchange groups, hybrid first"
+    },
+    {
+      "id": "php-l6-courier-cert",
+      "file": "keys/courier-cert.pem",
+      "line": 1,
+      "algorithm": "RSA-2048",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the courier virtual host, throwaway test material"
+    },
+    {
+      "id": "php-l6-courier-key",
+      "file": "keys/courier-key.pem",
+      "line": 1,
+      "algorithm": "RSA-2048",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "RSA private key for the courier virtual host, throwaway test material"
+    },
+    {
+      "id": "php-l6-slip-key",
+      "file": "keys/slip-key.pem",
+      "line": 1,
+      "algorithm": "Ed25519",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 Ed25519 handover slip signing key, throwaway test material"
+    },
+    {
+      "id": "php-l1-mtrand",
+      "file": "src/Code.php",
+      "line": 13,
+      "algorithm": "mt_rand MT19937 PRNG",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "locker code drawn from mt_rand, a predictable generator"
+    },
+    {
+      "id": "php-l1-x25519",
+      "file": "src/Courier.php",
+      "line": 24,
+      "algorithm": "X25519",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "courier key agreement, through ext-openssl"
+    },
+    {
+      "id": "php-l1-xchacha",
+      "file": "src/Courier.php",
+      "line": 51,
+      "algorithm": "XChaCha20-Poly1305",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "courier manifest AEAD, through ext-sodium"
+    },
+    {
+      "id": "php-l1-ed25519",
+      "file": "src/Keys.php",
+      "line": 28,
+      "algorithm": "Ed25519",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "handover slip signing key, through ext-sodium"
+    },
+    {
+      "id": "php-l1-ecdsa",
+      "file": "src/Keys.php",
+      "line": 29,
+      "algorithm": "ECDSA-P256",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "building office identity key, through ext-openssl"
+    },
+    {
+      "id": "php-l1-rsa",
+      "file": "src/Keys.php",
+      "line": 30,
+      "algorithm": "RSA-3072",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "insurer claim signing key, through ext-openssl"
+    },
+    {
+      "id": "php-l1-sha256",
+      "file": "src/Keys.php",
+      "line": 56,
+      "algorithm": "SHA-256",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "building office key thumbprint"
+    },
+    {
+      "id": "php-l1-argon2",
+      "file": "src/Pin.php",
+      "line": 13,
+      "algorithm": "Argon2id",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "locker PIN hash; sodium_crypto_pwhash_str is Argon2id"
+    },
+    {
+      "id": "php-l1-pbkdf2",
+      "file": "src/Pin.php",
+      "line": 24,
+      "algorithm": "PBKDF2",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "backup key derivation"
+    },
+    {
+      "id": "php-l2-reference",
+      "file": "src/Reference.php",
+      "line": 21,
+      "algorithm": "SHA-512",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/Reference.php",
+          "line": 7
+        }
+      ],
+      "note": "aliased import: openssl_digest imported as fingerprint"
+    },
+    {
+      "id": "php-l2-secretbox",
+      "file": "src/Reference.php",
+      "line": 28,
+      "algorithm": "XSalsa20-Poly1305",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/Reference.php",
+          "line": 8
+        }
+      ],
+      "note": "aliased import: sodium_crypto_secretbox imported as lockNote"
+    },
+    {
+      "id": "php-l1-aesgcm",
+      "file": "src/Sealing.php",
+      "line": 28,
+      "algorithm": "AES-256-GCM",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "parcel record AEAD"
+    },
+    {
+      "id": "php-l3-wrapper",
+      "file": "src/Shelf.php",
+      "line": 38,
+      "algorithm": "AES-256-GCM",
+      "layer": 3,
+      "layer_name": "wrapper function",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/Shelf.php",
+          "line": 32
+        }
+      ],
+      "note": "AEAD reached only through the shelf table; its helper is in src/Sealing.php"
+    }
+  ]
+}

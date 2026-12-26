@@ -1,0 +1,62 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Proofstein\ParcelDesk\Code;
+use Proofstein\ParcelDesk\Courier;
+use Proofstein\ParcelDesk\Depot;
+use Proofstein\ParcelDesk\Help;
+use Proofstein\ParcelDesk\Keys;
+use Proofstein\ParcelDesk\Pin;
+use Proofstein\ParcelDesk\Reference;
+use Proofstein\ParcelDesk\Settings;
+use Proofstein\ParcelDesk\Shelf;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+$options = getopt('', ['config:', 'help']);
+if (isset($options['help'])) {
+    echo Help::text();
+    exit(0);
+}
+
+$settings = Settings::load($options['config'] ?? 'config/parcel-desk.ini');
+$keys = Keys::generate();
+$courier = Courier::open();
+
+$secret = random_bytes(32);
+$shelf = Shelf::open($settings->shelf, $secret);
+
+$parcel = 'to=R. Haddad from=stationery weight=1.2kg shelf=B4';
+$reference = Reference::of($parcel);
+$sealed = $shelf->put($reference, $parcel);
+$slip = $keys->signSlip($reference);
+
+// Both ends of a courier link, as the van and the desk each compute it.
+$van = Courier::open();
+$link = $courier->agree($van->offer());
+if (!hash_equals($link, $van->agree($courier->offer()))) {
+    fwrite(STDERR, "parcel-desk: courier link does not agree\n");
+    exit(1);
+}
+
+$record = Pin::enrol('4711');
+
+printf(
+    "desk ready shelf=%s cipher=%s reference=%s sealed=%dB slip_sig=%dB claim_sig=%dB manifest=%dB note=%dB pin=%s backup=%dB seal=%s code=%s scanner=%dB room=%d\n",
+    $settings->shelf,
+    $settings->recordCipher,
+    substr($reference, 0, 12),
+    strlen($sealed),
+    strlen($slip),
+    strlen($keys->signClaim($parcel)),
+    strlen(Courier::sealManifest($link, $parcel)),
+    strlen(Reference::sealNote($secret, 'leave with the porter')),
+    Pin::matches($record, '4711') ? 'ok' : 'bad',
+    strlen(Pin::backupKey('correct horse', random_bytes(16))),
+    substr($keys->officeThumbprint(), 0, 12),
+    Code::pickup(),
+    strlen(Code::scannerToken()),
+    Depot::roomFor(12),
+);

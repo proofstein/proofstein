@@ -1,0 +1,72 @@
+{
+  "description": "Parcel desk: seals parcel records, signs handover slips, agrees a key with each courier.",
+  "build": [
+    "composer install",
+    "php bin/parcel-desk --config=config/parcel-desk.ini"
+  ],
+  "toolchain": {
+    "php": ">=8.4, with ext-openssl and ext-sodium",
+    "composer": "2",
+    "notes": "Every call site uses the bundled openssl and sodium extensions, which offer no post-quantum algorithm in PHP 8.4."
+  },
+  "file_assets": [
+    {
+      "id": "php-l6-slip-key",
+      "path": "keys/slip-key.pem",
+      "algorithm": "Ed25519",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 Ed25519 handover slip signing key, throwaway test material"
+    },
+    {
+      "id": "php-l6-courier-key",
+      "path": "keys/courier-key.pem",
+      "algorithm": "RSA-2048",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "RSA private key for the courier virtual host, throwaway test material"
+    },
+    {
+      "id": "php-l6-courier-cert",
+      "path": "keys/courier-cert.pem",
+      "algorithm": "RSA-2048",
+      "layer": 6,
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the courier virtual host, throwaway test material"
+    }
+  ],
+  "holdout": {
+    "variant_name": "coat-check",
+    "seed": 43,
+    "rename_symbols": {
+      "SHELVES": "RACK_TABLE",
+      "sealed-memory": "wrapped-memory",
+      "sealManifest": "wrapManifest",
+      "sealNote": "wrapNote",
+      "fingerprint": "tagOf",
+      "lockNote": "closeBox",
+      "signSlip": "signTicket",
+      "signClaim": "signReport",
+      "officeThumbprint": "officeMark",
+      "backupKey": "archiveKey",
+      "enrol": "register",
+      "pickup": "claimCode",
+      "scannerToken": "readerToken"
+    },
+    "rename_files": {},
+    "substitutions": [
+      {
+        "from": "sha512",
+        "to": "sha384",
+        "from_algorithm": "SHA-512",
+        "to_algorithm": "SHA-384"
+      },
+      {
+        "from": "SHA-512",
+        "to": "SHA-384",
+        "from_algorithm": "SHA-512",
+        "to_algorithm": "SHA-384"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+    "name": "proofstein/parcel-desk",
+    "description": "Parcel desk: sealed parcel records, signed handover slips, courier manifests",
+    "type": "project",
+    "license": "Apache-2.0",
+    "require": {
+        "php": ">=8.4",
+        "ext-openssl": "*",
+        "ext-sodium": "*",
+        "phpseclib/phpseclib": "~3.0.60"
+    },
+    "autoload": {
+        "psr-4": {
+            "Proofstein\\ParcelDesk\\": "src/"
+        }
+    }
+}
