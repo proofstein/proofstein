@@ -1,0 +1,17 @@
+{
+  "desk": {
+    "name": "claims-north",
+    "store": "sealed-memory"
+  },
+  "crypto": {
+    "documentCipher": "AES-256-GCM",
+    "decisionSignature": "ML-DSA-65",
+    "reinsurerKeyAgreement": "ML-KEM-768",
+    "archiveSeal": "SLH-DSA-SHA2-128s",
+    "fingerprintHash": "SHA-256",
+    "passwordHash": "PBKDF2",
+    "minimumTls": "TLSv1.3",
+    "keyFile": "keys/desk-key.pem"
+  },
+  "retentionYears": 10
+}

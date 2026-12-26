@@ -1,0 +1,15 @@
+# One intake batch as the scanning contractor delivers it.
+#
+# This file carries no ground-truth entry. It is a negative case, and what it
+# tests is stated in METHODOLOGY.md, section 4. The digests are the contractor's;
+# the intake test compares them as text.
+
+contractor: "scanhaus"
+documents:
+  - claim: "2026-118"
+    file: "roof-01.tif"
+    md5: "0cc175b9c0f1b6a831c399e269772661"
+  - claim: "2026-119"
+    file: "invoice.tif"
+    md5: "92eb5ffee6ae2fec3ad71c777531578f"
+batch: "md5:4a8a08f09d37b73795649038408b5f33"

@@ -1,0 +1,294 @@
+{
+  "project": "claims-desk",
+  "language": "csharp",
+  "corpus_path": "corpus/csharp/claims-desk",
+  "build": [
+    "dotnet restore --locked-mode",
+    "dotnet build --no-restore -c Release -warnaserror"
+  ],
+  "description": "Insurance claims service: seals claim documents, signs decisions, agrees a post-quantum key with the reinsurer.",
+  "toolchain": {
+    "dotnet": "10.0",
+    "openssl": ">=3.5",
+    "notes": "MLKem, MLDsa and SlhDsa need .NET 10, and OpenSSL 3.5 or newer on Linux. Crypto/Windows/MachineKeys.cs compiles everywhere and runs only on Windows."
+  },
+  "layer_counts": {
+    "1": 11,
+    "2": 2,
+    "3": 1,
+    "4": 7,
+    "5": 1,
+    "6": 3
+  },
+  "asset_count": 25,
+  "assets": [
+    {
+      "id": "cs-dep-nsec",
+      "file": "ClaimsDesk.csproj",
+      "line": 17,
+      "algorithm": "NSec.Cryptography",
+      "layer": 5,
+      "layer_name": "declared dependency, not called",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "declared crypto dependency (provides Ed25519, X25519, ChaCha20-Poly1305 over libsodium); never called by the service"
+    },
+    {
+      "id": "cs-l1-pbkdf2",
+      "file": "Crypto/Access.cs",
+      "line": 14,
+      "algorithm": "PBKDF2",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "reviewer password hash"
+    },
+    {
+      "id": "cs-l1-random",
+      "file": "Crypto/Access.cs",
+      "line": 21,
+      "algorithm": "System.Random PRNG",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "callback code drawn from System.Random seeded with the tick count, a predictable generator"
+    },
+    {
+      "id": "cs-l1-slhdsa",
+      "file": "Crypto/ArchiveSeal.cs",
+      "line": 14,
+      "algorithm": "SLH-DSA",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "closed claim seal, parameter set SHA2-128s"
+    },
+    {
+      "id": "cs-l1-chacha",
+      "file": "Crypto/AssessorBundle.cs",
+      "line": 16,
+      "algorithm": "ChaCha20-Poly1305",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "Bouncy Castle AEAD for assessor bundles"
+    },
+    {
+      "id": "cs-l1-mldsa",
+      "file": "Crypto/DecisionSigner.cs",
+      "line": 18,
+      "algorithm": "ML-DSA-65",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "decision signing key"
+    },
+    {
+      "id": "cs-l2-ed25519",
+      "file": "Crypto/DecisionSigner.cs",
+      "line": 25,
+      "algorithm": "Ed25519",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "Crypto/DecisionSigner.cs",
+          "line": 4
+        }
+      ],
+      "note": "aliased import: Bouncy Castle Ed25519Signer imported as LetterSigner"
+    },
+    {
+      "id": "cs-l1-rsa",
+      "file": "Crypto/DeskIdentity.cs",
+      "line": 23,
+      "algorithm": "RSA-3072",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "regulator export key"
+    },
+    {
+      "id": "cs-l1-ecdsa",
+      "file": "Crypto/DeskIdentity.cs",
+      "line": 24,
+      "algorithm": "ECDSA-P256",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "policy system identity key"
+    },
+    {
+      "id": "cs-l1-aesgcm",
+      "file": "Crypto/DocumentCipher.cs",
+      "line": 21,
+      "algorithm": "AES-256-GCM",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "claim document AEAD"
+    },
+    {
+      "id": "cs-l2-sha256",
+      "file": "Crypto/Fingerprints.cs",
+      "line": 13,
+      "algorithm": "SHA-256",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "Crypto/Fingerprints.cs",
+          "line": 1
+        }
+      ],
+      "note": "aliased import: System.Security.Cryptography.SHA256 imported as ContentHash"
+    },
+    {
+      "id": "cs-l1-mlkem",
+      "file": "Crypto/ReinsurerLink.cs",
+      "line": 14,
+      "algorithm": "ML-KEM-768",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "reinsurer key agreement"
+    },
+    {
+      "id": "cs-l1-cng-ecdsa",
+      "file": "Crypto/Windows/MachineKeys.cs",
+      "line": 16,
+      "algorithm": "ECDSA-P384",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "CNG machine key for the nightly inventory"
+    },
+    {
+      "id": "cs-l1-cng-ecdh",
+      "file": "Crypto/Windows/MachineKeys.cs",
+      "line": 24,
+      "algorithm": "ECDH-P256",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "CNG key agreement with a branch office"
+    },
+    {
+      "id": "cs-l3-wrapper",
+      "file": "Storage/DocumentStore.cs",
+      "line": 39,
+      "algorithm": "AES-256-GCM",
+      "layer": 3,
+      "layer_name": "wrapper function",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "Storage/DocumentStore.cs",
+          "line": 16
+        }
+      ],
+      "note": "AEAD reached only through the store table; its helper is in Crypto/DocumentCipher.cs"
+    },
+    {
+      "id": "cs-l4-json-cipher",
+      "file": "config/claims-desk.json",
+      "line": 7,
+      "algorithm": "AES-256-GCM",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "document AEAD selected by config"
+    },
+    {
+      "id": "cs-l4-json-sig",
+      "file": "config/claims-desk.json",
+      "line": 8,
+      "algorithm": "ML-DSA-65",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "decision signature selected by config"
+    },
+    {
+      "id": "cs-l4-json-kem",
+      "file": "config/claims-desk.json",
+      "line": 9,
+      "algorithm": "ML-KEM-768",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "reinsurer key agreement selected by config"
+    },
+    {
+      "id": "cs-l4-json-seal",
+      "file": "config/claims-desk.json",
+      "line": 10,
+      "algorithm": "SLH-DSA",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "archive seal selected by config"
+    },
+    {
+      "id": "cs-l4-json-hash",
+      "file": "config/claims-desk.json",
+      "line": 11,
+      "algorithm": "SHA-256",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "document fingerprint hash selected by config"
+    },
+    {
+      "id": "cs-l4-json-password",
+      "file": "config/claims-desk.json",
+      "line": 12,
+      "algorithm": "PBKDF2",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "reviewer password hash selected by config"
+    },
+    {
+      "id": "cs-l4-json-tls",
+      "file": "config/claims-desk.json",
+      "line": 13,
+      "algorithm": "TLSv1.3",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "protocol",
+      "note": "minimum TLS version towards the reinsurer"
+    },
+    {
+      "id": "cs-l6-desk-key",
+      "file": "keys/desk-key.pem",
+      "line": 1,
+      "algorithm": "RSA-3072",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 RSA private key for the regulator export, throwaway test material"
+    },
+    {
+      "id": "cs-l6-policy-cert",
+      "file": "keys/policy-cert.pem",
+      "line": 1,
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the policy system, throwaway test material"
+    },
+    {
+      "id": "cs-l6-policy-key",
+      "file": "keys/policy-key.pem",
+      "line": 1,
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "SEC1 EC private key for the policy system, throwaway test material"
+    }
+  ]
+}

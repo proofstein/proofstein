@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ClaimsDesk</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- SlhDsa is still marked as an evaluation API in .NET 10. -->
+    <NoWarn>$(NoWarn);SYSLIB5006</NoWarn>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" Version="[2.6.2]" />
+    <!-- Kept for the assessor app's export format. The service never calls it. -->
+    <PackageReference Include="NSec.Cryptography" Version="[25.4.0]" /> <!--@PS cs-dep-nsec|NSec.Cryptography|5|algorithm|declared crypto dependency (provides Ed25519, X25519, ChaCha20-Poly1305 over libsodium); never called by the service-->
+  </ItemGroup>
+
+</Project>

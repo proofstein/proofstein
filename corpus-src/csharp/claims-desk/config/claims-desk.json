@@ -1,0 +1,17 @@
+{
+  "desk": {
+    "name": "claims-north",
+    "store": "sealed-memory"
+  },
+  "crypto": {
+    "documentCipher": "AES-256-GCM", //@PS cs-l4-json-cipher|AES-256-GCM|4|algorithm|document AEAD selected by config
+    "decisionSignature": "ML-DSA-65", //@PS cs-l4-json-sig|ML-DSA-65|4|algorithm|decision signature selected by config
+    "reinsurerKeyAgreement": "ML-KEM-768", //@PS cs-l4-json-kem|ML-KEM-768|4|algorithm|reinsurer key agreement selected by config
+    "archiveSeal": "SLH-DSA-SHA2-128s", //@PS cs-l4-json-seal|SLH-DSA|4|algorithm|archive seal selected by config
+    "fingerprintHash": "SHA-256", //@PS cs-l4-json-hash|SHA-256|4|algorithm|document fingerprint hash selected by config
+    "passwordHash": "PBKDF2", //@PS cs-l4-json-password|PBKDF2|4|algorithm|reviewer password hash selected by config
+    "minimumTls": "TLSv1.3", //@PS cs-l4-json-tls|TLSv1.3|4|protocol|minimum TLS version towards the reinsurer
+    "keyFile": "keys/desk-key.pem"
+  },
+  "retentionYears": 10
+}

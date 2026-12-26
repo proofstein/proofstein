@@ -1,0 +1,70 @@
+{
+  "description": "Insurance claims service: seals claim documents, signs decisions, agrees a post-quantum key with the reinsurer.",
+  "build": [
+    "dotnet restore --locked-mode",
+    "dotnet build --no-restore -c Release -warnaserror"
+  ],
+  "toolchain": {
+    "dotnet": "10.0",
+    "openssl": ">=3.5",
+    "notes": "MLKem, MLDsa and SlhDsa need .NET 10, and OpenSSL 3.5 or newer on Linux. Crypto/Windows/MachineKeys.cs compiles everywhere and runs only on Windows."
+  },
+  "file_assets": [
+    {
+      "id": "cs-l6-desk-key",
+      "path": "keys/desk-key.pem",
+      "algorithm": "RSA-3072",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 RSA private key for the regulator export, throwaway test material"
+    },
+    {
+      "id": "cs-l6-policy-key",
+      "path": "keys/policy-key.pem",
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "SEC1 EC private key for the policy system, throwaway test material"
+    },
+    {
+      "id": "cs-l6-policy-cert",
+      "path": "keys/policy-cert.pem",
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the policy system, throwaway test material"
+    }
+  ],
+  "holdout": {
+    "variant_name": "loss-office",
+    "seed": 31,
+    "rename_symbols": {
+      "DocumentCipher": "AttachmentWrap",
+      "DocumentStore": "AttachmentShelf",
+      "Sealers": "ShelfTable",
+      "Sealer": "Wrapper",
+      "sealed-memory": "wrapped-memory",
+      "ContentHash": "AttachmentHash",
+      "LetterSigner": "NoticeSigner",
+      "DecisionSigner": "VerdictSigner",
+      "ReinsurerLink": "PartnerLink",
+      "ArchiveSeal": "VaultSeal",
+      "CallbackCode": "RingBackCode",
+      "NewKey": "FreshKey"
+    },
+    "rename_files": {
+      "Crypto/DocumentCipher.cs": "Crypto/AttachmentWrap.cs",
+      "Storage/DocumentStore.cs": "Storage/AttachmentShelf.cs"
+    },
+    "substitutions": [
+      {
+        "from": "ML-KEM-768",
+        "to": "ML-KEM-1024"
+      },
+      {
+        "from": "MLKem768",
+        "to": "MLKem1024"
+      }
+    ]
+  }
+}
