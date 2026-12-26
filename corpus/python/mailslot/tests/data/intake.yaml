@@ -1,0 +1,13 @@
+# One day of intake from the drop box this one replaced.
+#
+# This file carries no ground-truth entry. It is a negative case, and what it
+# tests is stated in METHODOLOGY.md, section 4. The digests are values the old
+# box wrote; they are compared as text.
+
+day: "2026-02-11"
+slips:
+  - tray: 3
+    sha1: "2fd4e1c67a2d28fced849ee1bb76e7391b93eb12"
+  - tray: 7
+    sha1: "de9f2c7fd25e1b3afad3e85a0bd17d9b100db4b3"
+last_page: "sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709"

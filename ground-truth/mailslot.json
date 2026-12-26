@@ -1,0 +1,285 @@
+{
+  "project": "mailslot",
+  "language": "python",
+  "corpus_path": "corpus/python/mailslot",
+  "build": [
+    "python3 -m venv .venv",
+    ".venv/bin/pip install -r requirements.txt",
+    ".venv/bin/pip install -e .",
+    ".venv/bin/python -m compileall -q src"
+  ],
+  "description": "Sealed drop box: seals slips at rest and to one editor, signs receipts, hashes editor passphrases.",
+  "toolchain": {
+    "python": ">=3.11",
+    "notes": "PyNaCl 1.6.2 bundles libsodium in its wheels; no native toolchain needed. It offers no post-quantum algorithms."
+  },
+  "layer_counts": {
+    "1": 8,
+    "2": 2,
+    "3": 1,
+    "4": 8,
+    "5": 2,
+    "6": 3
+  },
+  "asset_count": 24,
+  "assets": [
+    {
+      "id": "py2-l4-yaml-cipher",
+      "file": "config/mailslot.yaml",
+      "line": 15,
+      "algorithm": "XChaCha20-Poly1305",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "slip AEAD selected by config"
+    },
+    {
+      "id": "py2-l4-yaml-sig",
+      "file": "config/mailslot.yaml",
+      "line": 16,
+      "algorithm": "Ed25519",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "receipt signature selected by config"
+    },
+    {
+      "id": "py2-l4-yaml-kex",
+      "file": "config/mailslot.yaml",
+      "line": 17,
+      "algorithm": "X25519",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "editor key agreement selected by config"
+    },
+    {
+      "id": "py2-l4-yaml-pwhash",
+      "file": "config/mailslot.yaml",
+      "line": 18,
+      "algorithm": "Argon2id",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "editor passphrase hash selected by config"
+    },
+    {
+      "id": "py2-l4-yaml-hash",
+      "file": "config/mailslot.yaml",
+      "line": 22,
+      "algorithm": "SHA-256",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "intake ledger hash selected by config"
+    },
+    {
+      "id": "py2-l4-helm-cipher",
+      "file": "deploy/values.yaml",
+      "line": 17,
+      "algorithm": "XChaCha20-Poly1305",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "Helm override for the slip AEAD"
+    },
+    {
+      "id": "py2-l4-helm-pwhash",
+      "file": "deploy/values.yaml",
+      "line": 18,
+      "algorithm": "Argon2id",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "Helm override for the passphrase hash"
+    },
+    {
+      "id": "py2-l4-helm-tls",
+      "file": "deploy/values.yaml",
+      "line": 19,
+      "algorithm": "TLSv1.3",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "protocol",
+      "note": "minimum TLS version for the intake listener"
+    },
+    {
+      "id": "py2-dep-pycryptodome",
+      "file": "pyproject.toml",
+      "line": 14,
+      "algorithm": "pycryptodome",
+      "layer": 5,
+      "layer_name": "declared dependency, not called",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "declared crypto dependency (provides AES, RSA, DSA); never imported by the daemon"
+    },
+    {
+      "id": "py2-dep-pycryptodome-req",
+      "file": "requirements.txt",
+      "line": 3,
+      "algorithm": "pycryptodome",
+      "layer": 5,
+      "layer_name": "declared dependency, not called",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "declared crypto dependency (provides AES, RSA, DSA); never imported by the daemon"
+    },
+    {
+      "id": "py2-l6-intake-cert",
+      "file": "secrets/intake-listener-cert.pem",
+      "line": 1,
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the intake listener, throwaway test material"
+    },
+    {
+      "id": "py2-l6-intake-key",
+      "file": "secrets/intake-listener-key.pem",
+      "line": 1,
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "P-256 private key for the intake listener, throwaway test material"
+    },
+    {
+      "id": "py2-l6-receipt-key",
+      "file": "secrets/receipt-key.pem",
+      "line": 1,
+      "algorithm": "Ed25519",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 Ed25519 receipt signing key, throwaway test material"
+    },
+    {
+      "id": "py2-l1-sealedbox",
+      "file": "src/mailslot/courier.py",
+      "line": 16,
+      "algorithm": "X25519-XSalsa20-Poly1305",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "anonymous public-key encryption to an editor: nacl.public.SealedBox"
+    },
+    {
+      "id": "py2-l2-secretbox",
+      "file": "src/mailslot/courier.py",
+      "line": 21,
+      "algorithm": "XSalsa20-Poly1305",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/mailslot/courier.py",
+          "line": 11
+        }
+      ],
+      "note": "aliased import: nacl.secret imported as strongbox"
+    },
+    {
+      "id": "py2-l1-xchacha",
+      "file": "src/mailslot/envelope.py",
+      "line": 13,
+      "algorithm": "XChaCha20-Poly1305",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "slip AEAD: nacl.secret.Aead is XChaCha20-Poly1305"
+    },
+    {
+      "id": "py2-l1-ed25519",
+      "file": "src/mailslot/identity.py",
+      "line": 20,
+      "algorithm": "Ed25519",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "receipt signing key: nacl.signing.SigningKey"
+    },
+    {
+      "id": "py2-l1-x25519",
+      "file": "src/mailslot/identity.py",
+      "line": 21,
+      "algorithm": "X25519",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "intake key pair: nacl.public.PrivateKey"
+    },
+    {
+      "id": "py2-l2-entryhash",
+      "file": "src/mailslot/ledger.py",
+      "line": 16,
+      "algorithm": "SHA-256",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/mailslot/ledger.py",
+          "line": 11
+        }
+      ],
+      "note": "aliased import: nacl.hash.sha256 imported as entry_name"
+    },
+    {
+      "id": "py2-l1-sha512",
+      "file": "src/mailslot/ledger.py",
+      "line": 21,
+      "algorithm": "SHA-512",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "ledger page checksum"
+    },
+    {
+      "id": "py2-l1-blake2b",
+      "file": "src/mailslot/ledger.py",
+      "line": 26,
+      "algorithm": "BLAKE2b",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "shelf mark, personalised per desk"
+    },
+    {
+      "id": "py2-l1-argon2",
+      "file": "src/mailslot/passphrase.py",
+      "line": 10,
+      "algorithm": "Argon2id",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "editor passphrase hash"
+    },
+    {
+      "id": "py2-l1-random",
+      "file": "src/mailslot/tickets.py",
+      "line": 14,
+      "algorithm": "random MT19937 PRNG",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "claim ticket drawn from the random module, a predictable generator"
+    },
+    {
+      "id": "py2-l3-wrapper",
+      "file": "src/mailslot/trays.py",
+      "line": 22,
+      "algorithm": "XChaCha20-Poly1305",
+      "layer": 3,
+      "layer_name": "wrapper function",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "src/mailslot/trays.py",
+          "line": 43
+        }
+      ],
+      "note": "AEAD reached only through the tray table; the helper is in envelope.py"
+    }
+  ]
+}

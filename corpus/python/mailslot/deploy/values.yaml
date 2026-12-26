@@ -1,0 +1,23 @@
+# Helm values for the mailslot chart.
+#
+# Anything under `crypto` is rendered into the ConfigMap and overrides the
+# defaults baked into the image.
+
+replicaCount: 1
+
+image:
+  repository: ghcr.io/proofstein/mailslot
+  tag: "1.9.0"
+
+service:
+  type: ClusterIP
+  port: 7810
+
+crypto:
+  slipCipher: "XChaCha20-Poly1305"
+  passphraseHash: "argon2id"
+  tlsMinVersion: "TLSv1.3"
+
+persistence:
+  enabled: true
+  size: 2Gi

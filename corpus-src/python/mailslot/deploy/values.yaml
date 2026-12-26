@@ -1,0 +1,23 @@
+# Helm values for the mailslot chart.
+#
+# Anything under `crypto` is rendered into the ConfigMap and overrides the
+# defaults baked into the image.
+
+replicaCount: 1
+
+image:
+  repository: ghcr.io/proofstein/mailslot
+  tag: "1.9.0"
+
+service:
+  type: ClusterIP
+  port: 7810
+
+crypto:
+  slipCipher: "XChaCha20-Poly1305" #@PS py2-l4-helm-cipher|XChaCha20-Poly1305|4|algorithm|Helm override for the slip AEAD
+  passphraseHash: "argon2id" #@PS py2-l4-helm-pwhash|Argon2id|4|algorithm|Helm override for the passphrase hash
+  tlsMinVersion: "TLSv1.3" #@PS py2-l4-helm-tls|TLSv1.3|4|protocol|minimum TLS version for the intake listener
+
+persistence:
+  enabled: true
+  size: 2Gi

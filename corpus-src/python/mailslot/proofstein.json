@@ -1,0 +1,73 @@
+{
+  "description": "Sealed drop box: seals slips at rest and to one editor, signs receipts, hashes editor passphrases.",
+  "build": [
+    "python3 -m venv .venv",
+    ".venv/bin/pip install -r requirements.txt",
+    ".venv/bin/pip install -e .",
+    ".venv/bin/python -m compileall -q src"
+  ],
+  "toolchain": {
+    "python": ">=3.11",
+    "notes": "PyNaCl 1.6.2 bundles libsodium in its wheels; no native toolchain needed. It offers no post-quantum algorithms."
+  },
+  "file_assets": [
+    {
+      "id": "py2-l6-receipt-key",
+      "path": "secrets/receipt-key.pem",
+      "algorithm": "Ed25519",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 Ed25519 receipt signing key, throwaway test material"
+    },
+    {
+      "id": "py2-l6-intake-key",
+      "path": "secrets/intake-listener-key.pem",
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "P-256 private key for the intake listener, throwaway test material"
+    },
+    {
+      "id": "py2-l6-intake-cert",
+      "path": "secrets/intake-listener-cert.pem",
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the intake listener, throwaway test material"
+    }
+  ],
+  "holdout": {
+    "variant_name": "nightbox",
+    "seed": 29,
+    "rename_symbols": {
+      "entry_name": "page_label",
+      "strongbox": "lockbox_mod",
+      "SealedTray": "WrappedShelf",
+      "open_tray": "resolve_shelf",
+      "TRAYS": "SHELF_TABLE",
+      "sealed-memory": "wrapped-memory",
+      "open_slip": "unwrap_note",
+      "claim_ticket": "pickup_code",
+      "editor_session": "reader_session",
+      "SlotIdentity": "BoxKeys",
+      "envelope": "wrapping"
+    },
+    "rename_files": {
+      "src/mailslot/envelope.py": "src/mailslot/wrapping.py"
+    },
+    "substitutions": [
+      {
+        "from": "SHA-256",
+        "to": "SHA-512",
+        "from_algorithm": "SHA-256",
+        "to_algorithm": "SHA-512"
+      },
+      {
+        "from": "sha256",
+        "to": "sha512",
+        "from_algorithm": "SHA-256",
+        "to_algorithm": "SHA-512"
+      }
+    ]
+  }
+}
