@@ -16,7 +16,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from proofstein.cbom import parse_cbom  # noqa: E402
-from proofstein.scoring import Unplanted, score_cbom  # noqa: E402
+from proofstein.scoring import disabled_algorithms, score_cbom  # noqa: E402
 
 GROUND_TRUTH = [
     {
@@ -83,17 +83,41 @@ def run(raw: str, *, tool: str = "t", line_tolerance: int = 2):
     )
 
 
-class TestUnplantedAllowanceIsScoped(unittest.TestCase):
+class TestDisabledAlgorithms(unittest.TestCase):
+    """What a file names as disabled is read from its settings."""
+
+    def test_names_in_a_disabling_setting(self):
+        text = "-Djdk.tls.disabledAlgorithms=SSLv3,RC4,DES,MD5withRSA\n"
+        self.assertEqual(disabled_algorithms(text), {"SSLv3", "RC4", "DES", "MD5"})
+
+    def test_other_spellings_of_the_setting(self):
+        for text in (
+            "jdk.certpath.disabledAlgorithms=MD2, \\\n    RC4",
+            'disabled_algorithms: ["MD2", "RC4"]',
+            '"disabledAlgorithms": "MD2, RC4",',
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(disabled_algorithms(text), {"MD2", "RC4"})
+
+    def test_a_conditional_entry_is_not_disabled(self):
+        self.assertEqual(disabled_algorithms("jdk.tls.disabledAlgorithms=RC4, RSA keySize < 1024"), {"RC4"})
+
+    def test_a_comment_or_another_setting_disables_nothing(self):
+        for text in ("# disabledAlgorithms=RC4", "// disabledAlgorithms=RC4", "ciphers=RC4", "enabledAlgorithms=RC4"):
+            with self.subTest(text=text):
+                self.assertEqual(disabled_algorithms(text), frozenset())
+
+
+class TestDisabledAllowanceIsScoped(unittest.TestCase):
     """An allowance reaches only as far as the thing that justifies it.
 
-    ``DES`` is in the corpus once, named as a *disabled* algorithm in one
-    project's JVM options. The allowance forgives a DES claim at that file in
-    that project only; anywhere else DES is a phantom algorithm.
+    A DES claim is allowed at a file that names DES as disabled, whatever the
+    project is called; anywhere else DES is a phantom algorithm.
     """
 
-    ALLOWANCE = frozenset({Unplanted("DES", "p", "config/jvm.options")})
+    DISABLED = {"config/jvm.options": frozenset({"DES"})}
 
-    def score(self, components: list[dict], *, project: str = "p"):
+    def score(self, components: list[dict], *, project: str = "p", disabled=None):
         _, reported, _ = parse_cbom(make_bom(components))
         return score_cbom(
             project=project,
@@ -103,8 +127,9 @@ class TestUnplantedAllowanceIsScoped(unittest.TestCase):
             ground_truth=GROUND_TRUTH,
             reported=reported,
             project_files=frozenset(PROJECT_FILES | {"config/jvm.options"}),
-            known_unplanted=self.ALLOWANCE,
+            known_unplanted=frozenset(),
             line_tolerance=2,
+            disabled=self.DISABLED if disabled is None else disabled,
         )
 
     def test_allowed_at_the_file_that_justifies_it(self):
@@ -115,9 +140,17 @@ class TestUnplantedAllowanceIsScoped(unittest.TestCase):
         result = self.score([crypto("DES", "src/seal.go", 3)])
         self.assertEqual(result.phantom_algorithm, 1)
 
-    def test_charged_in_a_project_the_allowance_does_not_name(self):
-        result = self.score([crypto("DES", "config/jvm.options", 13)], project="other")
-        self.assertEqual(result.phantom_algorithm, 1)
+    def test_the_project_name_does_not_matter(self):
+        for project in ("p", "other"):
+            with self.subTest(project=project):
+                result = self.score([crypto("DES", "config/jvm.options", 13)], project=project)
+                self.assertEqual(result.phantom_algorithm, 0)
+
+    def test_charged_when_the_file_disables_something_else(self):
+        for disabled in ({}, {"config/jvm.options": frozenset({"RC4"})}):
+            with self.subTest(disabled=disabled):
+                result = self.score([crypto("DES", "config/jvm.options", 13)], disabled=disabled)
+                self.assertEqual(result.phantom_algorithm, 1)
 
     def test_a_report_with_no_location_keeps_the_allowance(self):
         """Failing to say where is already measured; it is not a second offence."""
@@ -132,7 +165,7 @@ class TestUnplantedAllowanceIsScoped(unittest.TestCase):
                 result = self.score([crypto(name, "README.md", 3)])
                 self.assertEqual(result.phantom_algorithm, 1)
 
-    def test_a_bare_string_entry_stays_corpus_wide(self):
+    def test_a_known_unplanted_entry_is_corpus_wide(self):
         """MD5, not CSPRNG: the name has to claim a family to reach this path."""
         components = [crypto("MD5", "src/seal.go", 3)]
 

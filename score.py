@@ -44,17 +44,17 @@ def corpus_dirty(run: dict) -> bool:
 from proofstein.inputs import discover_bundle, discover_raw_directory  # noqa: E402
 from proofstein.matching import DEFAULT_LINE_TOLERANCE  # noqa: E402
 from proofstein.report import render_json, render_markdown  # noqa: E402
-from proofstein.scoring import Unplanted, score_cbom  # noqa: E402
+from proofstein.scoring import disabled_algorithms, score_cbom  # noqa: E402
 
 GROUND_TRUTH_DIR = REPO_ROOT / "ground-truth"
 CORPUS_DIR = REPO_ROOT / "corpus"
 RESULTS_DIR = REPO_ROOT / "results"
 
 # Cryptographic constructs present in the corpus that carry no ground-truth
-# entry. They are excluded from the phantom-algorithm check. A bare string is
-# corpus-wide; ``Unplanted(name, project, file)`` applies only in that file.
-# Every entry names something present in the corpus.
-KNOWN_UNPLANTED: frozenset[str | Unplanted] = frozenset(
+# entry. They are excluded from the phantom-algorithm check in every project.
+# Every entry names something present in the corpus. Algorithms a file names as
+# disabled are read from the file (``disabled_algorithms``) and not listed here.
+KNOWN_UNPLANTED: frozenset[str] = frozenset(
     {
         # CSPRNGs. Every project seeds nonces or keys from one:
         # crypto/rand.Read (Go), RAND_bytes (C), randomBytes (JS),
@@ -70,12 +70,6 @@ KNOWN_UNPLANTED: frozenset[str | Unplanted] = frozenset(
         "hex",
         # A mode named on its own, where the planted asset is the full AEAD.
         "GCM",
-        # Named in ledger-svc/deploy/jvm.options as disabled algorithms
-        # (-Djdk.tls.disabledAlgorithms). Allowed in that file only.
-        Unplanted("MD5", "ledger-svc", "deploy/jvm.options"),
-        Unplanted("RC4", "ledger-svc", "deploy/jvm.options"),
-        Unplanted("DES", "ledger-svc", "deploy/jvm.options"),
-        Unplanted("SSLv3", "ledger-svc", "deploy/jvm.options"),
         # Halves of planted composites: SHA-384 from the nginx suite
         # ECDHE-ECDSA-AES256-GCM-SHA384, and X25519 from the JVM group
         # x25519mlkem768.
@@ -107,6 +101,17 @@ def _corpus_hint(corpus_path: str) -> str:
         return "run tools/build-corpus.py first"
     # A holdout corpus is generated from a seed and not committed.
     return "a holdout corpus is generated, not committed: regenerate it with tools/generate-holdout.py --seed <seed>"
+
+
+def project_disabled(project: dict, files: frozenset[str]) -> dict[str, frozenset[str]]:
+    """The algorithms each file of a project names as disabled, for the files
+    that name any."""
+    root = REPO_ROOT / project["corpus_path"]
+    found = {
+        file: disabled_algorithms((root / file).read_text(encoding="utf-8", errors="replace"))
+        for file in files
+    }
+    return {file: names for file, names in found.items() if names}
 
 
 def project_file_index(project: dict) -> frozenset[str]:
@@ -272,6 +277,7 @@ def main() -> int:
         validate_schema = False
 
     file_index = {name: project_file_index(project) for name, project in projects.items()}
+    disabled = {name: project_disabled(project, file_index[name]) for name, project in projects.items()}
 
     results = []
     for item in inputs:
@@ -288,6 +294,7 @@ def main() -> int:
             project_files=file_index[item.project],
             known_unplanted=KNOWN_UNPLANTED,
             line_tolerance=args.line_tolerance,
+            disabled=disabled[item.project],
         )
         result.parse_error = parse_error
 

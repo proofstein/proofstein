@@ -4,8 +4,9 @@
 
 from __future__ import annotations
 
+import re
+from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import NamedTuple
 
 from .cbom import ReportedAsset
 from .matching import (
@@ -18,31 +19,32 @@ from .matching import (
 )
 
 
-class Unplanted(NamedTuple):
-    """A cryptographic construct that exists in the corpus without being planted.
+#: A setting whose value lists algorithms that must not be used, as in Java's
+#: ``jdk.tls.disabledAlgorithms=SSLv3, RC4``. Matched by the end of its key.
+_DISABLED_SETTING = re.compile(r"disabled[-_]?algorithms[\"']?\s*[=:]\s*(.+)$", re.IGNORECASE)
 
-    Reporting one is excluded from the phantom-algorithm check. ``project`` and
-    ``file`` limit the allowance to where the construct is; both ``None`` means
-    corpus-wide.
+_COMMENT_STARTS = ("#", "//", ";", "*", "/*", "<!--")
+
+
+def disabled_algorithms(text: str) -> frozenset[str]:
+    """The algorithms a file names as disabled.
+
+    An entry with a condition (``RSA keySize < 1024``) is not disabled outright
+    and is left out. A signature entry (``MD5withRSA``) disables the digest: its
+    key algorithm stays in use with others.
     """
-
-    algorithm: str
-    project: str | None = None
-    file: str | None = None
-
-    def applies_to(self, project: str, resolved_files: set[str], has_location: bool) -> bool:
-        if self.project is not None and self.project != project:
-            return False
-        if self.file is None:
-            return True
-        if self.file in resolved_files:
-            return True
-        # A report with no location keeps the allowance.
-        return not has_location
-
-
-def _as_unplanted(entry: str | Unplanted) -> Unplanted:
-    return entry if isinstance(entry, Unplanted) else Unplanted(entry)
+    names: set[str] = set()
+    for line in re.sub(r"\\\r?\n\s*", "", text).splitlines():
+        if line.lstrip().startswith(_COMMENT_STARTS):
+            continue
+        match = _DISABLED_SETTING.search(line)
+        if not match:
+            continue
+        for item in match.group(1).split(","):
+            name = item.strip(" \t\"'[];")
+            if name and not re.search(r"\s", name):
+                names.add(re.split(r"with", name, maxsplit=1, flags=re.IGNORECASE)[0])
+    return frozenset(names)
 
 
 @dataclass
@@ -187,10 +189,15 @@ def score_cbom(
     ground_truth: list[dict],
     reported: list[ReportedAsset],
     project_files: frozenset[str],
-    known_unplanted: frozenset[str] | tuple[str | Unplanted, ...],
+    known_unplanted: frozenset[str],
     line_tolerance: int,
+    disabled: Mapping[str, frozenset[str]] | None = None,
 ) -> ScoreResult:
-    """Score one CBOM against one project's ground truth."""
+    """Score one CBOM against one project's ground truth.
+
+    ``disabled`` maps a project file to the algorithms it names as disabled
+    (:func:`disabled_algorithms`).
+    """
     result = ScoreResult(project=project, language=language, tool=tool, source=source)
     resolver = PathResolver(project_files=project_files)
 
@@ -285,6 +292,7 @@ def score_cbom(
         matched_components=matched_components,
         planted_algorithms=planted_algorithms,
         known_unplanted=known_unplanted,
+        disabled=disabled or {},
         ground_truth=ground_truth,
         line_tolerance=line_tolerance,
     )
@@ -362,7 +370,8 @@ def _count_false_positives(
     *,
     matched_components: set[int],
     planted_algorithms: set[str],
-    known_unplanted: frozenset[str] | tuple[str | Unplanted, ...],
+    known_unplanted: frozenset[str],
+    disabled: Mapping[str, frozenset[str]],
     ground_truth: list[dict],
     line_tolerance: int,
 ) -> None:
@@ -373,12 +382,11 @@ def _count_false_positives(
     * **phantom location** -- evidence points at a file that is not in the
       project at all.
     * **phantom algorithm** -- the algorithm family appears nowhere in the
-      project's ground truth and is not covered by an :class:`Unplanted`
-      allowance that reaches this project and file.
+      project's ground truth, is not in ``known_unplanted``, and is not named
+      as disabled in a file the component reports.
 
     Everything else is reported as ``unmatched_reports`` and left uncharged.
     """
-    allowances = [_as_unplanted(entry) for entry in known_unplanted]
     planted_locations = set()
     for entry in ground_truth:
         planted_locations.add((entry["file"], int(entry["line"])))
@@ -412,9 +420,16 @@ def _count_false_positives(
                 for planted in planted_algorithms
                 for name in asset.names
             ) or any(
-                unplanted.applies_to(result.project, resolved_files, has_location)
-                and algorithms_compatible(unplanted.algorithm, name)
-                for unplanted in allowances
+                algorithms_compatible(allowed, name)
+                for allowed in known_unplanted.union(
+                    *(
+                        names
+                        for file, names in disabled.items()
+                        # A report with no location is allowed what any file
+                        # of the project disables.
+                        if file in resolved_files or not has_location
+                    )
+                )
                 for name in asset.names
             )
             # Checked before location: a family that exists nowhere in the

@@ -43,7 +43,7 @@ from proofstein.matching import (  # noqa: E402
     families,
     normalize_tokens,
 )
-from proofstein.scoring import _as_unplanted, score_cbom  # noqa: E402
+from proofstein.scoring import score_cbom  # noqa: E402
 
 from score import KNOWN_UNPLANTED  # noqa: E402
 
@@ -295,16 +295,15 @@ class TestUnplantedAllowancesAreToolNeutralAndJustified(unittest.TestCase):
     def test_every_entry_scores_identically_under_every_tool_name(self):
         self.assertGreater(len(KNOWN_UNPLANTED), 0, "allowance table is empty")
 
-        for entry in sorted(KNOWN_UNPLANTED, key=lambda e: _as_unplanted(e).algorithm):
-            allowance = _as_unplanted(entry)
+        for entry in sorted(KNOWN_UNPLANTED):
             component = {
                 "type": "cryptographic-asset",
-                "name": allowance.algorithm,
+                "name": entry,
                 "cryptoProperties": {"assetType": "algorithm"},
                 "evidence": {"occurrences": [{"location": "src/seal.go", "line": 99}]},
             }
             raw = bom([component])
-            with self.subTest(algorithm=allowance.algorithm):
+            with self.subTest(algorithm=entry):
                 results = {
                     tool: score(raw, tool, "AES-256-GCM", known_unplanted=KNOWN_UNPLANTED).false_positives
                     for tool in TOOL_NAMES
@@ -312,34 +311,20 @@ class TestUnplantedAllowancesAreToolNeutralAndJustified(unittest.TestCase):
                 self.assertEqual(
                     len(set(results.values())),
                     1,
-                    f"{allowance.algorithm} scored differently by tool: {results}",
+                    f"{entry} scored differently by tool: {results}",
                 )
 
-    def test_a_scoped_entry_does_not_forgive_the_whole_corpus(self):
-        """Every scoped entry is charged in a project it does not name."""
-        scoped = [_as_unplanted(e) for e in KNOWN_UNPLANTED if _as_unplanted(e).file is not None]
-        self.assertGreater(len(scoped), 0, "no scoped allowances to check")
-
-        for allowance in scoped:
-            component = {
-                "type": "cryptographic-asset",
-                "name": allowance.algorithm,
-                "cryptoProperties": {"assetType": "algorithm"},
-                "evidence": {"occurrences": [{"location": "src/seal.go", "line": 99}]},
-            }
-            with self.subTest(algorithm=allowance.algorithm, file=allowance.file):
-                result = score(
-                    bom([component]),
-                    "any-tool",
-                    "AES-256-GCM",
-                    known_unplanted=KNOWN_UNPLANTED,
-                    project="a-project-the-allowance-does-not-name",
-                )
-                self.assertEqual(
-                    result.phantom_algorithm,
-                    1,
-                    f"{allowance.algorithm} is scoped to {allowance.file} but went uncharged elsewhere",
-                )
+    def test_the_scorer_names_no_project(self):
+        """No project name, plant id or planted file is written into the scorer."""
+        projects = [json.loads(path.read_text(encoding="utf-8")) for path in (REPO_ROOT / "ground-truth").glob("*.json")]
+        self.assertGreater(len(projects), 0)
+        names = {project["project"] for project in projects}
+        names |= {asset["id"] for project in projects for asset in project["assets"]}
+        names |= {asset["file"] for project in projects for asset in project["assets"] if "/" in asset["file"]}
+        for path in (REPO_ROOT / "score.py", *sorted((REPO_ROOT / "proofstein").glob("*.py"))):
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(module=path.name):
+                self.assertEqual([name for name in sorted(names) if name in text], [])
 
 
 class TestTablesAreDocumented(unittest.TestCase):

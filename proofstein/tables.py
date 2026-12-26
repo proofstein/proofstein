@@ -50,11 +50,8 @@ def judgement_table_digest(known_unplanted) -> dict:
             "entries": len(_WHOLE_TOKEN_ONLY),
             "sha256_16": _digest(sorted(_WHOLE_TOKEN_ONLY)),
         },
-        # Entries are digested with their project and file scope.
         "known_unplanted": {
             "entries": len(known_unplanted),
-            "sha256_16": _digest(
-                sorted(str(tuple(entry)) if isinstance(entry, tuple) else str(entry) for entry in known_unplanted)
-            ),
+            "sha256_16": _digest(sorted(known_unplanted)),
         },
     }

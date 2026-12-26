@@ -157,9 +157,9 @@ Two kinds of report are charged as false positives:
 
 * **Phantom algorithm**: the component claims an algorithm family that is not
   among the project's planted algorithms (including the halves of a planted
-  hybrid group) and is not covered by a `KNOWN_UNPLANTED` entry in `score.py`
-  that reaches this project and file. It is charged wherever it is reported. A
-  component with no reported location keeps a file-scoped allowance.
+  hybrid group), is not in `KNOWN_UNPLANTED` in `score.py`, and is not named as
+  disabled in a file the component reports. It is charged wherever it is
+  reported.
 * **Phantom location**: every location the component reports fails to resolve
   to a file in the project.
 
@@ -174,12 +174,15 @@ planted assets; it does not enumerate every cryptographic construct in the
 corpus.
 
 `KNOWN_UNPLANTED` holds constructs present in the corpus without a
-ground-truth entry:
+ground-truth entry, allowed in every project: `CSPRNG`, `DRBG`, `SecureRandom`,
+`OsRng`, `urandom`, `base64`, `hex`, `GCM`, `SHA-384`, `X25519` and `TLS`.
 
-* in every project: `CSPRNG`, `DRBG`, `SecureRandom`, `OsRng`, `urandom`,
-  `base64`, `hex`, `GCM`, `SHA-384`, `X25519` and `TLS`;
-* in `ledger-svc/deploy/jvm.options` only, where they are named as disabled
-  algorithms: `MD5`, `RC4`, `DES` and `SSLv3`.
+An algorithm that a file names as disabled is not charged when it is reported in
+that file, in any project. The scorer reads it from the file: a setting whose
+key ends in `disabledAlgorithms`, such as `jdk.tls.disabledAlgorithms`, outside
+a comment. An entry with a condition (`RSA keySize < 1024`) does not count, and a
+signature entry (`MD5withRSA`) counts for its digest. A component with no
+reported location is allowed what any file of the project disables.
 
 ### Negative cases
 
@@ -517,7 +520,7 @@ The tables in these three modules encode judgement rather than fact:
 | -------- | ------ | ---------------- |
 | `proofstein/cbom.py` | `OID_ALGORITHMS`, `LOCATION_PROPERTY_NAMES`, `LINE_PROPERTY_NAMES` | which OID means which algorithm, and which `properties[]` entries count as evidence |
 | `proofstein/matching.py` | `_TOKEN_ALIASES`, `_FAMILY_MARKERS`, `_WHOLE_TOKEN_ONLY`, `_JOSE_NAMES`, `_HYBRID_GROUPS` | which algorithm spellings mean the same thing, which markers identify a family, which names are matched only as complete tokens, what a JOSE algorithm name means, and which hybrid groups are made of which two halves |
-| `score.py` | `KNOWN_UNPLANTED` | which algorithms absent from the ground truth go uncharged, and where |
+| `score.py` | `KNOWN_UNPLANTED` | which algorithms absent from the ground truth go uncharged in every project |
 
 Each run's manifest records a digest of every table at collection, and each
 results page gives the digests of the scorer commit that produced it.
