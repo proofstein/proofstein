@@ -45,7 +45,7 @@ Every corpus project plants assets in all six layers.
 | 1 | Direct crypto API call sites |
 | 2 | Aliased imports (`import hashlib as digestlib`, `use sha2::Sha256 as ContentHash`, a static import, a `#define`) |
 | 3 | Wrapper functions reached through a constructor table |
-| 4 | Config-driven selection (YAML, nginx, JVM properties, Helm values, TOML, `.conf`) |
+| 4 | Config-driven selection (YAML, JSON, INI, nginx, JVM properties, Helm values, TOML, `.conf`) |
 | 5 | Crypto in a declared dependency that no shipped code calls |
 | 6 | Key, certificate and keystore files |
 
@@ -402,7 +402,9 @@ that a valid document is accepted.
 
 **Public and holdout results are reported separately and never averaged.**
 
-The public corpus, its ground truth and its runs' CBOMs are in the repository.
+The public corpus is seventeen projects in C, C++, C#, Go, Java, JavaScript,
+Kotlin, PHP, Python, Ruby, Rust and Zig. The corpus, its ground truth and its
+runs' CBOMs are in the repository.
 
 The holdout is generated from the same templates by `tools/generate-holdout.py
 --seed <n>`, with transforms that leave the cryptography unchanged:
