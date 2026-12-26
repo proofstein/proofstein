@@ -117,29 +117,49 @@ def _split_annotation(line: str) -> tuple[str, str]:
     return line, ""
 
 
-def apply_substitutions(text: str, substitutions: list[dict]) -> str:
-    """Swap an algorithm for another member of its family, marker included.
+def _plant_id(annotation: str) -> str:
+    """The plant an annotation belongs to, as its own or as an accepted location."""
+    return annotation.split(MARKER, 1)[1].split("|", 1)[0].strip(" +*/\t").removesuffix("-->").strip()
 
-    Both the value and the annotation are rewritten, so the ground truth for
-    the variant states what the variant actually contains.
+
+def apply_substitutions(texts: dict[str, str], substitutions: list[dict]) -> dict[str, str]:
+    """Swap an algorithm for another member of its family, across a project.
+
+    The code is rewritten wherever it spells ``from``. A plant's annotation is
+    rewritten only when the code that states its algorithm was: the code on the
+    planted line or on one of its accepted locations, or, for a plant listed
+    under the rule's ``plants``, the code elsewhere that sets its parameter. An
+    annotation that merely names the algorithm is left alone, so the ground
+    truth for the variant states what the variant contains.
     """
     for rule in substitutions:
         old, new = rule["from"], rule["to"]
         old_algorithm = rule.get("from_algorithm", old)
         new_algorithm = rule.get("to_algorithm", new)
-        out = []
-        for line in text.split("\n"):
-            if old in line:
+        changed: set[str] = set()
+        swapped: dict[str, list[tuple[str, str]]] = {}
+        for name, text in texts.items():
+            swapped[name] = []
+            for line in text.split("\n"):
                 code, annotation = _split_annotation(line)
-                code = code.replace(old, new)
-                if annotation:
-                    annotation = annotation.replace(old_algorithm, new_algorithm)
-                    if old != old_algorithm:
-                        annotation = annotation.replace(old, new)
-                line = code + annotation
-            out.append(line)
-        text = "\n".join(out)
-    return text
+                if old in code:
+                    code = code.replace(old, new)
+                    if annotation:
+                        changed.add(_plant_id(annotation))
+                    changed.update(rule.get("plants", []))
+                swapped[name].append((code, annotation))
+
+        texts = {}
+        for name, lines in swapped.items():
+            out = []
+            for code, annotation in lines:
+                if "|" in annotation and _plant_id(annotation) in changed:
+                    # The id stays as it is; the algorithm and the note follow.
+                    ident, rest = annotation.split("|", 1)
+                    annotation = ident + "|" + rest.replace(old_algorithm, new_algorithm).replace(old, new)
+                out.append(code + annotation)
+            texts[name] = "\n".join(out)
+    return texts
 
 
 def shuffle_config_blocks(text: str, path: Path, rng: random.Random) -> str:
@@ -192,13 +212,27 @@ def build_variant(project_dir: Path, staging: Path, spec: dict, rng: random.Rand
         shutil.rmtree(staging)
     staging.mkdir(parents=True)
 
+    sources = []
     for source in sorted(project_dir.rglob("*")):
         if not source.is_file():
             continue
         relative = source.relative_to(project_dir)
         if any(part in {".git", "node_modules", "target", "dist", "__pycache__"} for part in relative.parts):
             continue
+        sources.append((source, relative))
 
+    # A substitution may state a plant's parameter in another file than the
+    # plant's own, so it is applied to the whole project at once.
+    texts = apply_substitutions(
+        {
+            relative.as_posix(): apply_renames(source.read_text(encoding="utf-8"), renames)
+            for source, relative in sources
+            if is_text(source) and relative.name != "proofstein.json"
+        },
+        substitutions,
+    )
+
+    for source, relative in sources:
         destination_name = relocations.get(relative.as_posix(), relative.as_posix())
         # A renamed symbol that is also a filename stem moves the file with it.
         destination = staging / destination_name
@@ -210,8 +244,7 @@ def build_variant(project_dir: Path, staging: Path, spec: dict, rng: random.Rand
 
         text = source.read_text(encoding="utf-8")
         if relative.name != "proofstein.json":
-            text = apply_renames(text, renames)
-            text = apply_substitutions(text, substitutions)
+            text = texts[relative.as_posix()]
             text = shuffle_config_blocks(text, source, rng) if shuffle else text
             text = apply_shift(text, source, shift)
         destination.write_text(text, encoding="utf-8")

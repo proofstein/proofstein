@@ -69,7 +69,12 @@
       },
       {
         "from": "BCRYPT_MLKEM_PARAMETER_SET_768",
-        "to": "BCRYPT_MLKEM_PARAMETER_SET_1024"
+        "to": "BCRYPT_MLKEM_PARAMETER_SET_1024",
+        "from_algorithm": "ML-KEM-768",
+        "to_algorithm": "ML-KEM-1024",
+        "plants": [
+          "c3-l1-mlkem"
+        ]
       }
     ]
   }

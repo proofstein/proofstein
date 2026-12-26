@@ -64,7 +64,9 @@
       },
       {
         "from": "ML_KEM_768",
-        "to": "ML_KEM_1024"
+        "to": "ML_KEM_1024",
+        "from_algorithm": "ML-KEM-768",
+        "to_algorithm": "ML-KEM-1024"
       }
     ]
   }
