@@ -1,0 +1,73 @@
+{
+  "description": "Visitor pass service: seals passes for the turnstiles, signs the day sheet, agrees a hybrid key with the site controller.",
+  "build": [
+    "go build ./...",
+    "go vet ./..."
+  ],
+  "toolchain": {
+    "go": "1.24",
+    "notes": "Standard library and golang.org/x/crypto; every wrapper helper is in a different file or package from its caller."
+  },
+  "file_assets": [
+    {
+      "id": "go2-l6-sheet-key",
+      "path": "testdata/sheet-key.pem",
+      "algorithm": "Ed25519",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 Ed25519 day sheet signing key, throwaway test material"
+    },
+    {
+      "id": "go2-l6-site-key",
+      "path": "testdata/site-key.pem",
+      "algorithm": "ECDSA-P384",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "SEC1 EC private key for the site controller link, throwaway test material"
+    },
+    {
+      "id": "go2-l6-site-cert",
+      "path": "testdata/site-cert.pem",
+      "algorithm": "ECDSA-P384",
+      "layer": 6,
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the site controller link, throwaway test material"
+    }
+  ],
+  "holdout": {
+    "variant_name": "wicket",
+    "seed": 23,
+    "rename_symbols": {
+      "NewPassAEAD": "BuildTicketAEAD",
+      "passFactory": "ticketFactory",
+      "stores": "shelfTable",
+      "sealed-memory": "wrapped-memory",
+      "Endorse": "Countersign",
+      "SignSheet": "SignRoster",
+      "stretch": "harden",
+      "trail": "ledgerHash",
+      "box": "crate",
+      "VisitorCode": "GuestCode",
+      "NewKioskSecret": "FreshTerminalSecret",
+      "KeyRing": "KeySet"
+    },
+    "rename_files": {
+      "internal/sealing/aead.go": "internal/sealing/construct.go",
+      "internal/pin/stretch.go": "internal/pin/cost.go"
+    },
+    "substitutions": [
+      {
+        "from": "Key1024",
+        "to": "Key768",
+        "from_algorithm": "ML-KEM-1024",
+        "to_algorithm": "ML-KEM-768"
+      },
+      {
+        "from": "ML-KEM-1024",
+        "to": "ML-KEM-768",
+        "from_algorithm": "ML-KEM-1024",
+        "to_algorithm": "ML-KEM-768"
+      }
+    ]
+  }
+}

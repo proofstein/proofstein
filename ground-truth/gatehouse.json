@@ -1,0 +1,293 @@
+{
+  "project": "gatehouse",
+  "language": "go",
+  "corpus_path": "corpus/go/gatehouse",
+  "build": [
+    "go build ./...",
+    "go vet ./..."
+  ],
+  "description": "Visitor pass service: seals passes for the turnstiles, signs the day sheet, agrees a hybrid key with the site controller.",
+  "toolchain": {
+    "go": "1.24",
+    "notes": "Standard library and golang.org/x/crypto; every wrapper helper is in a different file or package from its caller."
+  },
+  "layer_counts": {
+    "1": 9,
+    "2": 2,
+    "3": 3,
+    "4": 7,
+    "5": 1,
+    "6": 3
+  },
+  "asset_count": 25,
+  "assets": [
+    {
+      "id": "go2-l4-yaml-cipher",
+      "file": "configs/gatehouse.yaml",
+      "line": 12,
+      "algorithm": "XChaCha20-Poly1305",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "pass AEAD selected by config"
+    },
+    {
+      "id": "go2-l4-yaml-sig",
+      "file": "configs/gatehouse.yaml",
+      "line": 13,
+      "algorithm": "Ed25519",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "day sheet signature selected by config"
+    },
+    {
+      "id": "go2-l4-yaml-kex",
+      "file": "configs/gatehouse.yaml",
+      "line": 14,
+      "algorithm": "ML-KEM-1024",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "site controller key exchange selected by config"
+    },
+    {
+      "id": "go2-l4-yaml-pin",
+      "file": "configs/gatehouse.yaml",
+      "line": 15,
+      "algorithm": "Argon2id",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "visitor PIN hash selected by config"
+    },
+    {
+      "id": "go2-l4-yaml-hash",
+      "file": "configs/gatehouse.yaml",
+      "line": 19,
+      "algorithm": "SHA-512",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "audit reference hash selected by config"
+    },
+    {
+      "id": "go2-l4-haproxy-proto",
+      "file": "deploy/haproxy.cfg",
+      "line": 9,
+      "algorithm": "TLSv1.3",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "protocol",
+      "note": "edge minimum TLS version"
+    },
+    {
+      "id": "go2-l4-haproxy-curves",
+      "file": "deploy/haproxy.cfg",
+      "line": 10,
+      "algorithm": "X25519MLKEM768",
+      "layer": 4,
+      "layer_name": "config-driven selection",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "edge key exchange groups, hybrid first"
+    },
+    {
+      "id": "go2-dep-circl",
+      "file": "go.mod",
+      "line": 11,
+      "algorithm": "github.com/cloudflare/circl",
+      "layer": 5,
+      "layer_name": "declared dependency, not called",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "declared crypto dependency (provides post-quantum KEMs and signatures); never imported by the service"
+    },
+    {
+      "id": "go2-l2-sha512",
+      "file": "internal/audit/audit.go",
+      "line": 17,
+      "algorithm": "SHA-512",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "internal/audit/audit.go",
+          "line": 12
+        }
+      ],
+      "note": "aliased import: crypto/sha512 imported as \"trail\""
+    },
+    {
+      "id": "go2-l1-hmac",
+      "file": "internal/audit/audit.go",
+      "line": 23,
+      "algorithm": "HMAC-SHA-256",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "audit trail entry tag"
+    },
+    {
+      "id": "go2-l1-mathrand",
+      "file": "internal/passes/code.go",
+      "line": 12,
+      "algorithm": "math/rand PRNG",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "turnstile code drawn from math/rand, a predictable generator"
+    },
+    {
+      "id": "go2-l3-sheet",
+      "file": "internal/passes/sheet.go",
+      "line": 7,
+      "algorithm": "Ed25519",
+      "layer": 3,
+      "layer_name": "wrapper function",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "signature reached only through signing.Endorse, in another package"
+    },
+    {
+      "id": "go2-l3-store",
+      "file": "internal/passes/store.go",
+      "line": 39,
+      "algorithm": "XChaCha20-Poly1305",
+      "layer": 3,
+      "layer_name": "wrapper function",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "internal/passes/store.go",
+          "line": 23
+        }
+      ],
+      "note": "AEAD reached only through the store table; its constructor is in internal/sealing"
+    },
+    {
+      "id": "go2-l3-pin",
+      "file": "internal/pin/pin.go",
+      "line": 17,
+      "algorithm": "Argon2id",
+      "layer": 3,
+      "layer_name": "wrapper function",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "password hash reached only through stretch, in another file of the package"
+    },
+    {
+      "id": "go2-l1-argon2",
+      "file": "internal/pin/stretch.go",
+      "line": 8,
+      "algorithm": "Argon2id",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "visitor PIN hash"
+    },
+    {
+      "id": "go2-l1-xchacha",
+      "file": "internal/sealing/aead.go",
+      "line": 17,
+      "algorithm": "XChaCha20-Poly1305",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "visitor pass AEAD"
+    },
+    {
+      "id": "go2-l2-secretbox",
+      "file": "internal/sealing/offline.go",
+      "line": 17,
+      "algorithm": "XSalsa20-Poly1305",
+      "layer": 2,
+      "layer_name": "aliased import",
+      "cyclonedx_asset_type": "algorithm",
+      "accept_locations": [
+        {
+          "file": "internal/sealing/offline.go",
+          "line": 7
+        }
+      ],
+      "note": "aliased import: x/crypto/nacl/secretbox imported as \"box\""
+    },
+    {
+      "id": "go2-l1-ed25519",
+      "file": "internal/signing/keys.go",
+      "line": 26,
+      "algorithm": "Ed25519",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "day sheet signing key"
+    },
+    {
+      "id": "go2-l1-ecdsa",
+      "file": "internal/signing/keys.go",
+      "line": 31,
+      "algorithm": "ECDSA-P384",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "site controller identity key"
+    },
+    {
+      "id": "go2-l1-rsa",
+      "file": "internal/signing/keys.go",
+      "line": 36,
+      "algorithm": "RSA-3072",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "parking system key"
+    },
+    {
+      "id": "go2-l1-mlkem",
+      "file": "internal/uplink/uplink.go",
+      "line": 22,
+      "algorithm": "ML-KEM-1024",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "post-quantum half of the site controller link"
+    },
+    {
+      "id": "go2-l1-x25519",
+      "file": "internal/uplink/uplink.go",
+      "line": 26,
+      "algorithm": "X25519",
+      "layer": 1,
+      "layer_name": "direct crypto API call site",
+      "cyclonedx_asset_type": "algorithm",
+      "note": "classical half of the site controller link"
+    },
+    {
+      "id": "go2-l6-sheet-key",
+      "file": "testdata/sheet-key.pem",
+      "line": 1,
+      "algorithm": "Ed25519",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 Ed25519 day sheet signing key, throwaway test material"
+    },
+    {
+      "id": "go2-l6-site-cert",
+      "file": "testdata/site-cert.pem",
+      "line": 1,
+      "algorithm": "ECDSA-P384",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the site controller link, throwaway test material"
+    },
+    {
+      "id": "go2-l6-site-key",
+      "file": "testdata/site-key.pem",
+      "line": 1,
+      "algorithm": "ECDSA-P384",
+      "layer": 6,
+      "layer_name": "key, certificate or keystore file",
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "SEC1 EC private key for the site controller link, throwaway test material"
+    }
+  ]
+}

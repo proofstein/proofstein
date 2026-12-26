@@ -1,0 +1,20 @@
+# Runtime configuration for one gatehouse.
+#
+# The crypto block selects what the service builds at startup. No algorithm is
+# hard-coded in cmd/.
+
+gatehouse:
+  listen: "127.0.0.1:8090"
+  store: "sealed-memory"
+  gates: 4
+
+crypto:
+  pass_cipher: "XChaCha20-Poly1305"
+  sheet_signature: "Ed25519"
+  uplink_key_exchange: "ML-KEM-1024"
+  pin_hash: "argon2id"
+  key_file: "testdata/sheet-key.pem"
+
+audit:
+  reference_hash: "SHA-512"
+  retain_days: 730

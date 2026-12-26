@@ -1,0 +1,20 @@
+# Runtime configuration for one gatehouse.
+#
+# The crypto block selects what the service builds at startup. No algorithm is
+# hard-coded in cmd/.
+
+gatehouse:
+  listen: "127.0.0.1:8090"
+  store: "sealed-memory"
+  gates: 4
+
+crypto:
+  pass_cipher: "XChaCha20-Poly1305" #@PS go2-l4-yaml-cipher|XChaCha20-Poly1305|4|algorithm|pass AEAD selected by config
+  sheet_signature: "Ed25519" #@PS go2-l4-yaml-sig|Ed25519|4|algorithm|day sheet signature selected by config
+  uplink_key_exchange: "ML-KEM-1024" #@PS go2-l4-yaml-kex|ML-KEM-1024|4|algorithm|site controller key exchange selected by config
+  pin_hash: "argon2id" #@PS go2-l4-yaml-pin|Argon2id|4|algorithm|visitor PIN hash selected by config
+  key_file: "testdata/sheet-key.pem"
+
+audit:
+  reference_hash: "SHA-512" #@PS go2-l4-yaml-hash|SHA-512|4|algorithm|audit reference hash selected by config
+  retain_days: 730
