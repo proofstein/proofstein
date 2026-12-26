@@ -114,6 +114,13 @@ class TestShippedConfig(unittest.TestCase):
         self.assertIn("${PQPROBE_BIN}", entry["binary"])
         self.assertIn("${PQPROBE_BIN}", entry["invocation"][0])
 
+    def test_pqprobe_entry_runs_the_code_analyser(self):
+        """Without ``static`` the binary takes the project path for a host name."""
+        config = json.loads((REPO_ROOT / "runs" / "generators.json").read_text(encoding="utf-8"))
+        entry = next(t for t in config["tools"] if t["name"] == "pqprobe")
+        self.assertEqual(entry["invocation"][1:], ["static", "--output", "cbom", "scan", "."])
+        self.assertEqual(entry["version_command"][1:], ["static", "--version"])
+
     def test_the_variable_is_documented(self):
         config = json.loads((REPO_ROOT / "runs" / "generators.json").read_text())
         self.assertIn("PQPROBE_BIN", "\n".join(config["_comment"]))

@@ -6,7 +6,7 @@
   "loaded. A referenced variable that is not set is an error naming the variable.",
   "The manifest records the resolved path and its sha256.",
   "",
-  "  PQPROBE_BIN  path to the pqprobe binary.",
+  "  PQPROBE_BIN  path to the pqprobe binary, release 5.2.6 or later.",
   "",
   "cdxgen is invoked through tools/cdxgen-docker.sh and the image pinned in",
   "`image`. It is held at 12.8.2 in every run."
@@ -46,10 +46,12 @@
    "package_version": "pqprobe",
    "version_command": [
     "${PQPROBE_BIN}",
-    "version"
+    "static",
+    "--version"
    ],
    "invocation": [
     "${PQPROBE_BIN}",
+    "static",
     "--output",
     "cbom",
     "scan",

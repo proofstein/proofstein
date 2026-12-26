@@ -462,6 +462,11 @@ BF-CBOM can clone by `file://` URL.
    version, the SHA-256 of the binary or package, the image and image digest where one is
    used, and the argument vector; per invocation, the exit status, duration,
    output size and stderr tail; and a digest of each judgement table (§9.1).
+
+   The pqprobe command is `pqprobe static --output cbom scan .` from the project
+   root, in release 5.2.6 and later. The runs up to 2026-11-24T1156Z record it
+   without `static`: they called the release's separate code analyser,
+   `pqprobe-static`, which takes the same arguments and writes the same document.
 5. **Scoring.**
    ```
    ./score.py --cboms runs/<run-id>/cboms --manifest runs/<run-id>/manifest.json \
