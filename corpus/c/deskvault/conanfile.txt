@@ -1,0 +1,8 @@
+[requires]
+# For the Linux build of the sync agent on the `agent` branch. The Windows
+# program links only system libraries and crypt_blowfish.
+mbedtls/3.6.8
+
+[generators]
+CMakeDeps
+CMakeToolchain

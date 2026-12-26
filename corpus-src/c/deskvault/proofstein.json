@@ -1,0 +1,76 @@
+{
+  "description": "Windows credential vault: seals items, signs the item list, agrees a post-quantum key with the sync server, all through system cryptography.",
+  "build": [
+    "make",
+    "make check"
+  ],
+  "toolchain": {
+    "wincc": "x86_64-w64-mingw32-gcc (mingw-w64)",
+    "crypt_blowfish": "1.3, built from source; CRYPT_BLOWFISH_SRC points at it",
+    "notes": "Cross-compiled for Windows. make check verifies the import table of deskvault.exe and does not run it; running it needs Windows 11 24H2 or newer. mingw-w64 has no ML-KEM or ML-DSA identifiers, so include/dv_pqc.h defines the ones Microsoft documents."
+  },
+  "file_assets": [
+    {
+      "id": "c3-l6-list-key",
+      "path": "keys/list-signing-key.pem",
+      "algorithm": "ML-DSA-65",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "PKCS#8 ML-DSA-65 item list signing key, throwaway test material"
+    },
+    {
+      "id": "c3-l6-recovery-key",
+      "path": "keys/recovery-key.pem",
+      "algorithm": "RSA-3072",
+      "layer": 6,
+      "cyclonedx_asset_type": "related-crypto-material",
+      "note": "RSA private key that opens recovery copies, throwaway test material"
+    },
+    {
+      "id": "c3-l6-sync-cert",
+      "path": "keys/sync-server-cert.pem",
+      "algorithm": "ECDSA-P256",
+      "layer": 6,
+      "cyclonedx_asset_type": "certificate",
+      "note": "self-signed X.509 for the sync server, throwaway test material"
+    }
+  ],
+  "holdout": {
+    "variant_name": "keycabinet",
+    "seed": 31,
+    "rename_symbols": {
+      "dv_seal_item": "kc_wrap_entry",
+      "dv_shelf_put": "kc_drawer_put",
+      "dv_shelf": "kc_drawer",
+      "shelves": "drawer_table",
+      "DV_ID_PROVIDER": "KC_ENTRY_NAME_PROVIDER",
+      "dv_item_id": "kc_entry_name",
+      "dv_operator_enrol": "kc_keeper_enrol",
+      "dv_operator_check": "kc_keeper_check",
+      "dv_pairing_code": "kc_join_code",
+      "dv_sync_keypair": "kc_mirror_keypair",
+      "dv_export_key": "kc_archive_key",
+      "local-profile": "machine-profile"
+    },
+    "rename_files": {
+      "src/seal.c": "src/wrap.c",
+      "src/shelves.c": "src/drawers.c"
+    },
+    "substitutions": [
+      {
+        "from": "ML-KEM-768",
+        "to": "ML-KEM-1024",
+        "from_algorithm": "ML-KEM-768",
+        "to_algorithm": "ML-KEM-1024"
+      },
+      {
+        "from": "BCRYPT_MLKEM_PARAMETER_SET_768 L\"768\"",
+        "to": "BCRYPT_MLKEM_PARAMETER_SET_1024 L\"1024\""
+      },
+      {
+        "from": "BCRYPT_MLKEM_PARAMETER_SET_768",
+        "to": "BCRYPT_MLKEM_PARAMETER_SET_1024"
+      }
+    ]
+  }
+}
